@@ -1,0 +1,19 @@
+The parameter list in Python docstrings is formatted very similar to a
+definition list. Remember to introduce code snippets with a double colon,
+indent the code sample, and include a blank line before and after the code. For
+example::
+
+    Introductory paragraph describing the function.
+
+    Args:
+        parameter1: This is a short definition.
+        parameter2: This is a longer definition. I need to include so much
+            information that it needs a second line. Notice the indentation.
+        parameter3: This is a definition that needs a code example to
+            make the information more clear. Do that like so::
+
+                def function_name():
+                    print('Tada!')
+
+        parameter4: This is the parameter following the sample code. Notice
+            the indentation and preceding blank line.

@@ -1,0 +1,6 @@
+Sphinx error messages will tell you on what line number the error occurs. For
+standalone RST files, this is the line number of the file. For errors that
+occur in Python docstrings, this is the line number of the individual
+docstring. For example, if the error is on line 32 of the file, which is the
+second line of the docstring for a particular method, Sphinx will indicate
+the method name and line 2.
