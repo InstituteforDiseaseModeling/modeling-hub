@@ -12,3 +12,4 @@ Contents
 
    getting-started
    models
+   glossary
