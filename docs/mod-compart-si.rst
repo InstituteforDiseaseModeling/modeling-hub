@@ -13,7 +13,7 @@ there is waning immunity). Individuals have repeat or reoccurring infections, an
 individuals return to the susceptible state. For example, sexually transmitted diseases such as
 gonorrhea or chlamydia fall into this group.
 
-.. figure:: ../images/SI-SIS.png
+.. figure:: /images/SI-SIS.png
 
   SI - SIS model
 
@@ -52,7 +52,7 @@ where :math:`N = S + I` is the total population.
 
 The following plot shows the logistic growth for typical SI dynamics.
 
-.. figure:: ../images/SI_InsetChart_vitaloff.png
+.. figure:: /images/SI_InsetChart_vitaloff.png
    :scale: 40%
 
    Figure 1: SI outbreak showing logistic grown
@@ -88,7 +88,7 @@ The following plot shows the outcome of an SI model with vital dynamics inlcuded
 final epidemic size, :math:`I/N`, is 85%, and the birth and death rate equals 0.0000548 per day (2%
 per year). Therefore, :math:`\beta` = 0.00003653.
 
-.. figure:: ../images/SI_InsetChart_default.png
+.. figure:: /images/SI_InsetChart_default.png
    :scale: 40%
 
    Figure 2: SI outbreak approaching 85% infected population at steady state
@@ -143,7 +143,7 @@ the previous calculation. If we have a reproductive number of 1.2, the infected 
 equilibrium will be 1 - (1/1.2) ~ 17%.
 
 
-.. figure:: ../images/SIS_InsetChart_default.png
+.. figure:: /images/SIS_InsetChart_default.png
    :scale: 40%
 
    Figure 3: SIS outbreak approaching 17% infected population at steady state

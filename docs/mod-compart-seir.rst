@@ -14,7 +14,7 @@ dashed line shows how the SEIR model becomes an SEIRS model, where recovered peo
 susceptible again (recovery does not confer lifelong immunity). For example, rotovirus and malaria
 are diseases with long incubation durations, and where recovery only confers temporary immunity.
 
-.. figure:: ../images/SEIR-SEIRS.png
+.. figure:: /images/SEIR-SEIRS.png
 
   SEIR - SEIRS model
 
@@ -71,13 +71,13 @@ SEIR outbreaks, one with an incubation period of 8 days and one with an incubati
 Notice how the outbreak depletes the susceptible population more quickly when the incubation period
 is shorter but that the cumulative infections remains the same.
 
-.. figure:: ../images/SEIR_InsetChart_default.png
+.. figure:: /images/SEIR_InsetChart_default.png
    :scale: 40%
 
    Figure 1: SEIR epidemic course for 8-day incubation period
 
 
-.. figure:: ../images/SEIR_InsetChart_2day.png
+.. figure:: /images/SEIR_InsetChart_2day.png
    :scale: 40%
 
    Figure 2: SEIR epidemic course for 2-day incubation period
@@ -109,7 +109,7 @@ where :math:`N = S + E + I + R` is the total population.
 The following graphs show periodic reintroductions of an SEIR outbreak in a population with vital
 dynamics.
 
-.. figure:: ../images/SEIR_Vital_InsetChart_default.png
+.. figure:: /images/SEIR_Vital_InsetChart_default.png
    :scale: 40%
 
    Figure 3: SEIR periodic outbreaks on reintroduction in a population with vital dynamics
@@ -162,7 +162,7 @@ The following graphs show the complete trajectory of a fatal SEIRS outbreak: the
 due to vital process and waning immunity and the effect of vaccination campaigns that eradicate the
 outbreak after day 500.
 
-.. figure:: ../images/SEIRS_InsetChart_default.png
+.. figure:: /images/SEIRS_InsetChart_default.png
    :scale: 40%
 
    Figure 4: Trajectory of the SEIRS outbreak
