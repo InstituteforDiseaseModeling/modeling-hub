@@ -2,14 +2,13 @@
 SIR and SIRS models
 ===================
 
-In SIR models, individuals in the recovered state gain total immunity
-to the pathogen; in SIRS models, that immunity wanes over time and individuals can become
-reinfected.
+In SIR (Susceptible - Infectious - Recovered) models, individuals in the recovered state gain total
+immunity to the pathogen; in SIRS (Susceptible - Infectious - Recovered - Susceptible)  models, that
+immunity wanes over time and individuals can become reinfected.
 
 The SIR/SIRS diagram below shows how individuals move through each compartment in the model. The
-dashed line shows how the SIR model becomes an SIRS (Susceptible - Infectious - Recovered -
-Susceptible) model, where recovery does not confer lifelong immunity, and individuals may become
-susceptible again.
+dashed line shows how the SIR model becomes an SIRS model, where recovery does not confer lifelong
+immunity, and individuals may become susceptible again.
 
 .. figure:: ../images/SIR-SIRS.png
 
@@ -18,8 +17,8 @@ susceptible again.
 The infectious rate, :math:`\beta`, controls the rate of spread which represents the probability of
 transmitting disease between a susceptible and an infectious individual. Recovery rate,
 :math:`\gamma` = 1/D, is determined by the average duration, D, of infection. Including births and
-deaths (where the rates are equal), the SIR model can be written as the following :term:`ordinary
-differential equation (ODE)`:
+deaths, the SIR model can be written as the following :term:`ordinary
+differential equation` (ODE):
 
 .. math::
 
@@ -63,7 +62,7 @@ population. The disease will spread in the population when R\ :sub:`0` > 1 and w
 SIR model
 =========
 
-The :term:`SIR model` was first used by Kermack and McKendrick in 1927 and has subsequently been
+The SIR model was first used by Kermack and McKendrick in 1927 and has subsequently been
 applied to a variety of diseases, especially airborne childhood diseases with lifelong immunity upon
 recovery, such as measles, mumps, rubella, and pertussis. S, I and R represent the number of
 susceptible, infected, and recovered individuals, and N = S + I + R is the total population.
