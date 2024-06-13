@@ -10,7 +10,7 @@ The SIR/SIRS diagram below shows how individuals move through each compartment i
 dashed line shows how the SIR model becomes an SIRS model, where recovery does not confer lifelong
 immunity, and individuals may become susceptible again.
 
-.. figure:: /images/SIR-SIRS.png
+.. figure:: images/SIR-SIRS.png
 
   SIR - SIRS model
 
@@ -91,7 +91,7 @@ added later will not start another epidemic due to the lifelong immunity of the 
 
 The following plot shows typical results from a standard SIR model.
 
-.. figure:: ../images/SIR_InsetChart_default.png
+.. figure:: images/SIR_InsetChart_default.png
    :scale: 40%
 
    Figure 1: Growth of infection and depletion of the susceptible population in an SIR outbreak
@@ -152,7 +152,7 @@ The plot shows damped oscillation due to people losing immunity and becoming sus
 
 
 
-.. figure:: /images/SIRS_InsetChart_default.png
+.. figure:: images/SIRS_InsetChart_default.png
    :scale: 40%
 
    Figure 2: Damped oscillation in SIRS outbreak
