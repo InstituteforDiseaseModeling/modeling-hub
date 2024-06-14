@@ -2,21 +2,20 @@
 Glossary
 ========
 
-.. glossarry::
+.. glossary::
 
 
-  Ordinary differential equations
-    define
+    Ordinary differential equations
+      define
 
-  Ordinary differential equation (NOT PLURAL)
-    define
+    Ordinary differential equation
+      define
 
+    Deterministic
+      define
 
-  Deterministic
-    define
-
-  Reproductive number
-    define
+    Reproductive number
+      define
 
 
 
