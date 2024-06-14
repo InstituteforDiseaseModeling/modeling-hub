@@ -12,4 +12,4 @@ Statistical, compartmental, and agent-based models.
    mod-abm
 
 
-   possibly have flow chart of which model to use on this page instead of GS?
+possibly have flow chart of which model to use on this page instead of GS?

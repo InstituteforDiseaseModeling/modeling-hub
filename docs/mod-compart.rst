@@ -12,8 +12,8 @@ About
 The simplest way to model epidemic spread in populations is to classify people into different
 population groups or compartments. Compartmental models are governed by a system of :term: `ordinary
 differential equations` (ODEs) that track the population as a function of time, stratifying it into
-a different groups based on risk or infection status. The models track the number of people in each
-of the following categories:
+a different groups based on risk or infection status. The models track the number of people using
+the following categories:
 
 Susceptible
   Individual is able to become infected.
@@ -26,9 +26,9 @@ Recovered
   Individual is either no longer infectious or “removed” from the population.
 
 Different diseases are represented by different compartmental models. For example, a disease without
-an incubation period is represented by an SIR model and a disease that has lifelong infectiousness
-is represented by an SI model. Each of these models are discussed in more detail in the topics in
-this section.
+an incubation period, such as *Staphylococcus aureus*, is represented by an SIR model and a disease
+that has lifelong infectiousness, such as Epstein-Barr virus,is represented by an SI model.
+Each of these models are discussed in more detail in the topics in this section.
 
 Compartmental models are :term:`deterministic`, that is, given the same inputs, they produce the
 same results every time. They are able to predict the various properties of pathogen spread, can

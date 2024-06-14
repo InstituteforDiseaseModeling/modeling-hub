@@ -61,15 +61,15 @@ Therefore, including a longer latency period will result in slower initial growt
 However, since the model does not include mortality, the basic :term:`reproductive number`,
 R\ :sub:`0`\  = :math:`\beta/\gamma`, does not change.
 
-The complete course ofan outbreak is observed. After the initial fast growth, the epidemic depletes
+The complete course of an outbreak is observed. After the initial fast growth, the epidemic depletes
 the susceptible population. Eventually the virus cannot find enough new susceptible people and dies
 out. Introducing the incubation period does not change the cumulative number of infected
 individuals.
 
-The following plots show typical
-SEIR outbreaks, one with an incubation period of 8 days and one with an incubation period of 2 days.
-Notice how the outbreak depletes the susceptible population more quickly when the incubation period
-is shorter but that the cumulative infections remains the same.
+The following plots show typical SEIR outbreaks, one with an incubation period of 8 days and one
+with an incubation period of 2 days. Notice how the outbreak depletes the susceptible population
+more quickly when the incubation period is shorter but that the cumulative infections remains the
+same.
 
 .. figure:: images/SEIR_InsetChart_default.png
    :scale: 40%
@@ -158,9 +158,9 @@ the birth and death rates, respectively. To maintain a constant population, assu
 
 where :math:`N = S + E + I + R` is the total population.
 
-The following graphs show the complete trajectory of a fatal SEIRS outbreak: the disease endemicity
-due to vital process and waning immunity and the effect of vaccination campaigns that eradicate the
-outbreak after day 500.
+The following plot shows the complete trajectory of a SEIRS outbreak with fatalities: the disease
+endemicity due to vital process and waning immunity and the effect of vaccination campaigns that
+eradicate the outbreak after day 500.
 
 .. figure:: images/SEIRS_InsetChart_default.png
    :scale: 40%

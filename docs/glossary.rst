@@ -2,23 +2,24 @@
 Glossary
 ========
 
-
-Ordinary differential equations
-  define
-
-Ordinary differential equation (NOT PLURAL)
-  define
+.. glossarry::
 
 
-Deterministic
-  define
+  Ordinary differential equations
+    define
 
-Reproductive number
-  define
-
-
+  Ordinary differential equation (NOT PLURAL)
+    define
 
 
+  Deterministic
+    define
 
-  Note: we don't have SIR, SIRS, SEIR, SEIRS, SI, or SIS listed as terms. Can change this and add!
-  (Not sure we need to since they have entire pages dedicated to them..?)
+  Reproductive number
+    define
+
+
+
+
+Note: we don't have SIR, SIRS, SEIR, SEIRS, SI, or SIS listed as terms. Can change this and add!
+(Not sure we need to since they have entire pages dedicated to them..?)
