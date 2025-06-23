@@ -60,7 +60,6 @@ where \( N = S + I \) is the total population.
 The final proportion of infected people is related to both the vital dynamics and \\( \beta \\).  
 \( \beta \) can be calculated by looking at the steady state:
 
-<!-- (Further equations and figures to be continued...) -->
 
 ## SIS model
 
@@ -97,7 +96,7 @@ I = \frac{(\beta - \gamma)N}{\beta} = \left(1-\frac{\gamma}{\beta}\right)N
 $$
 
 For disease to spread, $dI/dt > 0$. Therefore, similar to the previously described concept of
-the basic :term:`reproductive number`, when :math:`\beta/\gamma > 1`, the disease will spread and
+the basic reproductive number, when $\beta/\gamma > 1$, the disease will spread and
 approach the second steady state; otherwise, it will eventually reach the disease-free state.
 
 The following plot shows a typical SIS model without vital dynamics that eventually approaches
@@ -105,9 +104,7 @@ steady state. You can compare the fraction of infected people with the anticipat
 the previous calculation. If we have a reproductive number of 1.2, the infected fraction at
 equilibrium will be 1 - (1/1.2) ~ 17%.
 
-
-.. figure:: images/SIS_InsetChart_default.png
-   :scale: 40%
+![Figure 3: SIS outbreak approaching 17% infected population at steady state](../../images/SIS_InsetChart_default.png)
 
 Figure 3: SIS outbreak approaching 17% infected population at steady state
 
@@ -115,11 +112,13 @@ Figure 3: SIS outbreak approaching 17% infected population at steady state
 ### SIS with vital dynamics
 
 
-To add vital dynamics to a population, let :math:`\mu` and :math:`\nu` represent the birth and death
-rates, respectively, for the model. To maintain a constant population, assume that :math:`\mu =
-\nu`. Therefore, the ODE becomes:
+To add vital dynamics to a population, let $\mu$ and $\nu$ represent the birth and death
+rates, respectively, for the model. To maintain a constant population, assume that $\mu =
+\nu$. Therefore, the ODE becomes:
 
-.. math::
-
-    \frac{dS}{dt} & = \mu N -\frac{\beta S I}{N} + \gamma I - \nu S\\
-    \frac{dI}{dt} & = \frac{\beta S I}{N} - \gamma I - \nu I
+$$
+\begin{aligned}
+\frac{dS}{dt} = \mu N -\frac{\beta S I}{N} + \gamma I - \nu S\\
+\frac{dI}{dt} = \frac{\beta S I}{N} - \gamma I - \nu I
+\end{aligned}
+$$
