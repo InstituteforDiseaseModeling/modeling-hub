@@ -1,2 +1,2 @@
 # mkdocs build files
-site/ 
+site/* 
