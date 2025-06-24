@@ -1,3 +1,3 @@
 # Mathematical Basics
 
-Technical notes
+Technical notes [ODE](#ode)

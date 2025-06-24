@@ -61,7 +61,7 @@ In a closed population with no vital dynamics, an epidemic will eventually die o
 ![Figure 1: SIR outbreak](../../images/SIRS_InsetChart_default.png)
 
 Figure 1: Growth of infection and depletion of the susceptible population in an SIR outbreak
----
+
 
 ### SIR with vital dynamics
 
@@ -100,7 +100,6 @@ where $N = S + I + R$.
 ![Figure 2: SIRS outbreak](../../images/SIRS_InsetChart_default.png)
 
 Figure 2: All output channels for SIR without vital dynamics
----
 
 ### SIRS with vital dynamics
 

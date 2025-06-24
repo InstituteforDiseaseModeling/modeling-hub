@@ -12,9 +12,10 @@ dashed line shows how the SEIR model becomes an SEIRS model, where recovered peo
 susceptible again (recovery does not confer lifelong immunity). For example, rotovirus and malaria
 are diseases with long incubation durations, and where recovery only confers temporary immunity.
 
-![Figure](../../images/SEIR-SEIRS.png)
-
-  SEIR - SEIRS model
+![Figure: SEIR - SEIRS model](../../images/SEIR-SEIRS.png)
+///caption
+SEIR - SEIRS model
+///
 
 The infectious rate, $\beta$, controls the rate of spread which represents the probability of
 transmitting disease between a susceptible and an infectious individual. The incubation rate,
@@ -52,7 +53,7 @@ Since the latency delays the start of the individual's infectious period, the se
 an infected individual will occur at a later time compared with an SIR model, which has no latency.
 Therefore, including a longer latency period will result in slower initial growth of the outbreak.
 However, since the model does not include mortality, the basic *reproductive number*,
-R<sub>0</sub> = $\beta/\gamma$, does not change.
+$R_0 = \beta/\gamma$, does not change.
 
 The complete course of an outbreak is observed. After the initial fast growth, the epidemic depletes
 the susceptible population. Eventually the virus cannot find enough new susceptible people and dies
@@ -65,13 +66,14 @@ more quickly when the incubation period is shorter but that the cumulative infec
 same.
 
 ![Figure 1: SEIR epidemic course for 8-day incubation period](../../images/SEIR_InsetChart_default.png)
-
+///caption
 Figure 1: SEIR epidemic course for 8-day incubation period
-
+///
 
 ![Figure 2: SEIR epidemic course for 2-day incubation period](../../images/SEIR_InsetChart_2day.png)
-
+///caption
 Figure 2: SEIR epidemic course for 2-day incubation period
+///
 
 ### SEIR with vital dynamics
 
@@ -98,9 +100,9 @@ The following graphs show periodic reintroductions of an SEIR outbreak in a popu
 dynamics.
 
 ![Figure 3: SEIR periodic outbreaks on reintroduction in a population with vital dynamics](../../images/SEIR_Vital_InsetChart_default.png)
-
+///caption
 Figure 3: SEIR periodic outbreaks on reintroduction in a population with vital dynamics
-
+///
 
 ## SEIRS model
 
@@ -144,5 +146,6 @@ endemicity due to vital process and waning immunity and the effect of vaccinatio
 eradicate the outbreak after day 500.
 
 ![Figure 4: Trajectory of the SEIRS outbreak](../../images/SEIRS_InsetChart_default.png)
-
+///caption
 Figure 4: Trajectory of the SEIRS outbreak
+///
