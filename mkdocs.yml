@@ -48,6 +48,9 @@ nav:
     - calibration/typhoid.md
   - Glossary: glossary.md
 
+watch:
+  - customization/includes # for the abbreviations file
+
 # icons, semantic markup, emojis 
 markdown_extensions:
   - toc:
@@ -74,6 +77,7 @@ markdown_extensions:
   - pymdownx.details # collapsible elements
   - pymdownx.tabbed: # tabbed content that can be toggled
       alternate_style: true
+  - pymdownx.blocks.caption # captions for images, tables, etc.
 
 # javascript customization
 extra_javascript:

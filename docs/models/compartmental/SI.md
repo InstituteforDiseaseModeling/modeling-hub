@@ -9,12 +9,14 @@ individuals return to the susceptible state. For example, sexually transmitted d
 or chlamydia fall into this group.
 
 ![SI - SIS model](../../images/SI-SIS.png)
+///caption
+SI - SIS model
+///
 
-The infectious rate, \( \beta \), controls the rate of spread which represents the probability of  
+The infectious rate, $\beta$, controls the rate of spread which represents the probability of  
 transmitting disease between a susceptible and an infectious individual.  
-Recovery rate, \( \gamma = \frac{1}{D} \), is determined by the average duration, D, of infection.
+Recovery rate, $\gamma = \frac{1}{D}$, is determined by the average duration, D, of infection.
 
----
 
 ## SI model
 
@@ -37,11 +39,12 @@ $$
 \end{aligned}
 $$
 
-where \( N = S + I \) is the total population.
+where $N = S + I$ is the total population.
 
 ![Figure 1: SI outbreak showing logistic growth](../../images/SI_InsetChart_vitaloff.png)
-
+///caption
 Figure 1: SI outbreak showing logistic grown
+///
 
 ### SI with vital dynamics
 
@@ -55,11 +58,23 @@ $$
 \end{aligned}
 $$
 
-where \( N = S + I \) is the total population.
+where $N = S + I$ is the total population.
 
 The final proportion of infected people is related to both the vital dynamics and \\( \beta \\).  
-\( \beta \) can be calculated by looking at the steady state:
+$\beta$ can be calculated by looking at the steady state:
 
+$$
+\mu = \nu = \frac{\beta S}{N} = \beta \left(1 - \frac{I}{N}\right)
+$$
+
+The following plot shows the outcome of an SI model with vital dynamics inlcuded. The anticipated
+final epidemic size, $I/N$, is 85%, and the birth and death rate equals 0.0000548 per day (2%
+per year). Therefore, $\beta$ = 0.00003653.
+
+![Figure 2: SI outbreak approaching 85% infected population at steady state](../../images/SI_InsetChart_default.png)
+///caption
+Figure 2: SI outbreak approaching 85% infected population at steady state
+///
 
 ## SIS model
 
@@ -105,9 +120,9 @@ the previous calculation. If we have a reproductive number of 1.2, the infected 
 equilibrium will be 1 - (1/1.2) ~ 17%.
 
 ![Figure 3: SIS outbreak approaching 17% infected population at steady state](../../images/SIS_InsetChart_default.png)
-
+///caption
 Figure 3: SIS outbreak approaching 17% infected population at steady state
-
+///
 
 ### SIS with vital dynamics
 
@@ -118,7 +133,7 @@ rates, respectively, for the model. To maintain a constant population, assume th
 
 $$
 \begin{aligned}
-\frac{dS}{dt} = \mu N -\frac{\beta S I}{N} + \gamma I - \nu S\\
-\frac{dI}{dt} = \frac{\beta S I}{N} - \gamma I - \nu I
+\frac{dS}{dt} &= \mu N -\frac{\beta S I}{N} + \gamma I - \nu S\\
+\frac{dI}{dt} &= \frac{\beta S I}{N} - \gamma I - \nu I
 \end{aligned}
 $$
