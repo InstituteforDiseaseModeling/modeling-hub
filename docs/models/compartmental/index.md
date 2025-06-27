@@ -29,6 +29,15 @@ same results every time. They are able to predict the various properties of path
 estimate the duration of epidemics, and can be used to understand how different situations or
 interventions can impact the outcome of pathogen spread.
 
+
+## Properties of compartmental models
+
+A major utility of compartmental modeling is that these models are relatively simple and easy to implement. There are a number of assumptions involved in their construction, which have implications for the types of results or information you may gain from using them.
+
+First, compartmental models are focused on **populations**, not individuals. Within each compartment, all people have the same properties or characteristics. In other words, the population is homogeneous, and all people are well-mixed, meaning everyone has an equal chance of exposure or infection.
+
+
+
  <!-- want to include:
 want to go through all the properties of CMs:
 deterministic, fractional people
@@ -38,3 +47,29 @@ difficult to include realistic interventions
 (go through drawbacks, "solutions")
 add figures, equations
 talk more about strengths, what they're good at -->
+
+
+## Types of compartmental models
+
+As previously mentioned, compartmental models group individuals into specific categories, including susceptible, exposed, infectious, and recovered. Which categories are included into specific models is dependent on the pathogen of interest and its transmission properties.
+
+The following pages describe in detail the basic types of compartmental models. The most commonly used framework is the SIR model, where individuals move from a susceptible class to an infectious class and then finally to a recovered (or removed) class. If immunity wanes, the model becomes an SIRS model as individuals move back into the susceptible class. Some pathogens include an extended period of incubation, where individuals have been exposed but are not yet infectious; the framework then becomes a SIER model, where individuals move through an exposed class prior to the infectious state. Waning immunity in this framework would then create a SEIRS model. The final framework of compartmental models is the SI model, where individuals experience lifelong infections and never move into the recovered state. For some pathogens, individuals may become susceptible to infection again, and the framework becomes an SIS model.  Compartmental models can be modified in numerous ways, with additional states or compartments added as needed; note that the following pages only address the common frameworks.
+
+
+# Research question
+
+[probably want to rename this section, make it more descriptive: types of appropriate rq's, developing an rq, etc]
+
+
+
+# Data
+
+
+
+
+# Compute
+
+
+[code examples]
+
+[links to IDM models]
