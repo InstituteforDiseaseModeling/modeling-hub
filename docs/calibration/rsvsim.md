@@ -86,6 +86,7 @@ The calibration process is working, but results are in need of tuning.
 - Antibody levels may be removed as a calibration target, instead used as a "sense check" on output.
 - Currently working through some data issues: different data types are from different geographies, and much of the target geography (Kilifi, Kenya) does not have antibody data in the correct form for the model.
 
+Current calibration has identified important parameters as well as those that may not need to be calibration targets. Additionally, calibration output has helped to identify model components that may contain bugs.
 
 
 [Script] (https://github.com/ctedijanto/RSVsim/blob/cw-calibration/scripts/cw/extract_params.py) to extract parameters.  QUESTION: where does this extract params from, and what's it doing with them? EG, feeding into the model, capturing outputs from calbration runs, or..? (Creates the param_docs, which looks like a subset of params listed on the spreadsheet, but doesn't include values)
