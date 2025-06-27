@@ -21,7 +21,7 @@ This vignette demonstrates a process for parameter selection, and provides tips 
 
 [RSVsim] (https://github.com/ctedijanto/RSVsim), a module built on the [Starsim] (https://starsim.org/) framework.
 
-In brief, RSVsim is an agent-based model based on the model published by [Kinyanjui et al, 2015] (https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0138018). Building upon an S-I-R framework, RSVsim also includes a detailed network structure that includes households, schools, and community contacts. Household structures are built using DHS age and household size data, and new pppppppp;;;;;households form as individuals age. School networks provide age-specific contacts for children. Community networks provide age-assortative contacts from across the entire population. For more information on model structure, see the [RSVsim Readme] (https://github.com/ctedijanto/RSVsim/tree/cw-calibration).
+In brief, RSVsim is an agent-based model based on the model published by [Kinyanjui et al, 2015] (https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0138018). Building upon an S-I-R framework, RSVsim also includes a detailed network structure that includes households, schools, and community contacts. Household structures are built using DHS age and household size data, and new households form as individuals age. School networks provide age-specific contacts for children. Community networks provide age-assortative contacts from across the entire population. For more information on model structure, see the [RSVsim Readme] (https://github.com/ctedijanto/RSVsim/tree/cw-calibration).
 
 
 ### Resource requirements
