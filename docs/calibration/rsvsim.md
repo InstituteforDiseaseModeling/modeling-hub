@@ -82,7 +82,6 @@ In summary, the calibration script does the following:
     # start timer
     sc.tic()
     ```
-
 2. Initialize parameters:
     - Creating a results directory to store calibration outputs
     - Determine the number of workers for parallel processing
@@ -121,7 +120,6 @@ In summary, the calibration script does the following:
 
     calib_params
     ```
-
 3. Set up the simulations.
     - Read in demographic data (e.g. age distributions, fertility rates, death rates)
     - Construct modules: RSV disease module, pregnancy module, deaths module.
@@ -173,7 +171,6 @@ In summary, the calibration script does the following:
         demographics=[pregnancy, death],
     )
     ```
-
 4. Define a modify_sim function to adjust parameters dynamically during calibration.
 ??? note "Code example: define modify-sim function"
 
@@ -216,7 +213,6 @@ In summary, the calibration script does the following:
 
         return sim
     ```
-
 5. Process population and epidemiological data, including:
     - Age distributions, using DHS data from Kilifi, Kenya
     - Weekly and cumulative RSV hospitalizations for children aged 0 - 11 months from 2010 - 2016 (from Brand et al)
@@ -369,7 +365,6 @@ In summary, the calibration script does the following:
         f"Log mean neutralizing antibodies at birth = {np.round(nab_birth_gmt_log, 3)}; SD on log scale = {np.round(nab_birth_sd_log, 3)}"
     )
     ```
-
 6. Define simulation components that extract and compare (using a statistical model) observed and simulated data on:
     - Weekly hospitalizations
     - Cumulative hospitalizations by age in months
@@ -592,7 +587,6 @@ In summary, the calibration script does the following:
 
     callback = SaveResults(components, resdir)
     ```
-
 7. Execute calibration using Starsim's Calibration class
 ??? note "Code example: execute calibration"
 
@@ -667,7 +661,6 @@ In summary, the calibration script does the following:
             if os.path.exists(fn):
                 os.remove(fn)
     ```
-
 8. Visualize results on:
     - Optimization history
     - Parameter importance
@@ -824,7 +817,6 @@ In summary, the calibration script does the following:
     fig.tight_layout(pad=2.0, h_pad=2.0)
     fig.show()
     ```
-
 9. "Sense check" where best model parameter outputs are compared to published data to look for congruency.
 ??? note "Code example: sense check results"
 
