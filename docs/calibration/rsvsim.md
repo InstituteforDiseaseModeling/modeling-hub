@@ -48,7 +48,7 @@ For a step-by-step guide to calibrate RSVsim, see the [Quarto document](https://
 
 In summary, the calibration script does the following:
 
-1. Initial setup: installing the model, importing libraries, and setting working directories.
+- 1\. Initial setup: installing the model, importing libraries, and setting working directories.
 ??? note "Code example: initial setup"
 
     ```py
@@ -83,7 +83,7 @@ In summary, the calibration script does the following:
     # start timer
     sc.tic()
     ```
-2. Initialize parameters:
+- 2\. Initialize parameters:
     - Creating a results directory to store calibration outputs
     - Determine the number of workers for parallel processing
     - Set calibration parameters, such as the number of trials and specific parameter ranges for RSV dynamics
@@ -121,7 +121,7 @@ In summary, the calibration script does the following:
 
     calib_params
         ```
-3. Set up the simulations.
+- 3\. Set up the simulations.
     - Read in demographic data (e.g. age distributions, fertility rates, death rates)
     - Construct modules: RSV disease module, pregnancy module, deaths module.
     - Calculate time vectors
@@ -172,7 +172,7 @@ In summary, the calibration script does the following:
         demographics=[pregnancy, death],
     )
     ```
-4. Define a modify_sim function to adjust parameters dynamically during calibration.
+- 4\. Define a modify_sim function to adjust parameters dynamically during calibration.
 ??? note "Code example: define modify-sim function"
 
     ```py
@@ -214,7 +214,7 @@ In summary, the calibration script does the following:
 
         return sim
     ```
-5. Process population and epidemiological data, including:
+- 5\. Process population and epidemiological data, including:
     - Age distributions, using DHS data from Kilifi, Kenya
     - Weekly and cumulative RSV hospitalizations for children aged 0 - 11 months from 2010 - 2016 (from Brand et al)
     - Neutralizing antibody titer by age and distribution of levels at birth (from Simoes et al)
@@ -366,7 +366,7 @@ In summary, the calibration script does the following:
         f"Log mean neutralizing antibodies at birth = {np.round(nab_birth_gmt_log, 3)}; SD on log scale = {np.round(nab_birth_sd_log, 3)}"
     )
     ```
-6. Define simulation components that extract and compare (using a statistical model) observed and simulated data on:
+- 6\. Define simulation components that extract and compare (using a statistical model) observed and simulated data on:
     - Weekly hospitalizations
     - Cumulative hospitalizations by age in months
     - Neutralizing antibody levels at birth (means and standard deviations)
@@ -550,7 +550,7 @@ In summary, the calibration script does the following:
     ]
     ```
 
-    ## Create callback function
+    **Create callback function**
     ```py
     # | label: callback-function
     def clean_name(s):
@@ -588,10 +588,10 @@ In summary, the calibration script does the following:
 
     callback = SaveResults(components, resdir)
     ```
-7. Execute calibration using Starsim's Calibration class
+- 7\. Execute calibration using Starsim's Calibration class
 ??? note "Code example: execute calibration"
 
-    ## Define calibration parameters
+    **## **Define calibration parameters**
 
     ```py
     # | label: define-calibration-parameters
@@ -606,7 +606,7 @@ In summary, the calibration script does the following:
     )
     ```
 
-    ## Calibrate!
+    **Calibrate**
 
     ```py
     # | label: calibrate
@@ -662,7 +662,7 @@ In summary, the calibration script does the following:
             if os.path.exists(fn):
                 os.remove(fn)
     ```
-8. Explore and visualize results on:
+- 8\. Explore and visualize results on:
     - Optimization history
     - Parameter importance
     - Parameter density distributions
@@ -684,7 +684,7 @@ In summary, the calibration script does the following:
 
     **Slice plot**
 
-    ```{python}
+    ```py
     # | label: plot_slice
     calib.plot_optuna(methods=["plot_slice"])
     ```
@@ -818,7 +818,7 @@ In summary, the calibration script does the following:
     fig.tight_layout(pad=2.0, h_pad=2.0)
     fig.show()
     ```
-9. "Sense check" where best model parameter outputs are compared to published data to look for congruency.
+- 9\. "Sense check" where best model parameter outputs are compared to published data to look for congruency.
 ??? note "Code example: sense check results"
 
     ```py
@@ -1169,11 +1169,8 @@ In summary, the calibration script does the following:
     plt.show()
     ```
 
-    **Age-seroprevalence curves**
-    ```
 
 Maximum likelihood and mean squared error are used to compare calibration and model output with actual data.
-
 
 ### Current findings
 
@@ -1181,22 +1178,20 @@ The calibration process is working, but results are in need of tuning.
 
 - Age patterns are still not matching, missing a peak in hospitalizations at one month of age.
 - Antibody components of the model may have a bug, as output patterns are inaccurate (all titer levels show up as flat lines).
-- Age bins may be removed and a functional form with (2) parameters used instead for probability of hospitalization by age; reduces number of age parameters needed and enables the addition of a diease severity parameter.  Additionally, probability of infection may be included in this upated age distribution, thereby removing the need to include history of exposures (due to lack of granularity in this data and the fact that it likely correlates strongly with age anyway).
+- Age bins may be removed and a functional form with (2) parameters used instead for probability of hospitalization by age; reduces number of age parameters needed and enables the addition of a disease severity parameter.  Additionally, probability of infection may be included in this updated age distribution, thereby removing the need to include history of exposures (due to lack of granularity in this data and the fact that it likely correlates strongly with age anyway).
 - Antibody levels may be removed as a calibration target, instead used as a "sense check" on output.
 - Currently working through some data issues: different data types are from different geographies, and much of the target geography (Kilifi, Kenya) does not have antibody data in the correct form for the model.
 
 Current calibration has identified important parameters as well as those that may not need to be calibration targets. Additionally, calibration output has helped to identify model components that may contain bugs.
 
 
-[Script](https://github.com/ctedijanto/RSVsim/blob/cw-calibration/scripts/cw/extract_params.py) to extract parameters.  QUESTION: where does this extract params from, and what's it doing with them? EG, feeding into the model, capturing outputs from calbration runs, or..? (Creates the param_docs, which looks like a subset of params listed on the spreadsheet, but doesn't include values)
-
-
+[Script](https://github.com/ctedijanto/RSVsim/blob/cw-calibration/scripts/cw/extract_params.py) to extract parameters.  QUESTION: where does this extract params from, and what's it doing with them? EG, feeding into the model, capturing outputs from calibration runs, or..? (Creates the param_docs, which looks like a subset of params listed on the spreadsheet, but doesn't include values)
 
 ## Lessons learned and best practices
 
 Document as you go!
 
-Createing notebooks/Quarto docs to run processes helps ensure repeatability.
+Creating notebooks/Quarto docs to run processes helps ensure repeatability.
 
 THE SPREADSHEET OF PARAMETERS https://bmgf-my.sharepoint.com/:x:/g/personal/christine_wen_gatesfoundation_org/ETxM7BTpOudMklHC3z7mAUUB_b1DWhpPnUUs7Kb1-LGjag?e=Z1OhpM
 
