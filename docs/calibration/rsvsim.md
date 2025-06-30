@@ -539,7 +539,7 @@ In summary, the calibration script does the following:
     )
     ```
 
-    **Combine components:**
+    **Combine components**
     ```py
     # | label: combine-components
     components = [
@@ -591,7 +591,7 @@ In summary, the calibration script does the following:
 - 7\. Execute calibration using Starsim's Calibration class
 ??? note "Code example: execute calibration"
 
-    **## **Define calibration parameters**
+    **Define calibration parameters**
 
     ```py
     # | label: define-calibration-parameters
@@ -636,12 +636,6 @@ In summary, the calibration script does the following:
     ```py
     # | label: best-pars
     calib.best_pars
-    ```
-
-    ```py
-    # | label: calibration-check
-    # TODO: debug? takes a while to run
-    # calib.check_fit(do_plot=True)
     ```
 
     ```py
