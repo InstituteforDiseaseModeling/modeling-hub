@@ -83,6 +83,8 @@ In summary, the calibration script does the following:
     # start timer
     sc.tic()
     ```
+
+
 - 2\. Initialize parameters:
     - Creating a results directory to store calibration outputs
     - Determine the number of workers for parallel processing
@@ -120,7 +122,8 @@ In summary, the calibration script does the following:
     calib_params = dict({"n_trials": 10})
 
     calib_params
-        ```
+    ```
+
 - 3\. Set up the simulations.
     - Read in demographic data (e.g. age distributions, fertility rates, death rates)
     - Construct modules: RSV disease module, pregnancy module, deaths module.
@@ -172,6 +175,7 @@ In summary, the calibration script does the following:
         demographics=[pregnancy, death],
     )
     ```
+
 - 4\. Define a modify_sim function to adjust parameters dynamically during calibration.
 ??? note "Code example: define modify-sim function"
 
@@ -261,7 +265,7 @@ In summary, the calibration script does the following:
     print(kilifi_age_month_counts)
     ```
 
-    **1. Weekly hospitalizations 2010-2016 among children 0-11m**
+    **Weekly hospitalizations 2010-2016 among children 0-11m**
 
     Daily hospitalizations for RSV in Kilifi from 2000-2016 were sourced from [Brand, et al. 2020](https://elifesciences.org/articles/47003) ([Github repo](https://github.com/SamuelBrand1/RSVHouseholdModel/blob/master/daily_RSV_hosp.jld)). Hospitalizations after 2010 were used to allow burn-in time for the model. For smoothing, we aggregated the data to weekly hospitalizations in <1yo (directly below) and cumulative hospitalizations by age in months for <1yo (next chunk).
 
@@ -320,7 +324,7 @@ In summary, the calibration script does the following:
     year_week_hosp_data
     ```
 
-    **2. Cumulative hospitalizations 2010-2016 by age in months, 0-11m**
+    **Cumulative hospitalizations 2010-2016 by age in months, 0-11m**
 
     ```py
     # | label: age_hosp_data
@@ -346,7 +350,7 @@ In summary, the calibration script does the following:
     age_hosp_data
     ```
 
-    **3. Distribution of neutralizing antibodies at birth**
+    **Distribution of neutralizing antibodies at birth**
 
     Cord blood antibody levels were sourced from an interim analysis of Phase 2b trials for RSVpreF ([Simoes et al., 2022](https://www.nejm.org/doi/10.1056/NEJMoa2106062)). The values below come directly from Appendix Table S16 (placebo arm, combined A/B).
 
@@ -366,6 +370,7 @@ In summary, the calibration script does the following:
         f"Log mean neutralizing antibodies at birth = {np.round(nab_birth_gmt_log, 3)}; SD on log scale = {np.round(nab_birth_sd_log, 3)}"
     )
     ```
+
 - 6\. Define simulation components that extract and compare (using a statistical model) observed and simulated data on:
     - Weekly hospitalizations
     - Cumulative hospitalizations by age in months
@@ -587,6 +592,7 @@ In summary, the calibration script does the following:
 
     callback = SaveResults(components, resdir)
     ```
+
 - 7\. Execute calibration using Starsim's Calibration class
 ??? note "Code example: execute calibration"
 
@@ -655,11 +661,12 @@ In summary, the calibration script does the following:
             if os.path.exists(fn):
                 os.remove(fn)
     ```
+
 - 8\. Explore and visualize results on:
     - Optimization history
     - Parameter importance
     - Parameter density distributions
-    - Actual vs expected results for key metrics (mean squared error was used to compare model output with actual data)
+    - Actual vs expected results for key metrics (Using Dan Klein's GammaPoisson calibration component, but may switch to Normal which is similar to a mean standard error comparison)
 ??? note "Code example: explore results"
 
     **Optimization history**
@@ -811,6 +818,7 @@ In summary, the calibration script does the following:
     fig.tight_layout(pad=2.0, h_pad=2.0)
     fig.show()
     ```
+
 - 9\. "Sense check" where best model parameter outputs are compared to published data to look for congruency.
 ??? note "Code example: sense check results"
 
@@ -1176,7 +1184,6 @@ The calibration process is working, but results are in need of tuning.
 Current calibration has identified important parameters as well as those that may not need to be calibration targets. Additionally, calibration output has helped to identify model components that may contain bugs.
 
 
-[Script](https://github.com/ctedijanto/RSVsim/blob/cw-calibration/scripts/cw/extract_params.py) to extract parameters.  QUESTION: where does this extract params from, and what's it doing with them? EG, feeding into the model, capturing outputs from calibration runs, or..? (Creates the param_docs, which looks like a subset of params listed on the spreadsheet, but doesn't include values)
 
 
 ## Lessons learned and best practices
@@ -1191,4 +1198,5 @@ Utilize diagnostics prior to jumping fully into calibration (complex models can 
 
 Calibration processes can point out where the model needs to get tweaked - poor fits can illuminate problematic areas of the model, or show params that shouldn't be targets of calibration
 
-Note: that the RSVsim repo I've got links to is private, so links may not work when we share this... the RSV model itself is not public (Jamie & Christine were ok with the work being shared, and none of the data is private). Also, the work is in active development so the process is undergoing change.
+Note: that the RSVsim repo I've got links to is private, so links may not work when we share this... the RSV model itself is not public (Jamie & Christine were ok with the work being shared, and none of the data is private). Also, the work is in active development so the process is undergoing change. [Script](https://github.com/ctedijanto/RSVsim/blob/cw-calibration/scripts/cw/extract_params.py) to extract parameters.  Experimental right now: intent is to pull params as a base for the spreadsheet.
+
