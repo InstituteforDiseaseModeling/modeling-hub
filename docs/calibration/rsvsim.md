@@ -1188,9 +1188,9 @@ Current calibration has identified important parameters as well as those that ma
 
 ## Lessons learned and best practices
 
-Document as you go!
+This is going to be a better curated list, currently rough draft/note form.
 
-Creating notebooks/Quarto docs to run processes helps ensure repeatability.
+Document as you go! Creating notebooks/Quarto docs to run processes helps ensure repeatability.
 
 [THE SPREADSHEET OF PARAMETERS](https://bmgf-my.sharepoint.com/:x:/g/personal/christine_wen_gatesfoundation_org/ETxM7BTpOudMklHC3z7mAUUB_b1DWhpPnUUs7Kb1-LGjag?e=Z1OhpM)
 
