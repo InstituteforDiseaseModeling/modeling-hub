@@ -21,7 +21,7 @@ This vignette demonstrates a process for parameter selection, and provides tips 
 
 [RSVsim](https://github.com/ctedijanto/RSVsim), a module built on the [Starsim](https://starsim.org/) framework.
 
-In brief, RSVsim is an agent-based model based on the model published by [Kinyanjui et al, 2015] (https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0138018). Building upon an S-I-R framework, RSVsim also includes a detailed network structure that includes households, schools, and community contacts. Household structures are built using DHS age and household size data, and new households form as individuals age. School networks provide age-specific contacts for children. Community networks provide age-assortative contacts from across the entire population. For more information on model structure, see the [RSVsim Readme](https://github.com/ctedijanto/RSVsim/tree/cw-calibration).
+In brief, RSVsim is an agent-based model based on the model published by [Kinyanjui et al, 2015](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0138018). Building upon an S-I-R framework, RSVsim also includes a detailed network structure that includes households, schools, and community contacts. Household structures are built using DHS age and household size data, and new households form as individuals age. School networks provide age-specific contacts for children. Community networks provide age-assortative contacts from across the entire population. For more information on model structure, see the [RSVsim Readme](https://github.com/ctedijanto/RSVsim/tree/cw-calibration).
 
 
 ### Resource requirements
@@ -372,7 +372,7 @@ In summary, the calibration script does the following:
     - Neutralizing antibody levels at birth (means and standard deviations)
 ??? note "Code example: define simulation components"
 
-    **1. Weekly hospitalizations 2010-2016 among children 0-11m**
+    **Weekly hospitalizations 2010-2016 among children 0-11m**
 
     ```py
     # | label: component-year-week-hosp-data
@@ -422,7 +422,7 @@ In summary, the calibration script does the following:
     comp_year_week_hosp
     ```
 
-    **2. Cumulative hospitalizations 2010-2016 by age in months, 0-11m**
+    **Cumulative hospitalizations 2010-2016 by age in months, 0-11m**
 
     ```py
     # | label: component-age-hosp-data
@@ -471,7 +471,7 @@ In summary, the calibration script does the following:
     comp_age_hosp_data
     ```
 
-    **3. Distribution of neutralizing antibodies at birth**
+    **Distribution of neutralizing antibodies at birth**
 
     ```py
     # | label: component-nab-birth-gmt-log
@@ -556,7 +556,6 @@ In summary, the calibration script does the following:
     def clean_name(s):
         ret = re.sub(r"[^A-Za-z0-9]+", "_", s)
         return ret
-
 
     class SaveResults:
         def __init__(self, components, resdir):
@@ -660,7 +659,7 @@ In summary, the calibration script does the following:
     - Optimization history
     - Parameter importance
     - Parameter density distributions
-    - Actual vs expected results for key metrics
+    - Actual vs expected results for key metrics (mean squared error was used to compare model output with actual data)
 ??? note "Code example: explore results"
 
     **Optimization history**
@@ -1164,8 +1163,6 @@ In summary, the calibration script does the following:
     ```
 
 
-Maximum likelihood and mean squared error are used to compare calibration and model output with actual data.
-
 ### Current findings
 
 The calibration process is working, but results are in need of tuning.
@@ -1181,19 +1178,17 @@ Current calibration has identified important parameters as well as those that ma
 
 [Script](https://github.com/ctedijanto/RSVsim/blob/cw-calibration/scripts/cw/extract_params.py) to extract parameters.  QUESTION: where does this extract params from, and what's it doing with them? EG, feeding into the model, capturing outputs from calibration runs, or..? (Creates the param_docs, which looks like a subset of params listed on the spreadsheet, but doesn't include values)
 
+
 ## Lessons learned and best practices
 
 Document as you go!
 
 Creating notebooks/Quarto docs to run processes helps ensure repeatability.
 
-THE SPREADSHEET OF PARAMETERS https://bmgf-my.sharepoint.com/:x:/g/personal/christine_wen_gatesfoundation_org/ETxM7BTpOudMklHC3z7mAUUB_b1DWhpPnUUs7Kb1-LGjag?e=Z1OhpM
+[THE SPREADSHEET OF PARAMETERS](https://bmgf-my.sharepoint.com/:x:/g/personal/christine_wen_gatesfoundation_org/ETxM7BTpOudMklHC3z7mAUUB_b1DWhpPnUUs7Kb1-LGjag?e=Z1OhpM)
 
 Utilize diagnostics prior to jumping fully into calibration (complex models can easily hide small bugs that have huge impacts)
 
 Calibration processes can point out where the model needs to get tweaked - poor fits can illuminate problematic areas of the model, or show params that shouldn't be targets of calibration
 
-
-
-
-#Note that the RSVsim repo I've got links to is private, so links may not work when we share this... the RSV model itself is not public (Jamie & Christine were ok with the work being shared, and none of the data is private)
+Note: that the RSVsim repo I've got links to is private, so links may not work when we share this... the RSV model itself is not public (Jamie & Christine were ok with the work being shared, and none of the data is private). Also, the work is in active development so the process is undergoing change.
