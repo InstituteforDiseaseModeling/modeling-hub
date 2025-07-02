@@ -29,6 +29,22 @@ same results every time. They are able to predict the various properties of path
 estimate the duration of epidemics, and can be used to understand how different situations or
 interventions can impact the outcome of pathogen spread.
 
+## Parameter table
+
+The following table describes the parameters used by the ODEs for each of the compartmental models described further in this section. 
+
+| Symbol      | Description                                      |
+|-------------|--------------------------------------------------|
+| $S$         | Number of susceptible individuals                |
+| $E$         | Number of exposed (infected, not infectious)     |
+| $I$         | Number of infectious individuals                 |
+| $R$         | Number of recovered individuals                  |
+| $\beta$     | Transmission (infection) rate                    |
+| $\sigma$    | Incubation (progression) rate                    |
+| $\gamma$    | Recovery rate                                    |
+| $\xi$       | Rate of loss of immunity (SEIRS only)            |
+| $\mu, \nu$  | Birth and death rates (vital dynamics)           |
+
  <!-- want to include:
 want to go through all the properties of CMs:
 deterministic, fractional people

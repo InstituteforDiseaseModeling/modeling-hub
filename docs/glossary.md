@@ -3,9 +3,6 @@
 Ordinary differential equation
 : A differential equation containing one or more functions of one independent variable and its derivatives.
 
-Ordinary differential equations
-: Differential equations containing one or more functions of one independent variable and its     derivatives.
-
 Deterministic
 : Characterized by the output being fully determined by the parameter values and the initial conditions. Given the same inputs, a deterministic model will always produce the same output.
 
@@ -37,3 +34,19 @@ SIRS model
 
 SIS model
 : A generic epidemiological model that provides a simplified means of describing the transmission of an infectious disease through individuals where those individuals can pass through the following five states: susceptible, infectious, and susceptible.
+
+likelihood function
+
+diagnostic plot
+
+calibration curve
+
+parameter sensitivity plot
+
+posterior distribution
+
+pseudo-likelihood function
+
+history matching
+
+Bayesian optimization
