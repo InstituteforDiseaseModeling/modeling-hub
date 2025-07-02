@@ -53,12 +53,12 @@ talk more about strengths, what they're good at -->
 
 As previously mentioned, compartmental models group individuals into specific categories, including susceptible, exposed, infectious, and recovered. Which categories are included into specific models is dependent on the pathogen of interest and its transmission properties.
 
-The following pages describe in detail the basic types of compartmental models. The most commonly used framework is the SIR model, where individuals move from a susceptible class to an infectious class and then finally to a recovered (or removed) class. If immunity wanes, the model becomes an SIRS model as individuals move back into the susceptible class. Some pathogens include an extended period of incubation, where individuals have been exposed but are not yet infectious; the framework then becomes a SIER model, where individuals move through an exposed class prior to the infectious state. Waning immunity in this framework would then create a SEIRS model. The final framework of compartmental models is the SI model, where individuals experience lifelong infections and never move into the recovered state. For some pathogens, individuals may become susceptible to infection again, and the framework becomes an SIS model.  Compartmental models can be modified in numerous ways, with additional states or compartments added as needed; note that the following pages only address the common frameworks.
+The following pages describe in detail the basic types of compartmental models. The most commonly used framework is the SIR model, where individuals move from a susceptible class to an infectious class and then finally to a recovered (or removed) class. If immunity wanes, the model becomes an SIRS model as individuals move back into the susceptible class. Some pathogens include an extended period of incubation, where individuals have been exposed but are not yet infectious; the framework then becomes a SEIR model, where individuals move through an exposed class prior to the infectious state. Waning immunity in this framework would then create a SEIRS model. The final framework of compartmental models is the SI model, where individuals experience lifelong infections and never move into the recovered state. For some pathogens, individuals may become susceptible to infection again, and the framework becomes an SIS model.  Compartmental models can be modified in numerous ways, with additional states or compartments added as needed; note that the following pages only address the common frameworks.
 
 
 # Research question
 
-[probably want to rename this section, make it more descriptive: types of appropriate rq's, developing an rq, etc]
+<!-- probably want to rename this section, make it more descriptive: types of appropriate rq's, developing an rq, etc -->
 
 
 
@@ -70,6 +70,6 @@ The following pages describe in detail the basic types of compartmental models. 
 # Compute
 
 
+<!-- will want to have in here:
 [code examples]
-
-[links to IDM models]
+[links to IDM models] -->
