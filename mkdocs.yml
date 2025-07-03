@@ -67,6 +67,7 @@ markdown_extensions:
       generic: true
   - pymdownx.snippets: # glossary and snippet reuse
      # auto_append: customization/includes/glossary.md #hitting permissionerror
+  - pymdownx.blocks.details: # allows nesting of collapsible code
 
 # markdown formatting
   - pymdownx.highlight: # syntax highlighting for code blocks
