@@ -37,9 +37,9 @@ nav:
     - models/index.md
     - Compartmental Models:
       - models/compartmental/index.md
-      - models/compartmental/SI.md
       - models/compartmental/SIR.md
       - models/compartmental/SEIR.md
+      - models/compartmental/SI.md
   - Calibration:
     - calibration/index.md
     - calibration/math-basics.md
