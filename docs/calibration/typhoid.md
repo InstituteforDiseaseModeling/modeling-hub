@@ -1,3 +1,0 @@
-# Typhoid Model Comparison
-
-Notebook

@@ -1,3 +1,0 @@
-# LASER-measles
-
-Process doc

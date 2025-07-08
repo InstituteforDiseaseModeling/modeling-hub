@@ -1,0 +1,3 @@
+# Version Management
+
+To be able to later reproduce your results, ensure your workflow stores or otherwise records versions of _everything_. We often prefer to store inputs (e.g. GitHub hashes and local deltas) as opposed to outputs (big files from simulations). Docker is typically not worth the effort in our experience, but is a worthwhile consideration. Consider an experiment tracking tool, like MLFlow.

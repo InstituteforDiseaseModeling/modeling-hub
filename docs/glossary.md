@@ -35,6 +35,8 @@ SIRS model
 SIS model
 : A generic epidemiological model that provides a simplified means of describing the transmission of an infectious disease through individuals where those individuals can pass through the following five states: susceptible, infectious, and susceptible.
 
+[TBD]: <> (complete the definitions for these terms)
+
 likelihood function
 
 diagnostic plot
