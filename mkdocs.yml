@@ -42,10 +42,24 @@ nav:
       - models/compartmental/SI.md
   - Calibration:
     - calibration/index.md
-    - calibration/math-basics.md
-    - calibration/laser-measles.md
-    - calibration/rsvsim.md
-    - calibration/typhoid.md
+    - calibration/math-theory.md
+    - Process Considerations:
+      - Know Your Data: calibration/process/data.md
+      - calibration/process/visualize.md
+      - calibration/process/likelihood-function.md
+      - calibration/process/coverage.md
+      - calibration/process/workflow.md
+      - calibration/process/edge-case.md
+      - calibration/process/known-parameters.md
+      - calibration/process/parameter-eng.md
+      - calibration/process/small.md
+      - calibration/process/iterate.md
+    - Operational Considerations:
+      - Version Management: calibration/ops/versions.md
+      - calibration/ops/initialization.md
+      - calibration/ops/agents.md 
+      - calibration/ops/replicates.md
+  #  - calibration/rsvsim.md
   - Glossary: glossary.md
 
 watch:
