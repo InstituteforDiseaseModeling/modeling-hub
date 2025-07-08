@@ -1,5 +1,10 @@
 # ModelingHub docs
 
+The ModelingHub is a tool-agnostic set of documentation aimed at presenting the fundamentals around disease modeling, different types of models, and calibration approaches and examples. The material provides a roadmap for learning and relies heavily on links to other educational resources and examples both inside and outside of IDM. The goal is to provide readers with information necessary to select and use the most appropriate model and calibration approach for a given research question and context. 
+
+The built site is currently hosted at https://institutefordiseasemodeling.github.io/modeling-hub/.
+
+## Local builds
 
 This folder includes source code for building the docs. Users are unlikely to need to do this themselves. Instead, view the ModelingHub docs at http://docs.idmod.org/projects/modelinghub. 
 
