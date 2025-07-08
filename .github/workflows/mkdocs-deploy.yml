@@ -1,4 +1,4 @@
-name: ci 
+name: MkDocs Deploy
 on:
   push:
     branches:
@@ -25,5 +25,7 @@ jobs:
           path: .cache 
           restore-keys: |
             mkdocs-material-
-      - run: pip install mkdocs-material 
+      - run: |
+          pip install mkdocs mkdocs-material # Or your specific theme and plugins
+          pip install -r docs/requirements.txt  # If you have a requirements.txt file
       - run: mkdocs gh-deploy --force
