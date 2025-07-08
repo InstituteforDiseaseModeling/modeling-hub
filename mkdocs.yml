@@ -59,7 +59,9 @@ nav:
       - calibration/ops/initialization.md
       - calibration/ops/agents.md 
       - calibration/ops/replicates.md
-  #  - calibration/rsvsim.md
+      - calibration/ops/performance.md
+    - Examples:
+      - RSVsim Parameter Selection: calibration/rsvsim.md
   - Glossary: glossary.md
 
 watch:
