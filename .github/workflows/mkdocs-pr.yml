@@ -20,7 +20,7 @@ jobs:
     - name: Install MkDocs and dependencies
       run: |
         pip install mkdocs mkdocs-material # Or your specific theme and plugins
-        pip install -r requirements.txt  # If you have a requirements.txt file
+        pip install -r docs/requirements.txt  # If you have a requirements.txt file
 
     - name: Build MkDocs site
       run: mkdocs build
