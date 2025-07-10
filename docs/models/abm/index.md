@@ -16,7 +16,7 @@ Picking the correct model for a particular research question often does not have
 
 The hallmark of an ABM is the rules we can assign to each individual or agent. The flexibility and power of agent-based models makes them one of the best options for modeling  of research questions that require features such as:
 
-1. Heterogenity in individual characteristics or risk factors. We can give each individual their own suite of characteristics, such as rate of infection, infection history, age, sex, or other risk factors.
+1. Heterogeneity in individual characteristics or risk factors. We can give each individual their own suite of characteristics, such as rate of infection, infection history, age, sex, or other risk factors.
 
 2. Complex contact networks. We can assign each individual their own set of contacts, create community or social networks, or even include migration patterns. Further, for vector-borne diseases, we can include specific contact rates for human-vector interactions.
 
