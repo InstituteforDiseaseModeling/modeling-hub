@@ -40,6 +40,8 @@ nav:
       - models/compartmental/SIR.md
       - models/compartmental/SEIR.md
       - models/compartmental/SI.md
+    - Agent-based Models:
+      - models/abm/index.md
   - Calibration:
     - calibration/index.md
     - calibration/math-theory.md
