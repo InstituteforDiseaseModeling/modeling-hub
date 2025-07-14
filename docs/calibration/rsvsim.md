@@ -59,11 +59,14 @@ To calibrate RSVsim yourself, the interactive [Quarto document](https://github.c
 
     This Quarto document is not publicly hosted, and is only accessible to users with access to the private GitHub repository. Relevant code examples have been shared below, but as this workflow is still in progress, they may not be up to date.
 
-In summary, the calibration workflow does the following:
+In summary, the RSVsim calibration workflow has the following steps:
 
-1. Initial setup: Installing the model, importing libraries, and setting working directories.
+1. Initial setup:
+    - Install the model
+    - Import libraries
+    - Set working directories
 
-    /// details | Code example: initial setup
+    /// details | Code example: Initial setup
 
         ```py
         # | label: setup
@@ -100,11 +103,11 @@ In summary, the calibration workflow does the following:
     ///
 
 2. Initialize parameters:
-    - Creating a results directory to store calibration outputs
+    - Create a results directory to store calibration outputs
     - Determine the number of workers for parallel processing
     - Set calibration parameters, such as the number of trials and specific parameter ranges for RSV dynamics
 
-    /// details | Code example: initialize parameters
+    /// details | Code example: Initialize parameters
 
         ```py
         # | label: set-parameters
@@ -142,10 +145,10 @@ In summary, the calibration workflow does the following:
 
 3. Set up the simulations:
     - Read in demographic data (e.g. age distributions, fertility rates, death rates)
-    - Construct modules: RSV disease module, pregnancy module, deaths module.
+    - Construct modules: RSV disease module, pregnancy module, deaths module
     - Calculate time vectors
 
-    /// details |Code example: set up the simulation
+    /// details | Code example: Set up the simulation
 
         ```py
         rsv = rsvsim.RSV(unit="week", dt=1, pars={"max_exposure": 0.25})
@@ -194,9 +197,9 @@ In summary, the calibration workflow does the following:
         ```
     ///
 
-4. Define a `modify_sim` function to adjust parameters dynamically during calibration.
+4. Define a `modify_sim` function to adjust parameters dynamically during calibration
 
-    /// details | Code example: define `modify-sim` function
+    /// details | Code example: Define `modify-sim` function
 
         ```py
         # Modify given simulation with calibration parameters and random seed
@@ -241,10 +244,12 @@ In summary, the calibration workflow does the following:
 
 5. Process population and epidemiological data, including:
     - Age distributions, using DHS data from Kilifi, Kenya
-    - Weekly and cumulative RSV hospitalizations for children aged 0 - 11 months from 2010 - 2016 (from Brand et al)
-    - Neutralizing antibody titer by age and distribution of levels at birth (from Simoes et al)
+    - Weekly and cumulative RSV hospitalizations for children aged 0 - 11 months from 2010 - 2016 (from [Brand, et al. 2020](https://elifesciences.org/articles/47003))
+     - Neutralizing antibody titer by age and distribution of levels at birth (from [Simoes et al., 2022](https://www.nejm.org/doi/10.1056/NEJMoa2106062))
 
-    /// details | Code example: process population and epidemiological data
+    /// details | Code example: Process input data
+
+        **Create age distributions from Kilifi, Kenya DHS data**
 
         ```py
         # | label: dhs-denominator
@@ -287,10 +292,12 @@ In summary, the calibration workflow does the following:
         print(kilifi_age_month_counts)
         ```
 
-        **Weekly hospitalizations 2010-2016 among children 0-11m**
+        **Hospitalizations from 2010 - 2016 among children 0 - 11 months**
 
-        Daily hospitalizations for RSV in Kilifi from 2000-2016 were sourced from [Brand, et al. 2020](https://elifesciences.org/articles/47003) ([Github repo](https://github.com/SamuelBrand1/RSVHouseholdModel/blob/master/daily_RSV_hosp.jld)). Hospitalizations after 2010 were used to allow burn-in time for the model. For smoothing, we aggregated the data to weekly hospitalizations in <1yo (directly below) and cumulative hospitalizations by age in months for <1yo (next chunk).
+        Daily hospitalizations for RSV in Kilifi from 2000-2016 were sourced from [Brand, et al. 2020](https://elifesciences.org/articles/47003) ([Github repo](https://github.com/SamuelBrand1/RSVHouseholdModel/blob/master/daily_RSV_hosp.jld)). Hospitalizations after 2010 were used to allow burn-in time for the model. For smoothing, we aggregated the data to weekly hospitalizations in < 1 year old and cumulative hospitalizations by age in months for < 1 year old.
 
+
+        Use daily hospitalization data to calculate weekly hospitalizations:
         ```py
         # | label: year_week_hosp_data
         daily_hosp_data = pd.read_csv(os.path.join(rsvsim.root, "test", "daily_RSV_hosp.csv"))
@@ -346,7 +353,7 @@ In summary, the calibration workflow does the following:
         year_week_hosp_data
         ```
 
-        **Cumulative hospitalizations 2010-2016 by age in months, 0-11m**
+        Calculate cumulative hospitalizations:
 
         ```py
         # | label: age_hosp_data
@@ -371,8 +378,7 @@ In summary, the calibration workflow does the following:
 
         age_hosp_data
         ```
-
-        **Distribution of neutralizing antibodies at birth**
+        **Distribution of neutralizing antibodies at birth:**
 
         Cord blood antibody levels were sourced from an interim analysis of Phase 2b trials for RSVpreF ([Simoes et al., 2022](https://www.nejm.org/doi/10.1056/NEJMoa2106062)). The values below come directly from Appendix Table S16 (placebo arm, combined A/B).
 
@@ -399,9 +405,9 @@ In summary, the calibration workflow does the following:
     - Cumulative hospitalizations by age in months
     - Neutralizing antibody levels at birth (means and standard deviations)
 
-    /// details | Code example: define simulation components
+    /// details | Code example: Define simulation components
 
-        **Weekly hospitalizations 2010-2016 among children 0-11m**
+        **Define simulation components for weekly hospitalizations:**
 
         ```py
         # | label: component-year-week-hosp-data
@@ -450,8 +456,7 @@ In summary, the calibration workflow does the following:
 
         comp_year_week_hosp
         ```
-
-        **Cumulative hospitalizations 2010-2016 by age in months, 0-11m**
+        **Define simulation components for cumulative hospitalizations:**
 
         ```py
         # | label: component-age-hosp-data
@@ -499,8 +504,7 @@ In summary, the calibration workflow does the following:
 
         comp_age_hosp_data
         ```
-
-        **Distribution of neutralizing antibodies at birth**
+        **Define simulation components for distribution of neutralizing antibodies at birth:**
 
         ```py
         # | label: component-nab-birth-gmt-log
@@ -542,9 +546,8 @@ In summary, the calibration workflow does the following:
                 ),  # arbitrary, component considers entire simulated timeframe,
             ),
         )
-        ```
 
-        ```py
+
         # | label: component-nab-birth-sd-log
         comp_nab_birth_sd_log = ss.Normal(
             name="Standard deviation of combined A/B neutralizing antibodies at birth on log scale",
@@ -567,8 +570,13 @@ In summary, the calibration workflow does the following:
             ),
         )
         ```
+    ///
 
-        **Combine components**
+7. Combine components and create callback functions
+
+    /// details | Code example: Combine components and create callback functions
+
+        **Combine components:**
         ```py
         # | label: combine-components
         components = [
@@ -579,7 +587,7 @@ In summary, the calibration workflow does the following:
         ]
         ```
 
-        **Create callback function**
+        **Create callback function:**
         ```py
         # | label: callback-function
         def clean_name(s):
@@ -618,11 +626,11 @@ In summary, the calibration workflow does the following:
         ```
     ///
 
-7. Execute calibration using [Starsim's Calibration class](https://starsim.org/starsim/user_guide/workflows_calibration.html)
+8. Execute calibration using [Starsim's Calibration class](https://starsim.org/starsim/user_guide/workflows_calibration.html)
 
-    /// details | Code example: execute calibration
+    /// details | Code example: Execute calibration
 
-        **Define calibration parameters**
+        **Define calibration parameters:**
 
         ```py
         # | label: define-calibration-parameters
@@ -637,7 +645,7 @@ In summary, the calibration workflow does the following:
         )
         ```
 
-        **Calibrate**
+        **Calibrate:**
 
         ```py
         # | label: calibrate
@@ -662,14 +670,13 @@ In summary, the calibration workflow does the following:
         calib.calibrate()
         ```
 
-        The best-fitting parameters from calibration are:
+        **Store the best-fitting parameters from calibration:**
 
         ```py
         # | label: best-pars
         calib.best_pars
-        ```
 
-        ```py
+
         # | label: combine-callback-files
         for c in components:
             df_list = []
@@ -689,35 +696,35 @@ In summary, the calibration workflow does the following:
         ```
     ///
 
-8. Explore and visualize results on:
+9. Explore and visualize results on:
     - Optimization history
     - Parameter importance
     - Parameter density distributions
-    - Actual vs expected results for key metrics (Using Dan Klein's GammaPoisson calibration component, but may switch to Normal which is similar to a mean standard error comparison)
+    - Actual vs expected results for key metrics
 
-    /// details | Code example: explore results
+    /// details | Code example: Explore results
 
-        **Optimization history**
+        **Optimization history:**
         ```py
         # | label: plot_optimization_history
         calib.plot_optuna(methods=["plot_optimization_history"])
         ```
 
-        **Parameter importances**
+        **Parameter importances:**
 
         ```py
         # | label: plot_param_importances
         calib.plot_optuna(methods=["plot_param_importances"])
         ```
 
-        **Slice plot**
+        **Slice plot:**
 
         ```py
         # | label: plot_slice
         calib.plot_optuna(methods=["plot_slice"])
         ```
 
-        **Parameter distributions**
+        **Parameter distributions:**
 
         ```py
         # | label: plot_parameter_distributions
@@ -773,7 +780,7 @@ In summary, the calibration workflow does the following:
         )
         ```
 
-        **Actual vs. expected**
+        **Actual vs. expected:**
 
         ```py
         # | label: plot-actual-vs-expected
@@ -848,9 +855,9 @@ In summary, the calibration workflow does the following:
         ```
     ///
 
-9. "Sense check" where best model parameter outputs are compared to published data to look for congruency.
+10. Conduct a "sense check" to compare the best model parameter outputs against published data to look for congruency.
 
-    /// details | Code example: sense check results
+    /// details | Code example: "Sense check" calibration results
 
         ```py
         # | label: best-pars-sim
@@ -860,7 +867,7 @@ In summary, the calibration workflow does the following:
         best_pars_sim.run()
         ```
 
-        **RSV disease statistics**
+        **RSV disease statistics:**
 
         From [Nokes, et al. 2008](https://academic.oup.com/cid/article-abstract/46/1/50/338323?redirectedFrom=PDF), active surveillance in Kilifi from 2002-2005:
 
@@ -873,7 +880,7 @@ In summary, the calibration workflow does the following:
         * Incidence of severe RSV-LRTI among infants: 66 cases per 1000 CYO
         * Incidence of RSV hospitalization among infants: 13 cases per 1000 CYO
 
-        * 55-65% of RSV-associated LRTI and severe LRTI was in children >6 months
+        * 55-65% of RSV-associated LRTI and severe LRTI was in children > 6 months
 
         ```py
         # | label: rsv-disease-stats
@@ -1023,7 +1030,7 @@ In summary, the calibration workflow does the following:
         pd.DataFrame(temp)
         ```
 
-        **Severe cases among 1-59 month olds over time**
+        **Severe cases among 1-59 month olds over time:**
 
         Compare to [Wambua, et al. 2022 Fig 4](https://journals.plos.org/plosone/article/figure?id=10.1371/journal.pone.0278066.g004)
 
@@ -1060,7 +1067,7 @@ In summary, the calibration workflow does the following:
         plt.show()
         ```
 
-        **Distribution of nAbs at birth based on maternal health status**
+        **Distribution of nAbs at birth based on maternal health status:**
         ```py
         # | label: nabs-birth
         # Get all nAbs for children
@@ -1117,7 +1124,7 @@ In summary, the calibration workflow does the following:
         plt.show()
         ```
 
-        **Distribution of nAbs at birth by gestational age**
+        **Distribution of nAbs at birth by gestational age:**
         ```py
         # | label: nabs-mother-child-dyad
         # Keep only the last row per mother_uid (gestational_age_delivery not saved per child individual)
@@ -1151,7 +1158,7 @@ In summary, the calibration workflow does the following:
         plt.show()
         ```
 
-        **Distribution of nAbs among infected and non-infected, 0-5yo**
+        **Distribution of nAbs among infected and non-infected, 0-5 y.o.:**
         ```py
         # | label: nabs-by-infection-status
         temp = pd.DataFrame(
@@ -1202,19 +1209,15 @@ In summary, the calibration workflow does the following:
     ///
 
 
-[TBD]: <> (truncate these code examples...simplify so they can just be examples and not all of the code)
-
-[TBD]: <> (pulled out the "current findings" section but may want to add in to the "lessons learned" section a bit about how the iterative process helped identify better calib targets, since some of the antibody data is lacking & model fitting was wonky)
-
 
 ## Lessons learned and best practices
 
 This workflow is an excellent example of the power of documentation:
 
-- The detailed parameter spreadsheet, which captures all relevant parameters, where they can be found in the literature, values from the literature, and confidence in those values will help maintain confidence in model output and provide transparency in model dynamics. Knowing the confidence level in parameters and knowing where information is lacking can help guide future policy in data collection. Further, sensitivity analyses for the model can help show where further research is needed if parameters with low confidence in their values have high model impact.
+- The detailed parameter spreadsheet, which lists all relevant parameters and captures published value ranges along with confidence in those values, will help maintain confidence in model output and provide transparency in model dynamics. Identifying parameters with low confidence or with a lack of information can help guide future policy in data collection. Further, sensitivity analyses for the model can help show where further research is needed for parameters with low confidence but high model impact.
 
 - The Quarto document, similarly to a Jupyter notebook, provides a repeatable and shareable method for calibration. Modifications and changes are captured and documented, saving time for future analyses. Integrated plots and visualization help with immediate assessment of progress.
 
 
-This workflow also exemplifies how to do parameter selection well.  Fitting parameters in agent-based models is a difficult process, due in part to the large number of parameters as well as difficulty in acquiring the data needed to fit them. Tracking all of the desired parameters with sources of data and confidence in reported values helps narrow the selection process, as well as to pick the best parameters to use as calibration targets.
+This workflow also exemplifies how to do parameter selection well.  Fitting parameters in agent-based models is a difficult process, due in part to the large number of parameters as well as difficulty in acquiring the data needed to fit them. Tracking all of the desired parameters with sources of data and confidence in reported values helps narrow the selection process, as well as facilitating the selection of the best parameters to use as calibration targets.
 
