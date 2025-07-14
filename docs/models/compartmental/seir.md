@@ -9,7 +9,7 @@ The SEIR/SEIRS diagram below shows how individuals move through each compartment
 SEIR - SEIRS model
 ///
 
-The infectious rate, $\beta$, controls the rate of spread (probability of transmission between susceptible and infectious individuals); the incubation rate, $\sigma$, is the rate at which latent individuals become infectious (average incubation duration is $1/\sigma$); the recovery rate, $\gamma = 1/D$, is determined by the average duration $D$ of infection; and for the SEIRS model, $\xi$ is the rate at which recovered individuals return to the susceptible state due to loss of immunity. See the [parameter table](index.md#parameter-table) for a reference of all compartmental model parameters.
+The infectious rate, $\beta$, controls the rate of spread (probability of transmission between susceptible and infectious individuals); the incubation rate, $\sigma$, is the rate at which latent individuals become infectious (average incubation duration is $1/\sigma$); the recovery rate, $\gamma = 1/D$, is determined by the average duration $D$ of infection; and for the SEIRS model, $\xi$ is the rate at which recovered individuals return to the susceptible state due to loss of immunity. See the [parameter table](index.md#model-parameters) for a reference of all compartmental model parameters.
 
 ## SEIR model
 
@@ -71,6 +71,8 @@ The following graphs show periodic reintroductions of an SEIR outbreak in a popu
 ///caption
 Figure 3: SEIR periodic outbreaks on reintroduction in a population with vital dynamics
 ///
+
+------
 
 ## SEIRS model
 

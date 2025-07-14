@@ -17,7 +17,7 @@ This documentation provides a tool-agnostic introduction to disease modeling fun
 
     ---
 
-    An introduction to compartmental and agent-based models. 
+    An introduction to compartmental, agent-based, and statistical models. 
 
     [:octicons-arrow-right-24: Models](models/index.md)
 
