@@ -9,7 +9,7 @@ The SI/SIS diagram below shows how individuals move through each compartment in 
 SI - SIS model
 ///
 
-The infectious rate, $\beta$, controls the rate of spread and represents the probability of transmitting disease between a susceptible and an infectious individual; the recovery rate, $\gamma = \frac{1}{D}$, is determined by the average duration $D$ of infection. See the [parameter table](index.md#parameter-table) for a reference of all compartmental model parameters.
+The infectious rate, $\beta$, controls the rate of spread and represents the probability of transmitting disease between a susceptible and an infectious individual; the recovery rate, $\gamma = \frac{1}{D}$, is determined by the average duration $D$ of infection. See the [parameter table](index.md#model-parameters) for a reference of all compartmental model parameters.
 
 
 ## SI model
@@ -61,6 +61,8 @@ The following plot shows the outcome of an SI model with vital dynamics inlcuded
 ///caption
 Figure 2: SI outbreak approaching 85% infected population at steady state
 ///
+
+-----
 
 ## SIS model
 

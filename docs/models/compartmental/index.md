@@ -29,7 +29,9 @@ Some pathogens include an extended period of incubation, where individuals have 
 
 The final framework of compartmental models is the SI model, where individuals experience lifelong infections and never move into the recovered state. For some pathogens, individuals may become susceptible to infection again, and the framework becomes an SIS model. Compartmental models can be modified in numerous ways, with additional states or compartments added as needed; note that the following pages only address the common frameworks.
 
-## Parameter table
+[TBD]: <> (Add considerations/strengths/weaknesses section similar to ABMS)
+
+## Model parameters
 
 The following table describes the parameters used by the ODEs for each of the compartmental models described further in this section. 
 
@@ -58,3 +60,9 @@ talk more about strengths, what they're good at -->
 <!-- will want to have in here:
 [code examples]
 [links to IDM models] -->
+
+## IDM's publicly available compartmental models
+
+- [CMS](https://www.idmod.org/tool/cms/)
+
+[Typhoid immune dynamics]: <> (https://famulare.github.io/typhoid-immune-dynamics/)

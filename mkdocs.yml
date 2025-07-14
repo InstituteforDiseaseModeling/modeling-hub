@@ -37,11 +37,13 @@ nav:
     - models/index.md
     - Compartmental Models:
       - models/compartmental/index.md
-      - models/compartmental/SIR.md
-      - models/compartmental/SEIR.md
-      - models/compartmental/SI.md
+      - models/compartmental/sir.md
+      - models/compartmental/seir.md
+      - models/compartmental/si.md
     - Agent-based Models:
       - models/abm/index.md
+    - Statistical Models:
+      - models/statistical/index.md
   - Calibration:
     - calibration/index.md
     - calibration/math-theory.md

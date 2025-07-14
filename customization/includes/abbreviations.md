@@ -6,4 +6,3 @@
 *[SIS]: Susceptible, infectious, and susceptible model
 *[SIR]: Susceptible, infectious, and recovered model
 *[SIRS]: Susceptible, infectious, recovered, and susceptible model
-*[`Ordinary differential equation`]: Blah blah blah
