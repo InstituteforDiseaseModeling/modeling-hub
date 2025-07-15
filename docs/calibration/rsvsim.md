@@ -53,11 +53,6 @@ Goals for this calibration are:
 - Determining the best target parameters for calibration
 - Looking for bugs in code by analyzing calibration output and mismatches between model and data
 
-To calibrate RSVsim yourself, the interactive [Quarto document](https://github.com/ctedijanto/RSVsim/blob/cw-calibration/scripts/calibration/rsv_simple_calib.qmd) guides the process.
-
-!!! note
-
-    This Quarto document is not publicly hosted, and is only accessible to users with access to the private GitHub repository. Relevant code examples have been shared below, but as this workflow is still in progress, they may not be up to date.
 
 In summary, the RSVsim calibration workflow has the following steps:
 
@@ -103,9 +98,9 @@ In summary, the RSVsim calibration workflow has the following steps:
     ///
 
 2. Initialize parameters:
-    - Create a results directory to store calibration outputs
-    - Determine the number of workers for parallel processing
-    - Set calibration parameters, such as the number of trials and specific parameter ranges for RSV dynamics
+    - Create a results directory to store calibration outputs.
+    - Determine the number of workers for parallel processing.
+    - Set calibration parameters, such as the number of trials and specific parameter ranges for RSV dynamics.
 
     /// details | Code example: Initialize parameters
 
@@ -197,7 +192,7 @@ In summary, the RSVsim calibration workflow has the following steps:
         ```
     ///
 
-4. Define a `modify_sim` function to adjust parameters dynamically during calibration
+4. Define a `modify_sim` function to adjust parameters dynamically during calibration.
 
     /// details | Code example: Define `modify-sim` function
 
@@ -244,7 +239,7 @@ In summary, the RSVsim calibration workflow has the following steps:
 
 5. Process population and epidemiological data, including:
     - Age distributions, using DHS data from Kilifi, Kenya
-    - Weekly and cumulative RSV hospitalizations for children aged 0 - 11 months from 2010 - 2016 (from [Brand, et al. 2020](https://elifesciences.org/articles/47003))
+    - Weekly and cumulative RSV hospitalizations for children aged 0-11 months from 2010-2016 (from [Brand, et al. 2020](https://elifesciences.org/articles/47003))
      - Neutralizing antibody titer by age and distribution of levels at birth (from [Simoes et al., 2022](https://www.nejm.org/doi/10.1056/NEJMoa2106062))
 
     /// details | Code example: Process input data

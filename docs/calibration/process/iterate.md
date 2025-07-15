@@ -9,3 +9,9 @@ Run a calibration and look at the results. Likely, the first calibration doesn't
 * Assess if edge cases are a problem and fix if they are.
 
 <!-- Vignettes: [Tuberculosis](Tuberculosis/tb.ipynb) -->
+
+## Examples
+
+The following examples illustrate this concept further:
+
+-  [RSVsim Parameter Selection](../rsvsim.md)
