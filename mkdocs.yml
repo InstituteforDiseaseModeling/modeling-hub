@@ -12,6 +12,7 @@ theme:
   favicon: images/favicon.ico
   features:
     - navigation.footer
+    - content.code.copy
 
   palette:
     # Light Mode
