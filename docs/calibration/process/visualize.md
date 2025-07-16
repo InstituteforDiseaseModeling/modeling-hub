@@ -9,4 +9,5 @@ For example, if the curve is above the diagonal, the model overestimates probabi
 
 The following examples illustrate this concept further:
 
--  [RSVsim Parameter Selection](../rsvsim.md)
+- [RSVsim Parameter Selection](../rsvsim.md)
+- [Starsim's Calibration Class](../starsim.md)

@@ -67,6 +67,7 @@ nav:
       - calibration/ops/performance.md
     - Examples:
       - RSVsim Parameter Selection: calibration/rsvsim.md
+      - Starsim's Calibration Class: calibration/starsim.md
   - Glossary: glossary.md
 
 watch:
