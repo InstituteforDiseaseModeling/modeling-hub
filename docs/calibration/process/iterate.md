@@ -15,3 +15,4 @@ Run a calibration and look at the results. Likely, the first calibration doesn't
 The following examples illustrate this concept further:
 
 -  [RSVsim Parameter Selection](../rsvsim.md)
+-  [Fitting Simple SIR Models to Synthetic Data](../sir.ipynb)

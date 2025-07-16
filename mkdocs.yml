@@ -67,6 +67,9 @@ nav:
       - calibration/ops/performance.md
     - Examples:
       - RSVsim Parameter Selection: calibration/rsvsim.md
+      - calibration/laser-measles.md
+      - calibration/typhoidsim.md
+      - calibration/sir.ipynb
       - Starsim's Calibration Class: calibration/starsim.md
   - Glossary: glossary.md
 

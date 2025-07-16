@@ -10,3 +10,4 @@ The first calibration should not use real data, but rather data from a simulatio
 The following examples illustrate this concept further:
 
 -  [RSVsim Parameter Selection](../rsvsim.md)
+-  [Fitting Simple SIR Models to Synthetic Data](../sir.ipynb)

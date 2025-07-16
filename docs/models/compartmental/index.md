@@ -23,9 +23,14 @@ is not yet infectious.
 
 Which categories are included into specific models is dependent on the pathogen of interest and its transmission properties. For example, a disease without an incubation period, such as *Staphylococcus aureus*, is represented by an SIR model and a disease that has lifelong infectiousness, such as Epstein-Barr virus, is represented by an SI model.
 
+## SIR model
+
 The most commonly used framework is the SIR model, where individuals move from a susceptible class to an infectious class and then finally to a recovered (or removed) class. If immunity wanes, the model becomes an SIRS model as individuals move back into the susceptible class. 
 
+## SEIR model
 Some pathogens include an extended period of incubation, where individuals have been exposed but are not yet infectious; the framework then becomes a SEIR model, where individuals move through an exposed class prior to the infectious state. Waning immunity in this framework would then create a SEIRS model. 
+
+## SI model
 
 The final framework of compartmental models is the SI model, where individuals experience lifelong infections and never move into the recovered state. For some pathogens, individuals may become susceptible to infection again, and the framework becomes an SIS model. Compartmental models can be modified in numerous ways, with additional states or compartments added as needed; note that the following pages only address the common frameworks.
 
