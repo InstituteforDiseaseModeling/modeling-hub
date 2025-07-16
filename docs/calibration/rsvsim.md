@@ -1211,7 +1211,7 @@ This workflow is an excellent example of the power of documentation:
 
 - The detailed parameter spreadsheet, which lists all relevant parameters and captures published value ranges along with confidence in those values, will help maintain confidence in model output and provide transparency in model dynamics. Identifying parameters with low confidence or with a lack of information can help guide future policy in data collection. Further, sensitivity analyses for the model can help show where further research is needed for parameters with low confidence but high model impact.
 
-- The Quarto document, similarly to a Jupyter notebook, provides a repeatable and shareable method for calibration. Modifications and changes are captured and documented, saving time for future analyses. Integrated plots and visualization help with immediate assessment of progress.
+- Creating a Jupyter notebook or interactive Quarto document provides a repeatable and shareable method for calibration. Modifications and changes are captured and documented, saving time for future analyses. Integrated plots and visualization help with immediate assessment of progress.
 
 
 This workflow also exemplifies how to do parameter selection well.  Fitting parameters in agent-based models is a difficult process, due in part to the large number of parameters as well as difficulty in acquiring the data needed to fit them. Tracking all of the desired parameters with sources of data and confidence in reported values helps narrow the selection process, as well as facilitating the selection of the best parameters to use as calibration targets.
