@@ -12,6 +12,7 @@ theme:
   favicon: images/favicon.ico
   features:
     - navigation.footer
+    - content.code.copy
 
   palette:
     # Light Mode
@@ -69,6 +70,7 @@ nav:
       - calibration/laser-measles.md
       - calibration/typhoidsim.md
       - calibration/sir.ipynb
+      - Starsim's Calibration Class: calibration/starsim.md
   - Glossary: glossary.md
 
 watch:
