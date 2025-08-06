@@ -1,4 +1,4 @@
-## ModelingHub
+# ModelingHub
 
 This documentation provides a tool-agnostic introduction to disease modeling fundamentals so you can make more informed model selection and calibration choices based on your specific data, research questions, and context. The material provides a roadmap for learning and relies heavily on links to other educational resources and examples both inside and outside of IDM.
 

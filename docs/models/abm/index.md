@@ -41,7 +41,6 @@ While the features and advantages of ABMs may make them sound like the most usef
 
 4. **The "black box" problem and emergent properties.** Understanding the underlying dynamics of an ABM is not a straightforward issue, as there can be many simple interactions building upon one another to create more complex dynamics (e.g., emergent properties of the model). This causes many modelers to feel as if the model itself is a "black box," such that they have little understanding of actual model dynamics. Further, while in some cases the emergent properties of complex dynamics may be useful in understanding how real-world complexities form, they can be difficult to understand or explain when they are contrary to expectations. Are these new outcomes new insights, or due to bugs in the code?
 
-
 ## IDM's publicly available agent-based models
 
 - [EMOD generic](https://www.idmod.org/tool/emod-generic/)

@@ -21,7 +21,7 @@ theme:
         icon: material/weather-night
         name: Light mode
       primary: white
-      accent: blue
+      accent: light blue
 
     # Dark Mode
     - scheme: slate
@@ -29,7 +29,7 @@ theme:
         icon: material/weather-sunny
         name: Dark mode
       primary: white
-      accent: amber
+      accent: light blue
 
 nav:
   - Home: index.md
