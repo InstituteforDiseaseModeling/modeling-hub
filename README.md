@@ -4,20 +4,31 @@ The ModelingHub is a tool-agnostic set of documentation aimed at presenting the 
 
 The built site is currently hosted at https://institutefordiseasemodeling.github.io/modeling-hub/.
 
-## Local builds
+## Doc builds and previews
 
-This folder includes source code for building the docs.
+The docs/ folder includes source code for building the docs. You should build or preview the documentation locally before submitting documentation changes. This folder also includes GH-Actions for running a test doc build when PRs are opened and pushing changes to GH-Pages when PRs are merged. 
 
-To build the docs, follow these steps:
+### Install required packages
 
-1. Install mkdocs and associated packages:
+1. Install MkDocs and associated packages:
     ```
     pip install -r docs/requirements.txt
     ```
+### Build the docs 
 
-2.  Build the documents with `mkdocs build`.
+1.  Build the documents:
+    ```
+    mkdocs build
+    ```
+2.  The built documents will be in `site/`.
 
-    Alternatively, you can preview the docs in a browser window as you make changes using
-    `mkdocs serve`. 
+### Preview the docs in a browser
 
-3.  The built documents will be in `./_build`.
+1. Run a local server with:
+   ```
+   mkdocs serve --watch .
+   ```
+   
+    The `watch` option will rebuild on changes outside the docs/ folder, such as docstring changes. 
+
+2. Open a browser window at http://127.0.0.1:8000/modeling-hub. 
