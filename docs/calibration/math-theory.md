@@ -1,32 +1,44 @@
 # Mathematical Theory
 
-Disease models can be viewed as complex functions that map parameters, $\theta$, to various outcomes $y$. Agent-based models, like Starsim, EMOD, and LASER, are fundamentally stochastic by design. Thus with these models, each set of input parameters $\theta$ can give many different outcomes, $y_1, y_2, ...$, depending on the seed of the random number generator. We can characterize the distribution of outcomes for a given set of parameter inputs as $p(Y|\theta)$.
+This section develops the principles of model calibration from a statistical perspective. Core topics covered include problem formulation, goodness-of-fit (likelihood) functions, and a comparison of optimization and posterior sampling approaches.
+
+## Problem formulation
+
+Disease models can be viewed as complex functions that map input parameters, $\theta$, to outputs, $y$. While some models are deterministic, meaning they produce the same output for a given input every time, others are stochastic. Agent-based models, like Starsim, EMOD, and LASER, are fundamentally stochastic by design; each set of input parameters, $\theta$, can give many different outputs, $y_1, y_2, ...$, depending on the seed of the random number generator.
+
+We characterize the distribution of outputs for a given set of parameter inputs as $p(Y|\theta)$. For deterministic models, this distribution is compactly described by the Dirac delta function, all the mass is in one point. For stochastic models, we view each simulation as a sample from this distribution.
 
 <!-- This docset will go over compartmental and statistic models too. How do we consider calibration with those types of models? -->
 
-The objective of model calibration is to find a set of parameters $\Theta^\ast$ such that model outputs $y^\ast \sim p(Y=y^\ast | \theta^\ast \in \Theta^\ast)$ that are a good statistical match to real observed data $\hat{y}$.
+Model calibration seeks to identify set of input parameters $\Theta^\ast$ containing one or more points $\theta \in \Theta^\ast$ that yield outputs $p(Y|\theta)$ that closely match the real-world observed data $\hat{y}$. Approaches based on optimization typically seek the single best $\theta^\ast \in \Theta^\ast$ that maximizes the "goodness of fit" between $p(Y|\theta)$ and $\hat{y}$. Approaches based on posterior sampling seek to fully characterize $\Theta^\ast$.
 
 ## Likelihood functions 
 
-The "goodness of fit" is characterized statistically by a likelihood function. To see where this comes from, know that we like the posterior distribution of model parameters, $\theta$, after conditioning on the observed data, $\hat{y}$,
+From a statistical perspective, what we really want is model parameters, $\theta^\ast$, that are conditioned on the observed data, $\hat{y}$,
 
 $$
 \theta^\ast \sim p(\theta | \hat{y})
 $$
 
-But we can't sample from this distribution directly, so instead we use Bayes' rule to write:
+However, we typically cannot sample from this distribution directly. Instead we use Bayes' rule to write:
 
-$$\theta^\ast \sim \frac{ p(\hat{y} | \theta) p(\theta) }{ p(\hat{y}) }$$
+$$
+\theta^\ast \sim \frac{ p(\hat{y} | \theta) p(\theta) }{ p(\hat{y}) }
+$$
 
-In the above expansion, $p(\hat{y} | \theta)$ is called the _likelihood function_. It's a probability distribution for $\hat{y}$, but we view it as a function of $\theta$. The prior information on parameters can be captured in $p(\theta)$ and $p(\hat{y})$ can be viewed as a normalizing constant that is independent from $\theta$.
+In the above expansion, $p(\hat{y} | \theta)$ is the _likelihood function_. The likelihood is a conditional probability density, but we view it as a function of $\theta$ considering that $\hat y$ is known. The prior information on parameters can be captured in $p(\theta)$ and $p(\hat{y})$ can be viewed as a normalizing constant that is independent from $\theta$.
 
-At this point, we have most of the pieces in place, but the likelihood function is not yet well-defined because $p(\hat{y} | \theta)$ is a distribution rather than a value with a stochastic model. We need some way to convert this function into a scalar. There are several options here, but we often implicitly just take the most straightforward and seek the expected value,
+### Deterministic models
+For deterministic models, we'll soon see how this Bayesian perspective can be used after appropriate design of the prior and likelihood.
+
+### Stochastic models
+The problem is more challenging for stochastic models. Recall that each input $\theta$ is a sample from a distribution, $p(Y | \theta)$. Therefore, we need some way to convert the likelihood function into a scalar. There are several options here, but we often just take the expected value,
 
 $$
 E[p(\hat{y} | \theta)] = \int p(\hat{y} | y, \theta) p(y|\theta)dy
 $$
 
-It turns out that we can't directly evaluate the expected likelihood either. But what we can do is to use our complex disease model "function" to sample from $p(y|\theta)$. We approximate the expectation integral over simulation outcomes $y$ using Monte Carlo,
+It turns out that we can't evaluate this expected likelihood analytically. But what we can do is to use our stochastic disease model "function" to sample outcomes$. We therefore approximate the expectation integral over simulation outcomes using Monte Carlo,
 
 $$
 \begin{align*}
@@ -34,20 +46,34 @@ E[p(\hat{y} | \theta)] \approx \frac{1}{N} \sum_{i=1}^{N} p(\hat{y} | y_i(\theta
 \end{align*}
 $$
 
-Here, $y_i(\theta)$ is the $i^{th}$ evaluation of the simulation (e.g. using random seed $i$) and parameters $\theta$.
+Here, $y_i(\theta)$ is the $i^{th}$ evaluation of the simulation (e.g. using the $i^{th}$ random seed) and parameters $\theta$.
 
-The version of the likelihood function then that we need to evaluate for each simulation is $p(\hat{y} | y_i(\theta))$. This too, is not straightforward. For notational brevity, we have collapsed the entire simulation into $y_i(\theta)$ and the data $\hat{y}$, but these variables have their own statistical properties to consider. How can we evaluate if the simulation looks like the data?
 
 ## Pseudo-likelihood functions
 
-Common practice is to use a _pseudo-likelihood function_, selecting the functional form appropriate to the nature of the data $\hat{y}$. In doing so, we often make the simplifying assumption that various different data sources and time points are independent. This assumption allows us to treat the likelihood function as a product of independent "components," each of which can be evaluated separately.
 
-In subsequent calibration examples, we will leverage the following (pseudo)-likelihood functional forms. Here, we provide a brief technical equation describing the pseudo-likelihood function. A more accessible explanation mapping applications to functional forms is provided in the [Starsim calibration tutorial](https://docs.idmod.org/projects/starsim/en/latest/tutorials/tut_calibration.html).
+The form of the likelihood function that we need to evaluate is 
+$p(\hat{y} | y(\theta))$ for deterministic models and $p(\hat{y} | y_i(\theta))$ for $i=1, \ldots, N$ for stochastic models.  For notational brevity, we have collapsed the entire simulation into $y(\theta)$ and all data $\hat{y}$, but note that these variables have their own statistical properties to consider. With this in mind, what functional form should we use for the likelihood function? How can we quantify how well the simulation matches the data?
+
+Because we we rarely know the true likelihood function, common practice is to use a _pseudo-likelihood function_, selecting the functional form appropriate to the nature of the data $\hat{y}$. In doing so, we often make the simplifying assumption that various different data sources and/or time points are independent. This assumption allows us to treat the likelihood function as a product of independent "components," each of which can be evaluated separately,
+
+$$
+p(\hat{y} | y(\theta)) \approx \prod_{j=1}^{M} \mathcal L_j(\hat{y}_j | y_j(\theta)).
+$$
+
+It's often easier to calculate the log of the (pseudo) likelihood function. In this case, the right hand side will be a sum of log likelihood terms.
+
+Applied examples of model calibration introduced later in this tutorial require knowledge of a few important likelihood functional forms. Next, we formally introduce these components and explain typical use cases. For a more accessible explanation mapping applications to functional forms, please refer to the [Starsim calibration tutorial](https://docs.idmod.org/projects/starsim/en/latest/tutorials/tut_calibration.html).
 
 ### Normal
 
-The pseudo-likelihood is
-$$p(\hat{y} | y_i) = \mathcal{N}(\hat{Y} | \mu=y_i, \sigma^2),$$
+The normal distribution, also called Gaussian, is a common choice for continuous data. It is characterized by its mean and variance,
+
+$$p(\hat{y} | y) = \mathcal{N}(\hat{y} | y, \sigma^2).$$
+
+Notice that we center this distribution at each simulated result, $\mu=y(\theta)$. For the variance, we use the variance of the observed data. 
+
+
 where $\sigma$ typically comes from uncertainty in the observed data. For example, if a 95% confidence interval is provided along with the mean estimate, the standard deviation can be back calculated.
 
 For purposes of maximizing likelihood, to be described below, a normal component is equivalent to a traditional squared error pseudo-metric. To see this, first note that
