@@ -10,9 +10,13 @@ We characterize the distribution of outputs for a given set of parameter inputs 
 
 <!-- This docset will go over compartmental and statistic models too. How do we consider calibration with those types of models? -->
 
-Model calibration seeks to identify set of input parameters $\Theta^\ast$ containing one or more points $\theta \in \Theta^\ast$ that yield outputs $p(Y|\theta)$ that closely match the real-world observed data $\hat{y}$. Approaches based on optimization typically seek the single best $\theta^\ast \in \Theta^\ast$ that maximizes the "goodness of fit" between $p(Y|\theta)$ and $\hat{y}$. Approaches based on posterior sampling seek to fully characterize $\Theta^\ast$.
+Model calibration seeks to identify set of input parameters $\Theta^\ast$ containing one or more points $\theta \in \Theta^\ast$ that yield model outputs $y(\theta)$ that closely match the real-world observed data $\hat{y}$. Approaches based on optimization typically seek the single best $\theta^\ast \in \Theta^\ast$ that maximizes the "goodness of fit" between model and data. Approaches based on posterior sampling seek to fully characterize $\Theta^\ast$.
 
-## Likelihood functions 
+
+<!-- TODO: Trajectory selection --> 
+<!-- TODO: Emulation --> 
+
+## Bayesian perspective on model calibration
 
 From a statistical perspective, what we really want is model parameters, $\theta^\ast$, that are conditioned on the observed data, $\hat{y}$,
 
@@ -26,126 +30,262 @@ $$
 \theta^\ast \sim \frac{ p(\hat{y} | \theta) p(\theta) }{ p(\hat{y}) }
 $$
 
-In the above expansion, $p(\hat{y} | \theta)$ is the _likelihood function_. The likelihood is a conditional probability density, but we view it as a function of $\theta$ considering that $\hat y$ is known. The prior information on parameters can be captured in $p(\theta)$ and $p(\hat{y})$ can be viewed as a normalizing constant that is independent from $\theta$.
+In the above expansion, $p(\hat{y} | \theta)$ is the _likelihood function_, $p(\theta)$ contains prior information on parameters, and $p(\hat{y})$ can be viewed as a normalizing constant that is independent from $\theta$. The likelihood is a conditional probability density, but we view it as a function of $\theta$ considering that $\hat y$ is known,
+
+$$
+\mathcal L(\theta) \triangleq p(\hat{y} | \theta).
+$$
+
 
 ### Deterministic models
 For deterministic models, we'll soon see how this Bayesian perspective can be used after appropriate design of the prior and likelihood.
 
 ### Stochastic models
-The problem is more challenging for stochastic models. Recall that each input $\theta$ is a sample from a distribution, $p(Y | \theta)$. Therefore, we need some way to convert the likelihood function into a scalar. There are several options here, but we often just take the expected value,
-
+For stochastic models, the problem is more challenging. Recall that each simulation of input parameters $\theta$ produces an output that is distributed according to $p(Y | \theta)$. We therefore introduce this distribution into the likelihood function and marginalize over outcomes,
 $$
-E[p(\hat{y} | \theta)] = \int p(\hat{y} | y, \theta) p(y|\theta)dy
+p(\hat{y} | \theta) = \int p(\hat{y} | y, \theta) p(y|\theta)dy.
 $$
 
-It turns out that we can't evaluate this expected likelihood analytically. But what we can do is to use our stochastic disease model "function" to sample outcomes$. We therefore approximate the expectation integral over simulation outcomes using Monte Carlo,
+This form of the likelihood is analytically intractable in general, but what we can do is to use our stochastic model as a "function" to repeatedly sample outcomes. We therefore approximate the expectation integral over simulation outcomes using Monte Carlo sampling,
 
 $$
 \begin{align*}
-E[p(\hat{y} | \theta)] \approx \frac{1}{N} \sum_{i=1}^{N} p(\hat{y} | y_i(\theta))
+p(\hat{y} | \theta) \approx \frac{1}{N} \sum_{i=1}^{N} p(\hat{y} | y_i(\theta))
 \end{align*}
 $$
 
-Here, $y_i(\theta)$ is the $i^{th}$ evaluation of the simulation (e.g. using the $i^{th}$ random seed) and parameters $\theta$.
+Here, $y_i(\theta)$ is the model output using parameters $\theta$ and the $i^{th}$ seed to the random number generator. We denote by
+
+$$\mathcal L_i(\theta) \triangleq p(\hat{y} | y_i(\theta))$$
+
+the "sample likelihood function," or simply "kernel," with the understanding that simulation variance will be captured via Monte Carlo because the sample mean,
+$$
+\bar{\mathcal{L}}(\theta) = \frac{1}{N} \sum_{i=1}^{N} \mathcal{L}_i(\theta),
+$$
+is an unbiased estimator of the true likelihood. Note that we could also compute the sample variance and confidence intervals based on the $T$-distribution.
+
+<!-- emulation -->
 
 
 ## Pseudo-likelihood functions
 
 
 The form of the likelihood function that we need to evaluate is 
-$p(\hat{y} | y(\theta))$ for deterministic models and $p(\hat{y} | y_i(\theta))$ for $i=1, \ldots, N$ for stochastic models.  For notational brevity, we have collapsed the entire simulation into $y(\theta)$ and all data $\hat{y}$, but note that these variables have their own statistical properties to consider. With this in mind, what functional form should we use for the likelihood function? How can we quantify how well the simulation matches the data?
+$\mathcal L(\theta)$ for deterministic models and $\mathcal L_i(\theta)$ for $i=1, \ldots, N$ for stochastic models.  For notational brevity, we have collapsed the entire simulation output into $y(\theta)$ and all data into $\hat{y}$, but note that these variables have their own statistical properties to consider. With this in mind, what functional form should we use for the likelihood function? How can we quantify how well the simulation matches the data?
 
-Because we we rarely know the true likelihood function, common practice is to use a _pseudo-likelihood function_, selecting the functional form appropriate to the nature of the data $\hat{y}$. In doing so, we often make the simplifying assumption that various different data sources and/or time points are independent. This assumption allows us to treat the likelihood function as a product of independent "components," each of which can be evaluated separately,
+Because we rarely know the true likelihood function, common practice in Bayesian analysis is to use a _pseudo-likelihood function_, selecting the functional form appropriate to the nature of the data $\hat{y}$. In doing so, we often make the simplifying assumption that various different data sources and/or time points are independent. This assumption allows us to treat the likelihood function for sample $i$ as a product of $j=1, \ldots, M$ independent "components," each of which can be evaluated separately,
 
 $$
-p(\hat{y} | y(\theta)) \approx \prod_{j=1}^{M} \mathcal L_j(\hat{y}_j | y_j(\theta)).
+\mathcal L_i(\theta) \approx \prod_{j=1}^{M} \mathcal L_{i,j}(\theta).
 $$
 
-It's often easier to calculate the log of the (pseudo) likelihood function. In this case, the right hand side will be a sum of log likelihood terms.
+We will drop the subscript $j$ for notational brevity in the remainder of this document. Computationally, it's often more efficient to work with the log of the likelihood function, denoted $\ell_{i}(\theta)$.
 
 Applied examples of model calibration introduced later in this tutorial require knowledge of a few important likelihood functional forms. Next, we formally introduce these components and explain typical use cases. For a more accessible explanation mapping applications to functional forms, please refer to the [Starsim calibration tutorial](https://docs.idmod.org/projects/starsim/en/latest/tutorials/tut_calibration.html).
 
-### Normal
-
-The normal distribution, also called Gaussian, is a common choice for continuous data. It is characterized by its mean and variance,
-
-$$p(\hat{y} | y) = \mathcal{N}(\hat{y} | y, \sigma^2).$$
-
-Notice that we center this distribution at each simulated result, $\mu=y(\theta)$. For the variance, we use the variance of the observed data. 
-
-
-where $\sigma$ typically comes from uncertainty in the observed data. For example, if a 95% confidence interval is provided along with the mean estimate, the standard deviation can be back calculated.
-
-For purposes of maximizing likelihood, to be described below, a normal component is equivalent to a traditional squared error pseudo-metric. To see this, first note that
-
-$$
-\begin{align*}
-\mathcal{N}(\hat{Y} | \mu=y_i, \sigma^2) &= \frac{1}{\sqrt{2\pi\sigma^2}}\exp{\left(\frac{-(y_i - \hat{Y})^2}{2\sigma^2}\right)}.
-\end{align*}
-$$
-
-Maximizing the likelihood is equivalent to maximizing the log likelihood, as log is a monotonic function, so we have 
-
-$$
-\begin{align*}
-\max_\theta \ p(\hat{y} | \theta) &= \max_\theta \ \log\left( p(\hat{y} | \theta) \right)\\
-&= \max_\theta \ \log\left( \frac{1}{\sqrt{2\pi\sigma^2}}\exp{\left(\frac{-(y_i - \hat{Y})^2}{2\sigma^2}\right)} \right)\\
-&= \max_\theta \ \log\left( \frac{1}{\sqrt{2\pi\sigma^2}} \right) - \frac{(y_i - \hat{Y})^2}{2\sigma^2}\\
-&= \max_\theta \ - \frac{(y_i - \hat{Y})^2}{2\sigma^2}\\
-\end{align*},
-$$
-
-so the same as squared error.
-
+The likelihood functional forms that follow are oriented towards a stochastic simulation model, but could equally apply to deterministic models with the main simplification being that Monte Carlo replicates are not required.
 
 ### Binomial
 
+**Use case:** The binomial distribution is appropriate when the data are “successes out of trials.” An example is the number of positive test results out of total tests conducted in a clinical trial or population survey. The distribution models the number of trials and the probability of success on each trial.
+
+**Application:** Let the observed data be $\hat{x}$ successes out of $\hat{n}$ trials. For each simulation replicate $i$, the simulation provides $x_i(\theta)$ successes out of $n_i(\theta)$ trials, from which we form a probability, $p_i(\theta)$.
+
+When forming $p_i(\theta)$ from counts, one can optionally apply smoothing to avoid problems when $x_i$ is $0$ or equal to $n_i$:
+- **No smoothing:** $p_i(\theta) = \dfrac{x_i(\theta)}{n_i(\theta)}$
+- **Laplace smoothing:** $p_i(\theta) = \dfrac{x_i(\theta)+1}{n_i(\theta)+2}$
+
+**PMF and kernel:**
 $$
-p(\hat{y} | y) = \text{Binomial}(x_{\hat{y}} | n=n_{\hat{y}}, p=p_y)
+\mathrm{Binomial}(x \mid n, p) = \binom{n}{x}\, p^x (1-p)^{n-x},
+$$
+$$
+\mathcal{L}_i(\theta) = \mathrm{Binomial}\!\big(\hat{x} \,\big|\, \hat{n},\ p_i(\theta)\big).
 $$
 
-### Beta binomial
+**Notes:**
+- $\hat{n}$ from observed data is always used in the PMF; simulated $n_i(\theta)$ is only used to compute $p_i(\theta)$.  
+- In log space:
+$$
+\ell_i(\theta) = \log\binom{\hat{n}}{\hat{x}} + \hat{x} \log p_i(\theta) + (\hat{n} - \hat{x}) \log\!\big(1 - p_i(\theta)\big).
+$$
 
-<!-- This needs more plain language context -->
+---
+
+### Beta–Binomial
+
+**Use case:** The Beta–Binomial extends the Binomial to allow over-dispersion (extra variability beyond what the Binomial models, as is the case when the success probability varies between trials).
+
+**Application:** Observed data are $\hat{x}$ successes out of $\hat{n}$ trials. For replicate $i$, the simulation produces $x_i(\theta)$ successes out of $n_i(\theta)$ trials. We place a beta-distributed prior on $p$ and update with the simulation counts:
 
 $$
-p(\hat{y} | y) = \text{BetaBinomial}(x_{\hat{y}} | n=n_{\hat{y}}, \alpha=x_y, \beta=n_y-x_y)
+\alpha_i(\theta) = x_i(\theta) + \alpha_0, \qquad
+\beta_i(\theta)  = n_i(\theta) - x_i(\theta) + \beta_0 ,
 $$
+where $(\alpha_0,\beta_0)$ are prior parameters that must be positive (most choose $\alpha_0=1,\ \beta_0=1$).
+
+**PMF and kernel:**
+$$
+\mathrm{BetaBinomial}(x \mid n, \alpha, \beta) =
+\binom{n}{x}\, \frac{B(x+\alpha,\, n-x+\beta)}{B(\alpha,\beta)},
+$$
+$$
+\mathcal{L}_i(\theta) = \mathrm{BetaBinomial}\!\big(\hat{x} \,\big|\, \hat{n},\ \alpha_i(\theta),\ \beta_i(\theta)\big).
+$$
+
+**Notes:**
+- $(\alpha_0,\beta_0)$ should be chosen to reflect prior belief; the default $(1,1)$ is uniform over $p$.  
+- The model assumes $p \sim \mathrm{Beta}(\alpha,\beta)$ and $x \mid p \sim \mathrm{Binomial}(n,p)$. Marginalizing over $p$ yields the Beta–Binomial PMF.
+
+---
 
 ### Poisson
 
-<!-- This needs more plain language context and review from Dan -->
+**Use case:** The Poisson distribution is appropriate for counts of events occurring independently at a constant rate over a fixed time, space, or exposure. It is characterized by a single rate (intensity) parameter $\lambda$, which equals both the mean and variance.
 
+**Application:** Let $\hat{x}$ be the observed count over exposure $\hat{E}$. For replicate $i$, the simulation produces $x_i(\theta)$ over exposure $E_i(\theta)$.
+
+Convert the simulated count to a rate and scale to the observed exposure:
 $$
-p(\hat{y} | y) = \text{Poisson}(x_{\hat{y}} | \lambda=\alpha=x_y)
-$$
-
-### Gamma Poisson
-
-<!-- TODO, it's more complicated than this -->
-
-$$
-p(\hat{y} | y) = \text{GammaPoisson}(x_{\hat{y}} | \lambda=\alpha=x_y)
+r_i(\theta) = \frac{x_i(\theta)}{E_i(\theta)}, \qquad
+\lambda_i(\theta) = r_i(\theta) \times \hat{E}.
 $$
 
-<!-- Does this need another section heading, or is this a version of Gamma Poisson? -->
-Several different pseudo-likelihood functions can be combined together to form a composite likelihood, with the key assumption being that the components are statistically independent. The workflow performs calculations in the log space, and offers each log likelihood component $\mathcal{L}_i$ a weight $w_i$. The composite likelihood is calculated as:
+**PMF and kernel:**
+$$
+\mathrm{Poisson}(x \mid \lambda) = \frac{\lambda^x e^{-\lambda}}{x!},
+$$
+$$
+\mathcal{L}_i(\theta) = \mathrm{Poisson}\!\big(\hat{x} \,\big|\, \lambda_i(\theta)\big).
+$$
+
+**Notes:**
+- Assumes $\mathrm{Var}(X)=\mathbb{E}[X]=\lambda$. Over-dispersion suggests using the Gamma–Poisson.  
+- In log space:
+$$
+\ell_i(\theta) = \hat{x} \log \lambda_i(\theta) - \lambda_i(\theta) - \log(\hat{x}!).
+$$
+
+---
+
+### Gamma–Poisson (Negative Binomial)
+
+**Use case:** The Gamma–Poisson (Negative Binomial) models over-dispersed counts where variance exceeds the mean, common in clustered or heterogeneous event data. It arises when the Poisson rate $\lambda$ has a Gamma prior.
+
+**Application:** From the data, we observe count $\hat{x}$ over "exposure" $\hat{E}$ that could represent person-time. For each replicate $i$, the simulation produces $x_i(\theta)$ events over exposure $n_i(\theta)$.
+
+Rate model with prior and posterior:
+$$
+\lambda \sim \mathrm{Gamma}(1,1), \quad
+x_i(\theta) \mid \lambda, n_i(\theta) \sim \mathrm{Poisson}(\lambda\, n_i(\theta)),
+$$
+$$
+\lambda \mid x_i, n_i \sim \mathrm{Gamma}\!\big(\alpha_i, \beta_i\big),\quad
+\alpha_i=1+x_i(\theta),\ \beta_i=1+n_i(\theta).
+$$
+
+**Predictive NB parameters:**
+$$
+n = \alpha_i, \quad
+p = \frac{\beta_i}{\beta_i + \hat{E}} = \frac{1 + n_i(\theta)}{1 + n_i(\theta) + \hat{E}}.
+$$
+
+**PMF and kernel:**
+$$
+\mathrm{NegBin}(x \mid n,p) = \binom{x+n-1}{x} (1-p)^x\, p^n,
+$$
+$$
+\mathcal{L}_i(\theta) = \mathrm{NegBin}\!\big(\hat{x} \,\big|\, n=\alpha_i,\ p=\tfrac{\beta_i}{\beta_i+\hat{E}}\big).
+$$
+
+**Notes:**
+- With $\alpha_i\to\infty$, converges to Poisson.  
+- Mean and variance:
+$$
+\mathbb{E}[\hat{X}] = n\frac{1-p}{p}, \quad
+\mathrm{Var}(\hat{X}) = \mathbb{E}[\hat{X}] + \frac{\mathbb{E}[\hat{X}]^2}{n}.
+$$
+- Evaluate $\ell_i(\theta)$ in log space using log-gamma (`lgamma`) functions.  
+- For prior $\mathrm{Gamma}(\alpha_0,\beta_0)$ instead of $\mathrm{Gamma}(1,1)$, replace $1$ with $\alpha_0$ and $\beta_0$ above.
+
+---
+
+### Dirichlet–Multinomial
+
+**Use case:** Compositional counts across $K$ categories with over-dispersion relative to the Multinomial. Examples: cases by strain, age group, or region.
+
+**Hierarchical model:**
+$$
+\boldsymbol{\pi} \sim \mathrm{Dirichlet}(\mathbf{1}), \quad
+\mathbf{X} \mid \boldsymbol{\pi} \sim \mathrm{Multinomial}(n, \boldsymbol{\pi}),
+$$
+with symmetric prior $\mathbf{1}=(1,\dots,1)$.
+
+**Application:** Observed counts $\hat{\mathbf{x}}=(\hat{x}_1,\dots,\hat{x}_K)$ with $\hat{n}=\sum_j \hat{x}_j$. For replicate $i$, simulated counts $\mathbf{s}_x=(s_{x,1},\dots,s_{x,K})$.
+
+Set concentration parameters:
+$$
+\boldsymbol{\alpha}_i(\theta) = \mathbf{s}_x + \mathbf{1} = (s_{x,1}+1,\dots,s_{x,K}+1).
+$$
+
+**PMF and kernel:**
+$$
+\mathrm{DirMult}(\mathbf{x}\mid n,\boldsymbol{\alpha}) =
+\binom{n}{x_1,\dots,x_K} \frac{B(\mathbf{x}+\boldsymbol{\alpha})}{B(\boldsymbol{\alpha})},
+$$
+$$
+B(\boldsymbol{\alpha})=\frac{\prod_j \Gamma(\alpha_j)}{\Gamma(\sum_j \alpha_j)},
+$$
+$$
+\mathcal{L}_i(\theta) = \mathrm{DirMult}\!\big(\hat{\mathbf{x}} \,\big|\, \hat{n},\ \boldsymbol{\alpha}_i(\theta)\big).
+$$
+
+**Notes:**
+- Simulated total $n_i=\sum_j s_{x,j}$ not used in the PMF directly; it only informs $\boldsymbol{\alpha}_i$.  
+- $\mathbb{E}[\pi_j] = \alpha_j / \sum_m \alpha_m$. Larger $\sum_j \alpha_j$ reduces over-dispersion; in the fixed-ratio limit, converges to Multinomial.  
+- Evaluate in log space with `lgamma` for stability.
+
+## Optimization vs posterior sampling
+
+There are two main approaches to model calibration. The right choice depends on the specific goals of the analysis and the characteristics of the model.
+
+### Optimization
+
+With an optimization-based approach, we seek to find the best parameters according to some objective function, $f$,
 
 $$
-\mathcal L(\theta) = \sum_{i=1}^N w_i \mathcal L_i(\theta)
+\theta^* = \max_\theta \ f(\hat y, y(\theta)).
 $$
 
-## Posterior sampling vs. maximizing 
+Most often, we choose to maximize the (pseudo)-likelihood function, $f(\hat y, y(\theta)) = \mathcal L(\theta)$, but a common alternatives include absolute and squared error (result is the same as a Normal likelihood).
 
-Ideally, model calibration would result in a sample of parameters from the posterior distribution, $\theta^* \sim p(\theta | \hat{y})$. However, such a sample is challenging to obtain for agent-based models considering the models are relatively slow to evaluate, stochastic, and often have many uncertain inputs. While a true posterior sample is challenging to obtain, we have found success using a method called history matching.
+For stochastic models, the added challenge is that each parameter set $\theta$ produces a distribution of possible objective values rather than a single result. Therefore, we often seek to maximize the expected value of the objective function,
+
+$$
+\mathbb{E}[f] = \int f(\hat y, y) p(y | \theta) dy,
+$$
+
+and again can make progress using Monte Carlo sampling,
+
+$$
+\mathbb{E}[f] \approx \frac{1}{N} \sum_{i=1}^N f(\hat y, y_i(\theta)).
+$$
+
+**Uniqueness:** From a theory perspective, the best parameters can be uniquely determined if two criteria are satisfied. First, the model must be identifiable, meaning that no two parameter sets give the same likelihood for all data.  Second, the log-likelihood must be strictly concave over the feasible parameter space (or at least strictly concave in a neighborhood containing the optimum).
+
+But these criteria are rarely met with complex epidemiological models. Plus, the model is stochastic and we rarely perform enough replicates to accurately estimate the objective surface. Nonetheless, optimization still provides a useful point estimate.
+
+**Numerical methods:** Likelihood optimization is non-trivial methodologically, again because the objective functional is stochastic and can only be evaluated at a limited number of points. However, we have had good success with a class of methods known as Bayesian optimization (BO), [optuna](https://optuna.org) specifically. BO is a global optimization technique (as opposed to a local gradient method) that typically places each new simulation at the point of maximal expected improvement.
+
+**Limitations:** The main limitation of an optimization-based calibration — especially when the objective is not a likelihood function — is that it produces only a single best-fit parameter vector. Without a likelihood, there is no direct statistical framework (such as the Fisher information or Cramér–Rao bound) to quantify parameter uncertainty. While resampling methods like the bootstrap can provide approximate confidence intervals, these require additional computation and still rely on assumptions about the stability of the fitted model. In contrast, a full Bayesian approach naturally yields the entire posterior distribution, providing a richer picture of parameter uncertainty.
+
+### Posterior sampling
+
+ Instead, we can turn to methods that seek to find a collection of parameter samples from the posterior distribution, following the Bayesian formulation described above.
+
+Ideally, model calibration would result in a sample of parameters from the posterior distribution, $\theta^* \sim p(\theta | \hat{y})$. However, such a sample is challenging to obtain for agent-based models considering they are relatively slow to evaluate, stochastic, and often have many uncertain inputs. 
 
 <!-- I think all of these concepts need to be fleshed out a bit more -->
 
 
 Depending on the nature of the analysis, it may not be necessary to capture and propagate parameter uncertainty. Instead, it is often sufficient to seek the single "best" input set $\theta$ by maximizing the likelihood function.
-
-$$
-\theta^* = \max_\theta \ p(\hat{y} | \theta).
-$$
-
-Likelihood optimization is non-trivial, again because the cost functional is stochastic and can only be evaluated at a limited number of points. However, we have had good success with a class of methods known as Bayesian optimization (BO). BO is a global optimization technique (as opposed to a local gradient method) that typically places each new simulation at the point of maximal expected improvement.
