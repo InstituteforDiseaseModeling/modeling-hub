@@ -287,6 +287,55 @@ But these criteria are rarely met with complex epidemiological models. Plus, the
 
 Traditional single-chain MCMC is often inefficient for stochastic models such as agent-based models. Each likelihood evaluation may require multiple expensive simulator runs to reduce Monte Carlo noise in $\bar{\mathcal L}(\theta)$, and the many serial evaluations needed for burn-in and mixing can make computation prohibitive. While Metropolis–Hastings acceptance rules still apply if you can compute an unbiased likelihood estimate, high-variance estimates lead to poor mixing, often requiring advanced methods such as pseudo-marginal MCMC [Andrieu & Roberts, 2009], particle MCMC [Andrieu, Doucet & Holenstein (2010)], or likelihood-free approaches like approximate Bayesian computation (ABC) [Beaumont et al. (2002); Sisson et al. (2007)].
 
+A promising alternative for capturing parametric uncertainty is History Matching [Vernon et al. (2010)]. This algorithm starts with a set of parameters and iteratively rules out parameter regions that are implausible given the data. On each wave (iteration), one or more outputs are emulated. We describe emulation, as used in history matching and Bayesian optimization, in the next section.
+
+## Emulation for stochastic models
+
+A challenge we face with stochastic models lies in producing unbiased estimates of the likelihood. In the methods above, we described an approach based on Monte Carlo,
+$$
+\bar{\mathcal L}(\theta) = \frac{1}{N} \sum_{i=1}^{N} \mathcal L_i(\theta),
+$$
+
+But this approach requires simulating the model $N$ times for each likelihood evaluation, which could be very computationally expensive in practice.
+
+Emulation provides an alternative way to approximate the likelihood by borrowing information from simulation outputs that are nearby in parameter space. An "emulator" is just a quick-to-evaluate statistical function that guesses the likelihood at a point $\theta$ based on the outputs of nearby simulations (training data). Most emulators have parameters that must be learned, these are called hyperparameters.
+
+There are two main approaches that are commonly used in practice:
+1. Directly emulate the likelihood (or log-likelihood)
+1. Emulate model outputs, and then use those to calculate the likelihood
+
+> **WARNING:** Emulated likelihoods are usually biased. The result is that the posterior samples will not be distributed perfectly according to the true likelihood, a guarantee that comes from unbiased estimation. Instead, what you’ll get the “posterior” under the approximate likelihood surface defined by the emulator. In practice, however, a well-trained emulator can still provide such dramatic performance improvements that the small bias in posterior samples may be acceptable. If you're worried about bias, avoid emulation or perform some tests to assess if the bias is acceptable.
+
+There are many techniques for emulation including artificial neural networks, Bayes linear regression, and Gaussian processes (GPs). GPs are particularly popular due to their flexibility and ability to quantify uncertainty. 
+
+But please note that emulators make assumptions about the shape of the function being evaluated. Careful selection of hyperparameters and rigorous out-of-sample validation are essential to ensure that the emulator generalizes well to unseen parameter settings.
+
++++
+
+## Emulation for stochastic models
+
+A challenge with stochastic models is producing unbiased estimates of the likelihood. In the methods above, we described a Monte Carlo approach,
+$$
+\bar{\mathcal L}(\theta) = \frac{1}{N} \sum_{i=1}^{N} \mathcal L_i(\theta),
+$$
+which requires $N$ full simulator runs for each likelihood evaluation — often prohibitively expensive.
+
+Emulation provides an alternative: approximate the likelihood by borrowing information from simulation outputs that are nearby in parameter space. An "emulator" is a fast-to-evaluate statistical model trained to predict the likelihood at a new $\theta$ based on outputs from a set of training simulations. Most emulators have their own parameters—called hyperparameters—that must be estimated from the training data.
+
+Two common strategies are:
+1. **Directly emulate the likelihood** (or log-likelihood, which is often smoother and more stable numerically).
+2. **Emulate the model outputs**, and then compute the likelihood from those outputs.
+
+> **WARNING:** Emulated likelihoods are generally biased. This unbiasedness property is what allows pseudo-marginal MCMC to target the exact posterior; once you replace it with an emulator, the chain targets the “posterior” under the approximate likelihood surface. In practice, a well-trained emulator can still deliver large speed-ups with acceptable bias, but you should validate this by comparing emulator predictions against held-out simulator runs. If exactness is required, use bias-free methods or a hybrid approach (e.g., delayed-acceptance MCMC).
+
+Popular emulation techniques include artificial neural networks, Bayesian linear regression, and Gaussian processes (GPs). GPs are particularly popular for their flexibility and ability to quantify prediction uncertainty. 
+
+All emulators make assumptions about the shape of the function they approximate. Careful choice of model form, kernel, and hyperparameters, together with rigorous out-of-sample validation, is essential to ensure the surrogate generalizes well to unseen parameter settings.
+
+**References:**  
+Kennedy, M. C., & O’Hagan, A. (2001). Bayesian calibration of computer models. *J. Royal Statistical Society: Series B*, 63(3), 425–464.  
+Conrad, P. R., Marzouk, Y. M., Pillai, N. S., & Smith, A. (2016). Accelerating asymptotically exact MCMC for computationally intensive models via local approximations. *JASA*, 111(516), 1591–1607.
+
 ## References
 
 Akiba, T., Sano, S., Yanase, T., Ohta, T., & Koyama, M. (2019). Optuna: A next-generation hyperparameter optimization framework. In Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery & Data Mining (pp. 2623–2631). https://doi.org/10.1145/3292500.3330701
@@ -298,3 +347,5 @@ Andrieu, C., Doucet, A., & Holenstein, R. (2010). Particle Markov chain Monte Ca
 Beaumont, M. A., Zhang, W., & Balding, D. J. (2002). Approximate Bayesian computation in population genetics. Genetics, 162(4), 2025–2035.
 
 Sisson, S. A., Fan, Y., & Tanaka, M. M. (2007). Sequential Monte Carlo without likelihoods. Proceedings of the National Academy of Sciences, 104(6), 1760–1765. https://doi.org/10.1073/pnas.0607208104
+
+Vernon, I., Goldstein, M., & Bower, R. G. (2010). Galaxy formation: a Bayesian uncertainty analysis. Bayesian Analysis, 5(4), 619–670. https://doi.org/10.1214/10-BA524
