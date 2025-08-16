@@ -199,13 +199,13 @@ $$
 $$
 
 **Notes:**
-- With $\alpha_i\to\infty$, converges to Poisson.  
+- When $\alpha_i \to \infty$ with fixed mean, the Gamma–Poisson reduces to the Poisson kernel defined earlier.
 - Mean and variance:
 $$
 \mathbb{E}[\hat{X}] = n\frac{1-p}{p}, \quad
 \mathrm{Var}(\hat{X}) = \mathbb{E}[\hat{X}] + \frac{\mathbb{E}[\hat{X}]^2}{n}.
 $$
-- Evaluate $\ell_i(\theta)$ in log space using log-gamma (`lgamma`) functions.  
+- Evaluate $\ell_i(\theta)$ in log space using log-gamma (`lgamma`) functions to avoid overflow.
 - For prior $\mathrm{Gamma}(\alpha_0,\beta_0)$ instead of $\mathrm{Gamma}(1,1)$, replace $1$ with $\alpha_0$ and $\beta_0$ above.
 
 ---
@@ -271,7 +271,7 @@ $$
 \mathbb{E}[f] \approx \frac{1}{N} \sum_{i=1}^N f(\hat y, y_i(\theta)).
 $$
 
-**Uniqueness:** From a theory perspective, the best parameters can be uniquely determined if two criteria are satisfied. First, the model must be identifiable, meaning that no two parameter sets give the same likelihood for all data.  Second, the log-likelihood must be strictly concave over the feasible parameter space (or at least strictly concave in a neighborhood containing the optimum).
+**Uniqueness:** From a theory perspective, the best parameters can be uniquely determined in some cases. A sufficient condition for uniqueness is that 1) the model must be identifiable, meaning that no two parameter sets give the same likelihood for all data, and 2) the log-likelihood must be strictly concave over the feasible parameter space (or at least strictly concave in a neighborhood containing the optimum). Again these conditions are sufficient but not necessary; other combinations of conditions can also yield a unique optimum.
 
 But these criteria are rarely met with complex epidemiological models. Plus, the model is stochastic and we rarely perform enough replicates to accurately estimate the objective surface. Nonetheless, optimization still provides a useful point estimate.
 
@@ -285,9 +285,11 @@ But these criteria are rarely met with complex epidemiological models. Plus, the
 
  While a full Bayesian analysis is typical for statistical and deterministic epi models using techniques like Markov Chain Monte Carlo (MCMC), it is less common in agent-based models due to their high-dimensional input spaces, stochasticity, and computational intensity.
 
-Traditional single-chain MCMC is often inefficient for stochastic models such as agent-based models. Each likelihood evaluation requires multiple expensive simulator runs to reduce Monte Carlo noise, and the many serial evaluations needed for burn-in and mixing can make computation prohibitive. While Metropolis–Hastings acceptance rules still apply if you can compute an unbiased likelihood estimate, high-variance estimates lead to poor mixing, often requiring advanced methods such as pseudo-marginal MCMC [Andrieu & Roberts, 2009], particle MCMC [Andrieu, Doucet & Holenstein (2010)], or likelihood-free approaches like approximate Bayesian computation (ABC) [Beaumont et al. (2002); Sisson et al. (2007)].
+Traditional single-chain MCMC is often inefficient for stochastic models such as agent-based models. Each likelihood evaluation may require multiple expensive simulator runs to reduce Monte Carlo noise in $\bar{\mathcal L}(\theta)$, and the many serial evaluations needed for burn-in and mixing can make computation prohibitive. While Metropolis–Hastings acceptance rules still apply if you can compute an unbiased likelihood estimate, high-variance estimates lead to poor mixing, often requiring advanced methods such as pseudo-marginal MCMC [Andrieu & Roberts, 2009], particle MCMC [Andrieu, Doucet & Holenstein (2010)], or likelihood-free approaches like approximate Bayesian computation (ABC) [Beaumont et al. (2002); Sisson et al. (2007)].
 
 ## References
+
+Akiba, T., Sano, S., Yanase, T., Ohta, T., & Koyama, M. (2019). Optuna: A next-generation hyperparameter optimization framework. In Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery & Data Mining (pp. 2623–2631). https://doi.org/10.1145/3292500.3330701
 
 Andrieu, C., & Roberts, G. O. (2009). The pseudo-marginal approach for efficient Monte Carlo computations. Annals of Statistics, 37(2), 697–725. https://doi.org/10.1214/07-AOS574
 
