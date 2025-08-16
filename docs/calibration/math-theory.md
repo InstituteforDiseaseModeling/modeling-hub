@@ -283,9 +283,16 @@ But these criteria are rarely met with complex epidemiological models. Plus, the
 
  Instead, we can turn to methods that seek to find a collection of parameter samples from the posterior distribution, following the Bayesian formulation described above.
 
-Ideally, model calibration would result in a sample of parameters from the posterior distribution, $\theta^* \sim p(\theta | \hat{y})$. However, such a sample is challenging to obtain for agent-based models considering they are relatively slow to evaluate, stochastic, and often have many uncertain inputs. 
+ While a full Bayesian analysis is typical for statistical and deterministic epi models using techniques like Markov Chain Monte Carlo (MCMC), it is less common in agent-based models due to their high-dimensional input spaces, stochasticity, and computational intensity.
 
-<!-- I think all of these concepts need to be fleshed out a bit more -->
+Traditional single-chain MCMC is often inefficient for stochastic models such as agent-based models. Each likelihood evaluation requires multiple expensive simulator runs to reduce Monte Carlo noise, and the many serial evaluations needed for burn-in and mixing can make computation prohibitive. While Metropolis–Hastings acceptance rules still apply if you can compute an unbiased likelihood estimate, high-variance estimates lead to poor mixing, often requiring advanced methods such as pseudo-marginal MCMC [Andrieu & Roberts, 2009], particle MCMC [Andrieu, Doucet & Holenstein (2010)], or likelihood-free approaches like approximate Bayesian computation (ABC) [Beaumont et al. (2002); Sisson et al. (2007)].
 
+## References
 
-Depending on the nature of the analysis, it may not be necessary to capture and propagate parameter uncertainty. Instead, it is often sufficient to seek the single "best" input set $\theta$ by maximizing the likelihood function.
+Andrieu, C., & Roberts, G. O. (2009). The pseudo-marginal approach for efficient Monte Carlo computations. Annals of Statistics, 37(2), 697–725. https://doi.org/10.1214/07-AOS574
+
+Andrieu, C., Doucet, A., & Holenstein, R. (2010). Particle Markov chain Monte Carlo methods. Journal of the Royal Statistical Society: Series B (Statistical Methodology), 72(3), 269–342. https://doi.org/10.1111/j.1467-9868.2009.00736.x
+
+Beaumont, M. A., Zhang, W., & Balding, D. J. (2002). Approximate Bayesian computation in population genetics. Genetics, 162(4), 2025–2035.
+
+Sisson, S. A., Fan, Y., & Tanaka, M. M. (2007). Sequential Monte Carlo without likelihoods. Proceedings of the National Academy of Sciences, 104(6), 1760–1765. https://doi.org/10.1073/pnas.0607208104
