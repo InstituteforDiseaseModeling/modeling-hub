@@ -42,6 +42,7 @@ For deterministic models, we'll soon see how this Bayesian perspective can be us
 
 ### Stochastic models
 For stochastic models, the problem is more challenging. Recall that each simulation of input parameters $\theta$ produces an output that is distributed according to $p(Y | \theta)$. We therefore introduce this distribution into the likelihood function and marginalize over outcomes,
+
 $$
 p(\hat{y} | \theta) = \int p(\hat{y} | y, \theta) p(y|\theta)dy.
 $$
@@ -59,9 +60,11 @@ Here, $y_i(\theta)$ is the model output using parameters $\theta$ and the $i^{th
 $$\mathcal L_i(\theta) \triangleq p(\hat{y} | y_i(\theta))$$
 
 the "sample likelihood function," or simply "kernel," with the understanding that simulation variance will be captured via Monte Carlo because the sample mean,
+
 $$
 \bar{\mathcal{L}}(\theta) = \frac{1}{N} \sum_{i=1}^{N} \mathcal{L}_i(\theta),
 $$
+
 is an unbiased estimator of the true likelihood. Note that we could also compute the sample variance and confidence intervals based on the $T$-distribution.
 
 <!-- emulation -->
