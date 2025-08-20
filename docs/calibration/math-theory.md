@@ -88,6 +88,44 @@ Applied examples of model calibration introduced later in this tutorial require 
 
 The likelihood functional forms that follow are oriented towards a stochastic simulation model, but could equally apply to deterministic models with the main simplification being that Monte Carlo replicates are not required.
 
+### Normal
+
+**Use case:** The Normal (Gaussian) distribution is a common choice for continuous data, especially when measurement errors are approximately symmetric and data represent averages of many independent events. By the Central Limit Theorem, means of repeated samples tend toward Normality even if the underlying process is not Normal.
+
+**Application:** Let the observed data be a continuous value $\hat{y}$ (or vector of values). For each replicate $i$, the simulation produces an output $y_i(\theta)$. We center the Normal distribution at the simulated output and set the variance to reflect the measurement uncertainty in the observed data:
+$$
+\mu_i(\theta) = y_i(\theta), \qquad \sigma^2 = \sigma^2_{\mathrm{obs}}.
+$$
+If a confidence interval is reported with the observed mean, $\sigma_{\mathrm{obs}}$ can be back-calculated.
+
+**PMF and kernel:**
+$$
+\mathcal{N}(x \mid \mu,\sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} 
+\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right),
+$$
+$$
+\mathcal{L}_i(\theta) = \mathcal{N}\!\big(\hat{y} \,\big|\, \mu_i(\theta),\, \sigma^2_{\mathrm{obs}}\big).
+$$
+
+**Notes:**
+- For stochastic models, variation across replicates $y_i(\theta)$ is integrated out via Monte Carlo, not added into $\sigma^2$.
+- In log space:
+$$
+\ell_i(\theta) = -\tfrac{1}{2}\log(2\pi\sigma^2_{\mathrm{obs}})
+ - \tfrac{(\hat{y}-y_i(\theta))^2}{2\sigma^2_{\mathrm{obs}}}.
+$$
+- **Equivalence to squared error:** When performing calibration using optimization methods to find the best parameters, maximizing the Normal likelihood is equivalent to minimizing squared error. To see this:
+$$
+\begin{align*}
+\ell_i(\theta) &= \log \mathcal{N}(\hat{y} \mid y_i(\theta), \sigma^2_{\mathrm{obs}}) \\
+&= -\tfrac{1}{2}\log(2\pi\sigma^2_{\mathrm{obs}}) 
+   - \frac{(y_i(\theta) - \hat{y})^2}{2\sigma^2_{\mathrm{obs}}}.
+\end{align*}
+$$
+Since the first term does not depend on $\theta$, maximizing $\ell_i(\theta)$ reduces to minimizing $(y_i(\theta)-\hat{y})^2$. Thus, Normal likelihood maximization and least-squares fitting yield the same "best" parameter estimates.
+
+---
+
 ### Binomial
 
 **Use case:** The binomial distribution is appropriate when the data are “successes out of trials.” An example is the number of positive test results out of total tests conducted in a clinical trial or population survey. The distribution models the number of trials and the probability of success on each trial.
