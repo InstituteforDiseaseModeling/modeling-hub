@@ -6,28 +6,28 @@ This section describes some best practices for you to consider as you undertake 
 
 The topics in this section also contain links to real-world examples of model calibration that illustrate the considerations described. Note that some of the examples may not yet be public yet. 
 
-## Process considerations
+## Process principles
 
 Calibrating a disease model can be frustrating. As you approach the process, consider the following suggestions: 
 
-* [Know Your Data](process/data.md)
-* [Visualize Early](process/visualize.md)
-* [Develop a Likelihood Function](process/likelihood-function.md)
-* [Check Coverage](process/coverage.md)
-* [Develop Workflows](process/workflow.md)
-* [Handle Edge Cases](process/edge-case.md)
-* [Re-identify Known Parameters](process/known-parameters.md)
-* [Define Parameters](process/parameter-eng.md)
-* [Small Calibration](process/small.md)
+* [Know your data](process/data.md)
+* [Visualize early](process/visualize.md)
+* [Develop a likelihood function](process/likelihood-function.md)
+* [Check coverage](process/coverage.md)
+* [Develop workflows](process/workflow.md)
+* [Handle edge cases](process/edge-case.md)
+* [Re-identify known parameters](process/known-parameters.md)
+* [Define parameters](process/parameter-eng.md)
+* [Small calibration](process/small.md)
 * [Iterate](process/iterate.md)
 
-## Operational considerations
+## Operational principles
 
 As part of developing a calibration workflow, there are some technical aspects that are important to get right. Ideally, these points can be determined by the [re-identify known parameters](process/known-parameters.md) step listed above. What gives the best results? Specific considerations here include the following.
 
-* [Version Management](ops/versions.md)
+* [Version management](ops/versions.md)
 * [Initialization](ops/initialization.md)
-* [Number of Agents](ops/agents.md)
-* [Number of Replicates](ops/replicates.md)
+* [Number of agents](ops/agents.md)
+* [Number of replicates](ops/replicates.md)
 * [Performance](ops/performance.md)
 

@@ -4,6 +4,4 @@ Try a small calibration with the real data. By small, we mean to allow the algor
 
 <!-- It's unclear to me what this section is promoting if you're saying the calibration won't work.-->
 
-<!-- Vignettes: [Typhoid](typhoid.md) -->
-
 <!-- [SIR](SIR/sir.ipynb), -->

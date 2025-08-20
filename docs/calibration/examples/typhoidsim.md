@@ -2,8 +2,8 @@
 
 Notable features of this example include:
 
-- [Visualization of data](process/visualize.md) to view how typhoid incidence varies by dose.
-- [Re-identification of known parameters](process/known-parameters.md) to validate the model. 
+- [Visualization of data](../process/visualize.md) to view how typhoid incidence varies by dose.
+- [Re-identification of known parameters](../process/known-parameters.md) to validate the model. 
 
 ## Background
 

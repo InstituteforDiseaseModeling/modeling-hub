@@ -7,6 +7,6 @@ Think _very_ carefully about which parameters you will "open up" to the calibrat
 
 The following examples illustrate this concept further:
 
-- [RSVsim Parameter Selection](../rsvsim.md)
-- [Starsim's Calibration Class](../starsim.md)
-- [Fitting Simple SIR Models to Synthetic Data](../sir.ipynb)
+- [RSVsim Parameter Selection](../examples/rsvsim.md)
+- [Starsim's Calibration Class](../examples/starsim.md)
+- [Fitting Simple SIR Models to Synthetic Data](../examples/sir.ipynb)

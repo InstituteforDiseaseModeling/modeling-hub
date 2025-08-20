@@ -48,7 +48,7 @@ nav:
   - Calibration:
     - calibration/index.md
     - calibration/math-theory.md
-    - Process Considerations:
+    - Process Principles:
       - Know Your Data: calibration/process/data.md
       - calibration/process/visualize.md
       - calibration/process/likelihood-function.md
@@ -59,18 +59,18 @@ nav:
       - calibration/process/parameter-eng.md
       - calibration/process/small.md
       - calibration/process/iterate.md
-    - Operational Considerations:
+    - Operational Principles:
       - Version Management: calibration/ops/versions.md
       - calibration/ops/initialization.md
       - calibration/ops/agents.md 
       - calibration/ops/replicates.md
       - calibration/ops/performance.md
     - Examples:
-      - RSVsim Parameter Selection: calibration/rsvsim.md
-      - calibration/laser-measles.md
-      - calibration/typhoidsim.md
-      - calibration/sir.ipynb
-      - Starsim's Calibration Class: calibration/starsim.md
+      - RSVsim Parameter Selection: calibration/examples/rsvsim.md
+      - calibration/examples/laser-measles.md
+      - calibration/examples/typhoidsim.md
+      - calibration/examples/sir.ipynb
+      - Starsim's Calibration Class: calibration/examples/starsim.md
   - Glossary: glossary.md
 
 watch:

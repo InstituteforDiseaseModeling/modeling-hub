@@ -9,7 +9,7 @@ For example, if the curve is above the diagonal, the model overestimates probabi
 
 The following examples illustrate this concept further:
 
-- [RSVsim Parameter Selection](../rsvsim.md)
-- [Starsim's Calibration Class](../starsim.md)
-- [Fitting Simple SIR Models to Synthetic Data](../sir.ipynb)
-- [Typhoid Model with Intrahost Immunity](../typhoidsim.md)
+- [RSVsim Parameter Selection](../examples/rsvsim.md)
+- [Starsim's Calibration Class](../examples/starsim.md)
+- [Fitting Simple SIR Models to Synthetic Data](../examples/sir.ipynb)
+- [Typhoid Model with Intrahost Immunity](../examples/typhoidsim.md)
