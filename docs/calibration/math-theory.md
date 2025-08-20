@@ -1,4 +1,4 @@
-# Mathematical Theory
+# The Mathematics of Model Calibration
 
 This section develops the principles of model calibration from a statistical perspective. Core topics covered include problem formulation, goodness-of-fit (likelihood) functions, and a comparison of optimization and posterior sampling approaches.
 
@@ -96,9 +96,11 @@ When forming $p_i(\theta)$ from counts, one can optionally apply smoothing to av
 - **Laplace smoothing:** $p_i(\theta) = \dfrac{x_i(\theta)+1}{n_i(\theta)+2}$
 
 **PMF and kernel:**
+
 $$
 \mathrm{Binomial}(x \mid n, p) = \binom{n}{x}\, p^x (1-p)^{n-x},
 $$
+
 $$
 \mathcal{L}_i(\theta) = \mathrm{Binomial}\!\big(\hat{x} \,\big|\, \hat{n},\ p_i(\theta)\big).
 $$
@@ -106,6 +108,7 @@ $$
 **Notes:**
 - $\hat{n}$ from observed data is always used in the PMF; simulated $n_i(\theta)$ is only used to compute $p_i(\theta)$.  
 - In log space:
+
 $$
 \ell_i(\theta) = \log\binom{\hat{n}}{\hat{x}} + \hat{x} \log p_i(\theta) + (\hat{n} - \hat{x}) \log\!\big(1 - p_i(\theta)\big).
 $$
@@ -122,13 +125,16 @@ $$
 \alpha_i(\theta) = x_i(\theta) + \alpha_0, \qquad
 \beta_i(\theta)  = n_i(\theta) - x_i(\theta) + \beta_0 ,
 $$
+
 where $(\alpha_0,\beta_0)$ are prior parameters that must be positive (most choose $\alpha_0=1,\ \beta_0=1$).
 
 **PMF and kernel:**
+
 $$
 \mathrm{BetaBinomial}(x \mid n, \alpha, \beta) =
 \binom{n}{x}\, \frac{B(x+\alpha,\, n-x+\beta)}{B(\alpha,\beta)},
 $$
+
 $$
 \mathcal{L}_i(\theta) = \mathrm{BetaBinomial}\!\big(\hat{x} \,\big|\, \hat{n},\ \alpha_i(\theta),\ \beta_i(\theta)\big).
 $$
@@ -146,15 +152,18 @@ $$
 **Application:** Let $\hat{x}$ be the observed count over exposure $\hat{E}$. For replicate $i$, the simulation produces $x_i(\theta)$ over exposure $E_i(\theta)$.
 
 Convert the simulated count to a rate and scale to the observed exposure:
+
 $$
 r_i(\theta) = \frac{x_i(\theta)}{E_i(\theta)}, \qquad
 \lambda_i(\theta) = r_i(\theta) \times \hat{E}.
 $$
 
 **PMF and kernel:**
+
 $$
 \mathrm{Poisson}(x \mid \lambda) = \frac{\lambda^x e^{-\lambda}}{x!},
 $$
+
 $$
 \mathcal{L}_i(\theta) = \mathrm{Poisson}\!\big(\hat{x} \,\big|\, \lambda_i(\theta)\big).
 $$
@@ -162,6 +171,7 @@ $$
 **Notes:**
 - Assumes $\mathrm{Var}(X)=\mathbb{E}[X]=\lambda$. Over-dispersion suggests using the Gamma–Poisson.  
 - In log space:
+
 $$
 \ell_i(\theta) = \hat{x} \log \lambda_i(\theta) - \lambda_i(\theta) - \log(\hat{x}!).
 $$
@@ -175,25 +185,30 @@ $$
 **Application:** From the data, we observe count $\hat{x}$ over "exposure" $\hat{E}$ that could represent person-time. For each replicate $i$, the simulation produces $x_i(\theta)$ events over exposure $n_i(\theta)$.
 
 Rate model with prior and posterior:
+
 $$
 \lambda \sim \mathrm{Gamma}(1,1), \quad
 x_i(\theta) \mid \lambda, n_i(\theta) \sim \mathrm{Poisson}(\lambda\, n_i(\theta)),
 $$
+
 $$
 \lambda \mid x_i, n_i \sim \mathrm{Gamma}\!\big(\alpha_i, \beta_i\big),\quad
 \alpha_i=1+x_i(\theta),\ \beta_i=1+n_i(\theta).
 $$
 
 **Predictive NB parameters:**
+
 $$
 n = \alpha_i, \quad
 p = \frac{\beta_i}{\beta_i + \hat{E}} = \frac{1 + n_i(\theta)}{1 + n_i(\theta) + \hat{E}}.
 $$
 
 **PMF and kernel:**
+
 $$
 \mathrm{NegBin}(x \mid n,p) = \binom{x+n-1}{x} (1-p)^x\, p^n,
 $$
+
 $$
 \mathcal{L}_i(\theta) = \mathrm{NegBin}\!\big(\hat{x} \,\big|\, n=\alpha_i,\ p=\tfrac{\beta_i}{\beta_i+\hat{E}}\big).
 $$
@@ -201,10 +216,12 @@ $$
 **Notes:**
 - When $\alpha_i \to \infty$ with fixed mean, the Gamma–Poisson reduces to the Poisson kernel defined earlier.
 - Mean and variance:
+
 $$
 \mathbb{E}[\hat{X}] = n\frac{1-p}{p}, \quad
 \mathrm{Var}(\hat{X}) = \mathbb{E}[\hat{X}] + \frac{\mathbb{E}[\hat{X}]^2}{n}.
 $$
+
 - Evaluate $\ell_i(\theta)$ in log space using log-gamma (`lgamma`) functions to avoid overflow.
 - For prior $\mathrm{Gamma}(\alpha_0,\beta_0)$ instead of $\mathrm{Gamma}(1,1)$, replace $1$ with $\alpha_0$ and $\beta_0$ above.
 
@@ -215,27 +232,33 @@ $$
 **Use case:** Compositional counts across $K$ categories with over-dispersion relative to the Multinomial. Examples: cases by strain, age group, or region.
 
 **Hierarchical model:**
+
 $$
 \boldsymbol{\pi} \sim \mathrm{Dirichlet}(\mathbf{1}), \quad
 \mathbf{X} \mid \boldsymbol{\pi} \sim \mathrm{Multinomial}(n, \boldsymbol{\pi}),
 $$
+
 with symmetric prior $\mathbf{1}=(1,\dots,1)$.
 
 **Application:** Observed counts $\hat{\mathbf{x}}=(\hat{x}_1,\dots,\hat{x}_K)$ with $\hat{n}=\sum_j \hat{x}_j$. For replicate $i$, simulated counts $\mathbf{s}_x=(s_{x,1},\dots,s_{x,K})$.
 
 Set concentration parameters:
+
 $$
 \boldsymbol{\alpha}_i(\theta) = \mathbf{s}_x + \mathbf{1} = (s_{x,1}+1,\dots,s_{x,K}+1).
 $$
 
 **PMF and kernel:**
+
 $$
 \mathrm{DirMult}(\mathbf{x}\mid n,\boldsymbol{\alpha}) =
 \binom{n}{x_1,\dots,x_K} \frac{B(\mathbf{x}+\boldsymbol{\alpha})}{B(\boldsymbol{\alpha})},
 $$
+
 $$
 B(\boldsymbol{\alpha})=\frac{\prod_j \Gamma(\alpha_j)}{\Gamma(\sum_j \alpha_j)},
 $$
+
 $$
 \mathcal{L}_i(\theta) = \mathrm{DirMult}\!\big(\hat{\mathbf{x}} \,\big|\, \hat{n},\ \boldsymbol{\alpha}_i(\theta)\big).
 $$
@@ -292,6 +315,7 @@ A promising alternative for capturing parametric uncertainty is History Matching
 ## Emulation for stochastic models
 
 A challenge we face with stochastic models lies in producing unbiased estimates of the likelihood. In the methods above, we described an approach based on Monte Carlo,
+
 $$
 \bar{\mathcal L}(\theta) = \frac{1}{N} \sum_{i=1}^{N} \mathcal L_i(\theta),
 $$
@@ -309,28 +333,6 @@ There are two main approaches that are commonly used in practice:
 There are many techniques for emulation including artificial neural networks, Bayes linear regression, and Gaussian processes (GPs). GPs are particularly popular due to their flexibility and ability to quantify uncertainty. 
 
 But please note that emulators make assumptions about the shape of the function being evaluated. Careful selection of hyperparameters and rigorous out-of-sample validation are essential to ensure that the emulator generalizes well to unseen parameter settings.
-
-+++
-
-## Emulation for stochastic models
-
-A challenge with stochastic models is producing unbiased estimates of the likelihood. In the methods above, we described a Monte Carlo approach,
-$$
-\bar{\mathcal L}(\theta) = \frac{1}{N} \sum_{i=1}^{N} \mathcal L_i(\theta),
-$$
-which requires $N$ full simulator runs for each likelihood evaluation — often prohibitively expensive.
-
-Emulation provides an alternative: approximate the likelihood by borrowing information from simulation outputs that are nearby in parameter space. An "emulator" is a fast-to-evaluate statistical model trained to predict the likelihood at a new $\theta$ based on outputs from a set of training simulations. Most emulators have their own parameters—called hyperparameters—that must be estimated from the training data.
-
-Two common strategies are:
-1. **Directly emulate the likelihood** (or log-likelihood, which is often smoother and more stable numerically).
-2. **Emulate the model outputs**, and then compute the likelihood from those outputs.
-
-> **WARNING:** Emulated likelihoods are generally biased. This unbiasedness property is what allows pseudo-marginal MCMC to target the exact posterior; once you replace it with an emulator, the chain targets the “posterior” under the approximate likelihood surface. In practice, a well-trained emulator can still deliver large speed-ups with acceptable bias, but you should validate this by comparing emulator predictions against held-out simulator runs. If exactness is required, use bias-free methods or a hybrid approach (e.g., delayed-acceptance MCMC).
-
-Popular emulation techniques include artificial neural networks, Bayesian linear regression, and Gaussian processes (GPs). GPs are particularly popular for their flexibility and ability to quantify prediction uncertainty. 
-
-All emulators make assumptions about the shape of the function they approximate. Careful choice of model form, kernel, and hyperparameters, together with rigorous out-of-sample validation, is essential to ensure the surrogate generalizes well to unseen parameter settings.
 
 **References:**  
 Kennedy, M. C., & O’Hagan, A. (2001). Bayesian calibration of computer models. *J. Royal Statistical Society: Series B*, 63(3), 425–464.  
