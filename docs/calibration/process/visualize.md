@@ -12,3 +12,4 @@ The following examples illustrate this concept further:
 - [RSVsim Parameter Selection](../rsvsim.md)
 - [Starsim's Calibration Class](../starsim.md)
 - [Fitting Simple SIR Models to Synthetic Data](../sir.ipynb)
+- [Typhoid Model with Intrahost Immunity](../typhoidsim.md)
