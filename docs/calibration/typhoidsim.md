@@ -38,6 +38,5 @@ TBA
 
 ## Project details
 
-See the [
-Starsim Simplified Immunological Dose-Response Model notebook](https://github.com/InstituteforDiseaseModeling/idr_model/blob/main/starsim_model.ipynb). 
+See the [Starsim Simplified Immunological Dose-Response Model notebook](https://github.com/InstituteforDiseaseModeling/idr_model/blob/main/starsim_model.ipynb). 
 
