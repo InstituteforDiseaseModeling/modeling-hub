@@ -7,4 +7,4 @@ Use the diagnostic plots to develop a likelihood function. Think carefully about
 
 The following examples illustrate this concept further:
 
-- [Starsim's Calibration Class](../starsim.md)
+- [Starsim's Calibration Class](../examples/starsim.md)

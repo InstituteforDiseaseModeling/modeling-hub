@@ -2,9 +2,9 @@
 
 Notable features of this example include:
 
-- Parameter selection, including [re-identifying known parameters](process/known-parameters.md) and [defining parameters](process/parameter-eng.md)
-- Documentation practices for [developing reusable workflows](process/workflow.md)
-- [Iteration](process/iterate.md) and [visualization](process/visualize.md)
+- Parameter selection, including [re-identifying known parameters](../process/known-parameters.md) and [defining parameters](../process/parameter-eng.md)
+- Documentation practices for [developing reusable workflows](../process/workflow.md)
+- [Iteration](../process/iterate.md) and [visualization](../process/visualize.md)
 
 ## Background
 
