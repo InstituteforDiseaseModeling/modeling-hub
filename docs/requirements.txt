@@ -5,4 +5,10 @@ mkdocs-autorefs # automatic linkable references
 mkdocs-section-index # ability to create parent topics in TOC
 python-markdown-math # integrate LaTeX math
 pymdown-extensions # various extensions for markdown
-optuna # calibration notebooks
+# SIR calibration notebooks
+optuna
+numpy
+pandas
+sciris
+matplotlib
+

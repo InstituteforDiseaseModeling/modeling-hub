@@ -66,11 +66,11 @@ nav:
       - calibration/ops/replicates.md
       - calibration/ops/performance.md
     - Examples:
-      - RSVsim Parameter Selection: calibration/examples/rsvsim.md
+      - Fit a Simple SIR Model to Synthetic Data: calibration/examples/sir.ipynb
+      - calibration/examples/rsvsim.md
       - calibration/examples/laser-measles.md
       - calibration/examples/typhoidsim.md
-      - calibration/examples/sir.ipynb
-      - Starsim's Calibration Class: calibration/examples/starsim.md
+      - calibration/examples/starsim.md
   - Glossary: glossary.md
 
 watch:
