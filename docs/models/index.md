@@ -1,4 +1,4 @@
-# Models
+# Introduction to disease models
 
 Disease models simulate the progression and transmission of biological diseases to better understand disease processes, predict outcomes in particular contexts, and evaluate the impact of interventions such as diagnostic tests, treatments, or vaccines. Disease models are a valuable tool in designing effective disease control programs. Similar models can be applied to simulating biological processes such as pregnancy or nutrition to influence family planning or nutrition programs.
 
