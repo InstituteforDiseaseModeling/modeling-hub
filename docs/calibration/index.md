@@ -15,13 +15,13 @@ The [Mathematical Theory](math-theory.md) of model calibration rests upon core p
 
 Model calibration is an expansive topic that touches on all aspects of health and disease modeling. Therefore, we have organized content into two main groups:
 
-* **Process considerations** cover aspects of the calibration techniques themselves.
-* **Operational considerations** address best practices for your workflow.
+* **Process principles** cover aspects of the calibration techniques themselves.
+* **Operational principles** address best practices for your workflow.
 
 The best practices described in each group take up-front time to implement. However, we have found that these investments are time-saving in the long run and lead to more robust and reliable results. While there is no one "right" way to calibrate a model, this guidance is built on decades of experience across dozens of projects.
 
 
-As you dive into the content, you'll notice that we've included links to real-world examples of model calibration to illustrate the core considerations. We are working to make all of the examples public, but please note that some examples may still be private at this time.
+As you review the content, you'll notice that we've included links to real-world examples of model calibration to illustrate these best practices. We are working to make all of the examples public, but please note that some examples may still be private at this time.
 
 ## Process principles
 

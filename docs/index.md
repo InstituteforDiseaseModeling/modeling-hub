@@ -25,10 +25,17 @@ This documentation provides a tool-agnostic introduction to disease modeling fun
 
     ---
 
-    Best practices and examples of calibrating a model to a particular context.
+    Introduction to model calibration, including best practices and real-world examples.
 
     [:octicons-arrow-right-24: Calibration](calibration/index.md)
 
+-   :material-math-integral:{ .lg .middle } __Mathematics__
+
+    ---
+
+    Overview of the principles of model calibration from a statistical perspective including likelihood functions and a comparison of optimization and posterior sampling approaches.
+
+    [:octicons-arrow-right-24: Mathematics](calibration/math-theory.md)
 
 </div>
 
