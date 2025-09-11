@@ -11,4 +11,5 @@ numpy
 pandas
 sciris
 matplotlib
+scipy
 
