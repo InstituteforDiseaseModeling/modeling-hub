@@ -54,7 +54,10 @@ Goals for this calibration are:
 - Looking for bugs in code by analyzing calibration output and mismatches between model and data
 
 
-In summary, the RSVsim calibration workflow has the following steps:
+In summary, the RSVsim calibration workflow utilized the following process implemented in a Jupyter Notebook: 
+
+!!! note
+    Using tools such as Jupyter Notebooks or interactive Quarto documents can facilitate calbration by providing plots for immediate visual feedback.
 
 1. Initial setup:
     - Install the model
