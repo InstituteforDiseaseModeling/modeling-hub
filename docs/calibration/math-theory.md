@@ -151,57 +151,8 @@ Two-stage ABC/BSL/SNPE + paths: first θ | y; then posterior-predictive paths X 
 
 
 
+# EDITING STOPPED HERE
 
-
-
-
-At this point, there are branching paths leading to different methodological approaches. Two branching dimensions to be aware of are:
-1. **Joint vs conditional sampling:** Sample $(X, \theta)$ jointly or sample $\theta$ first and then $X$ conditional on $\theta$ and $y^{\text{obs}}$.
-1. **Likelihood formulation:** Use a parametric pseudo-likelihood function or take a likelihood-free approach.
-
-A simple starting point is batch importance sampling from the joint posterior using a pseudo-likelihood function.
-* Propose a set of parameters $\theta$ from the prior $p(\theta)$.
-* Run the simulation one time for each proposed parameter set to obtain a realization of the latent state trajectory $\tilde x_{0:T}$ and output $\tilde y_{0:T}$.
-* Evaluate the likelihood $\mathcal L(\tilde x_{0:T}, \theta \, \mid \, y^{\text{obs}})$.
-
-
-
-
-
-
-
-
-<!-- HERE -->
-
-
-
-
-
-Even with this Bayesian viewpoint, obtaining samples from the 
-
-$$
-p(\hat{y} | \theta) = \int p(\hat{y} | y, \theta) p(y|\theta)dy.
-$$
-
-This form of the likelihood is analytically intractable in general, but what we can do is to use our stochastic model as a "function" to repeatedly sample outcomes. We therefore approximate the expectation integral over simulation outcomes using Monte Carlo sampling,
-
-$$
-\begin{align*}
-p(\hat{y} | \theta) \approx \frac{1}{N} \sum_{i=1}^{N} p(\hat{y} | y_i(\theta))
-\end{align*}
-$$
-
-Here, $y_i(\theta)$ is the model output using parameters $\theta$ and the $i^{th}$ seed to the random number generator. We denote by
-
-$$\mathcal L_i(\theta) \triangleq p(\hat{y} | y_i(\theta))$$
-
-the "sample likelihood function," or simply "kernel," with the understanding that simulation variance will be captured via Monte Carlo because the sample mean,
-
-$$
-\bar{\mathcal{L}}(\theta) = \frac{1}{N} \sum_{i=1}^{N} \mathcal{L}_i(\theta),
-$$
-
-is an unbiased estimator of the true likelihood. Note that we could also compute the sample variance and confidence intervals based on the $T$-distribution.
 
 <!-- emulation -->
 
