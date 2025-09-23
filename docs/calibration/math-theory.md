@@ -1,47 +1,183 @@
-# The Mathematics of Model Calibration
+# The Mathematics of Modeling and Calibration
 
-This section develops the principles of model calibration from a statistical perspective. Core topics covered include problem formulation, goodness-of-fit (likelihood) functions, and a comparison of optimization and posterior sampling approaches.
+This section develops the principles of modeling and calibration from a statistical perspective. Core topics covered include problem formulation, loss functions, and a comparison of optimization and posterior sampling approaches.
 
 ## Problem formulation
 
-Disease models can be viewed as complex functions that map input parameters, $\theta$, to outputs, $y$. While some models are deterministic, meaning they produce the same output for a given input every time, others are stochastic. Agent-based models, such as Starsim, EMOD, and LASER, are fundamentally stochastic by design; each set of input parameters, $\theta$, can give many different outputs, $y_1, y_2, ...$, depending on the seed of the random number generator.
 
-We characterize the distribution of outputs for a given set of parameter inputs as $p(Y|\theta)$. For deterministic models, this distribution is compactly described by the Dirac delta function, all the mass is in one point. For stochastic models, we view each simulation as a sample from this distribution.
+### Model formalism
 
-<!-- This docset will go over compartmental and statistic models too. How do we consider calibration with those types of models? -->
+Disease models can be viewed as complex statistical functions that map input parameters, $\theta$, to state trajectories, $X$, and observations $y$.  While some models are deterministic, meaning they produce the same state trajectory and output for a given input every time, others are stochastic. Agent-based models, such as Starsim, EMOD, and LASER, are fundamentally stochastic by design; each set of input parameters, $\theta$, can yield many different state trajectories and outputs, yet the results are reproducible given the seed of the random number generator.
 
-Model calibration seeks to identify a set of input parameters $\Theta^\ast$ containing one or more points $\theta \in \Theta^\ast$ that yield model outputs $y(\theta)$ that closely match the real-world observed data $\hat{y}$. Approaches based on optimization typically seek the single best $\theta^\ast \in \Theta^\ast$ that maximizes the "goodness of fit" between model and data. Approaches based on posterior sampling seek to fully characterize $\Theta^\ast$.
+The **parameters**, $\theta$, can include biological parameters (e.g., transmission rates, incubation periods), behavioral parameters (e.g., contact rates, intervention adherence), intervention parameters (e.g., vaccination coverage, treatment efficacy), and other factors that influence disease dynamics. Initial conditions could also be included in the parameters.
+
+The **state trajectory**, $X$, represents the evolution of the disease over time. For an susceptible-infected-recovered (SIR) model, for example, the state trajectory would include the number of susceptible, infected, and recovered individuals at each time step. For an agent-based model, the state $X$ is very high dimensional as it includes every detail about every individual in the simulation.
+
+Many models of health and disease assume Markov dynamics: the state at time $t+\Delta t$ depends only on the state at time $t$ and the parameters $\theta$. The state trajectory is a sequence over discrete time steps, $X=(X_0, X_{\Delta t}, \ldots, X_T)$, where $X_t$ is the state at time $t$. Formally, we write the state transition as:
+
+$$X_{t+\Delta t} \sim p_\theta(\,\cdot\,\mid X_t).$$
+
+The state $X$ is latent, meaning it cannot be directly observed.
+
+The **observations**, $Y$, are random variables linked to the state by a **measurement** (observation) model and represent quantities we can measure in practice. Examples include daily or cumulative case counts, hospitalizations, deaths, seroprevalence, or other epidemiological metrics. Observation models should account for reporting rates, delays, and other biases. We write:
+
+$$Y_t \sim q_\theta(\,\cdot\,\mid X_t).$$
+
+As part of model calibration, we will be comparing realizations $y_t^{(r)}$ of $Y_t$ to real-world observations, denoted $y_t^{\text{obs}}$.
+
+Finally, note that for deterministic models, the conditional probability distributions described in this section collapse to point masses.
+
+### Notation
+
+| Symbol              | Description                 | Type              |
+|---------------------|-----------------------------|-------------------|
+| $\theta$            | Model input parameters      | Fixed             |
+| $X_t$               | Model state at time $t$     | Random variable   |
+| $\tilde{x}_t^{(r)}$ | Model state at time $t$ for realization $r$ | Realization from simulator |
+| $Y_t$               | Model output (observation) at time $t$ | Random variable   |
+| $\tilde{y}_t^{(r)}$ | Simulated data at time $t$ for realization $r$ | Realization from simulator |
+| $y_t^{\text{obs}}$         | Measured data at time $t$   | Real-world observation |
+
+At times, we replace the single time index $t$ with a range. For example, $\tilde{x}_{0:T}^{(r)}$ denotes a simulated state trajectory for the $r^{th}$ realization from time $0$ to $T$ (similarly $\tilde{y}_{0:T}^{(r)}$ and $y_{0:T}^{\text{obs}}$).
 
 
-<!-- TODO: Trajectory selection --> 
+### Model fit for purpose
+
+Models come in all shapes and sizes. Simple models can be built from scratch in a few lines of code, while complex agent-based models are best implemented using specialized frameworks like Starsim, EMOD, or LASER. Before starting a modeling analysis, ask yourself the following questions in relation to the research or policy question at hand:
+* What scientific features are necessary to get the right answer?
+* What type of model (statistical, compartmental, agent-based) is best suited to the question?
+* What unknowns could affect the answer?
+
+In addition to adapting the model for each research question, we must also consider the epidemiological context in which the model will be applied. A model that works well for one population may not be appropriate for another due to differences in demographics and mobility patterns, health infrastructure and delivery channels, social behavior, and other factors.
+
+The idealized research flow is:
+
+1. Define the modeling question, decisions, success metrics, and validation plan. Think about what "good enough" means in terms of fidelity and uncertainty quantification.
+2. Gather & preprocess data; create splits (temporal/spatial holdout) before peeking. Keep an untouched external/test set (or identify an external dataset) for the final check.
+3. Select a modeling framework.
+4. Implement candidate model(s) including a simple baseline model.
+5. Calibrate (fit) on the training data using priors as needed.
+6. Perform internal validation & report diagnostics; iterate. Use time-respecting cross-validation (e.g., rolling-origin for time series) for out-of-sample evaluation; use residual analysis and posterior predictive checks to diagnose in-sample misfit and guide improvements.
+7. External validation on independent data (single shot). Do not use this data for tuning. If it fails here, go back to steps 3–6.
+8. Use the model to inform decisions, report findings with uncertainty analysis; then monitor and update as new data arrives.
+
+Often we do not know a priori which dynamics and factors are most important to include in a contextualized model. Therefore, we may need to consider multiple candidate models and use data to help select between them. Each candidate structure may have many unknown parameters that must be considered for sound inference. These considerations lead us to the topic of model calibration.
+
+### Model calibration
+
+Model calibration is the process of fully contextualizing an analysis to a region and/or population of interest as part of addressing a modeling question. Calibration should not be seen as a one-time "push button" activity, but rather as an iterative process of model refinement and learning.
+
+The joy of calibration is that we get to confront our models with real-world data. Conditioning on data allows us to learn. We can use data to select between candidate model structures, estimate model parameters, uncover the latent state of the world, determine if more information is needed, and ultimately provide robust support to decision-makers.
+
+Therefore, a key aspect of model calibration is the **data**. Here, we denote the observed data from the real world as as $y_{0:T}^{\text{obs}}$ and often drop the subscript when referring to the whole series. The data can come from a variety of sources, including surveillance systems, clinical studies, serological surveys, and more. The data may be noisy, incomplete, or biased; issues that must be considered when designing the model and calibration approach. The model should include an observation model, $Y_t \sim p(\cdot \mid X_t)$, intended to capture the data generation process, but residual imperfections in modeled dynamics or observation processes can be accounted for in calibration discrepancy terms.
+
+The **goal of calibration** is to make outputs from the model(s) look like data from the real world to support decision making. For deterministic models, this entails finding one or more sets of model input parameters $\theta^{(m)}$ for $m=1,\ldots,M$ such that the model output $y(\theta^{(m)})$ is close to the observed data $y^{\text{obs}}$. For these models, the latent state trajectory $X$ is fully determined by the input parameters, so calibration focuses exclusively on parameter estimation.
+
+For stochastic models, calibration requires jointly identifying pairs of input parameters _and_ latent state trajectories. The result of calibration is a pair or set of pairs of the form $(\theta_m, X_{0:T}^{(m)})$ for $m=1,\ldots,M$ that yield model output realizations $\tilde y^{(m)}$ that are close to the observed data $y^{\text{obs}}$. The latent state trajectory is important because it captures the current state of the epidemic, which is often not directly observable.
+
+
+<!-- Model calibration seeks to identify a set of input parameters $\Theta^\ast$ containing one or more points $\theta \in \Theta^\ast$ that yield model outputs $y(\theta)$ that closely match the real-world observed data $\hat{y}$. Approaches based on optimization typically seek the single best $\theta^\ast \in \Theta^\ast$ that maximizes the "goodness of fit" between model and data. Approaches based on posterior sampling seek to fully characterize $\Theta^\ast$. -->
+
+
+
+<!-- TODO: Optimization vs sampling --> 
 <!-- TODO: Emulation --> 
 
 ## Bayesian perspective on model calibration
 
-From a statistical perspective, what we really want is model parameters, $\theta^\ast$, that are conditioned on the observed data, $\hat{y}$,
+> This section focuses on stochastic models, but the principles also apply to deterministic models with simplifications.
+
+From a statistical perspective, we are interested in the joint distribution of model parameters and latent states after seeing the observed data. In other words, the distribution we are interested in is:
 
 $$
-\theta^\ast \sim p(\theta | \hat{y})
+p(\theta, X \, \mid \, y^{\text{obs}}).
 $$
 
-However, we typically cannot sample from this distribution directly. Instead we use Bayes' rule to write:
+We have dropped the $0:T$ subscript for notational brevity. As typical in Bayesian analyses, we cannot sample from this distribution directly. Instead, we use Bayes' rule to write:
 
 $$
-\theta^\ast \sim \frac{ p(\hat{y} | \theta) p(\theta) }{ p(\hat{y}) }
+p(\theta, X \, \mid \, y^{\text{obs}}) = \frac{ p(y^{\text{obs}} \mid X, \theta) \, p(X \mid \theta) \, p(\theta)}{ p(y^{\text{obs}}) }.
 $$
 
-In the above expansion, $p(\hat{y} | \theta)$ is the _likelihood function_, $p(\theta)$ contains prior information on parameters, and $p(\hat{y})$ can be viewed as a normalizing constant that is independent from $\theta$. The likelihood is a conditional probability density, but we view it as a function of $\theta$ considering that $\hat y$ is known,
+In the above expansion, $p(y^{\text{obs}} \mid X, \theta)$ is the **likelihood function**, $p(X \vert \theta)$ contains the model dynamics, and $p(\theta)$ is the **prior distribution** over parameters. The term $p(y^{\text{obs}})$ can be viewed as a normalizing constant that is independent from $X$ and $\theta$. The likelihood is a conditional probability density, but we view it as a function of $X$ and $\theta$ considering that $y^{\text{obs}}$ is known,
 
 $$
-\mathcal L(\theta) \triangleq p(\hat{y} | \theta).
+\mathcal L(X, \theta) \triangleq p(y^{\text{obs}} \, \mid \, X, \theta),
 $$
 
+The likelihood quantifies how well the model output matches the observed data for a given set of parameters and latent state trajectory.
 
-### Deterministic models
-For deterministic models, the Bayesian perspective can be used after appropriate design of the prior and likelihood. The content that follows is oriented towards a stochastic simulation model, but could equally apply to deterministic models with the main simplification being that Monte Carlo replicates are not required.
+For deterministic models, the main difference is that the latent state trajectory $X$ is fully determined by the input parameters $\theta$. Therefore, we can write $X = X(\theta)$ and simplify the likelihood function to depend only on $\theta$. A variety of methods exist to optimize or sample from the posterior distribution of $\theta$ given the data.
 
-### Stochastic models
-For stochastic models, the problem is more challenging. Recall that each simulation of input parameters $\theta$ produces an output that is distributed according to $p(Y | \theta)$. We therefore introduce this distribution into the likelihood function and marginalize over outcomes,
+### Obtaining posterior samples for stochastic models
+
+For agent-based models, we do not have a closed form for the transition density $p(X \mid \theta)$. However, what we can do is simulate trajectories $\tilde x_{0:T}$ and outputs $\tilde y_{0:T}$ given parameters $\theta$ by running the simulation. 
+
+To understand the basic landscape of methodological approaches, we present the following 2x2 table:
+
+|     | **Likelihood-based** | **Likelihood-free** |
+| --- | --- | --- |
+| **Joint** | Case A | Case B |
+| **Conditional** | Case C | Case D |
+
+The horizontal axis of this table concerns the likelihood function. In computational epidemiology, we rarely know the true likelihood function, $p(y \, \mid \, X, \theta)$ exactly. Therefore, we either compose a **pseudo-likelihood function** based on the nature of the data (e.g., normal, binomial, Poisson) or take a **likelihood-free** approach that avoids explicit evaluation of the likelihood function. We will discuss each of these approaches in more detail in the next section.
+
+The vertical axis of the table address how we go about the sampling. What we want is posterior samples from the joint distribution $p(X, \theta \, \mid \, y^{\text{obs}})$. Methods labeled as **joint** sample $(X, \theta)$ pairs directly from the joint posterior. Other methods approach the problem in a two-stage **conditional** manner by first sampling parameters from the marginal posterior $p(\theta \, \mid \, y^{\text{obs}})$ and then sampling latent state trajectories from the "smoothing" distribution $p(X \, \mid \, y^{\text{obs}}, \theta)$.
+
+Each approach has its own advantages and disadvantages. Here, we list a few common algorithms of each class.
+
+#### **Case A** (Likelihood-based + Joint inference)
+Directly sample pairs $(X, \theta)$ from the joint posterior using the likelihood function. Methods include simple importance sampling and sequential Monte Carlo (SMC).
+
+For importance sampling, propose $\theta \sim p(\theta)$ from the prior and simulate realizations of the latent state trajectory $\tilde x$ and outputs $\tilde y$. Then give each $(\tilde x, \theta)$ pair a weight equal to the likelihood:
+
+$$w_i \propto \mathcal L(y^{\text{obs}} \, \mid \, \tilde x^{(i)}, \theta^{(i)})$$
+
+Finally, resample parameters and trajectories proportional to the importance weights, $w$.
+
+This approach is simple and "exact" if likelihood is known, but inefficient with lots of data.
+ 
+#### **Case B** (Likelihood-free + Joint inference)
+Jointly sample without needing a likelihood function. Similar to Case A, but exchanges the (pseudo)-likelihood for an approximate Bayesian computation (ABC) kernel or synthetic likelihood. <!--Methods include ABC-SMC, BSL-SMC, and neural posterior estimation (NPE) with joint inputs.-->
+
+This case works without a likelihood function, but is approximate and simulation-heavy.
+
+#### **Case C** (Likelihood-based + Conditional)
+Sample θ | y, then X | y, θ using PMMH or SMC^2 + smoothing; Particle Gibbs. Estimate p(y | θ) via PF/IS, sample θ | y; then draw X | y, θ by particle ancestry/backward sampling or blocked-tail refresh. (+ efficient; exact up to MC error) 
+ 
+#### **Case D** (Likelihood-free + Conditional)
+Two-stage ABC/BSL/SNPE + paths: first θ | y; then posterior-predictive paths X ~ p(X | θ) or ABC-style conditional reweighting at fixed θ. (+ flexible; − paths approximate unless joint ABC)
+
+
+
+
+
+
+
+
+At this point, there are branching paths leading to different methodological approaches. Two branching dimensions to be aware of are:
+1. **Joint vs conditional sampling:** Sample $(X, \theta)$ jointly or sample $\theta$ first and then $X$ conditional on $\theta$ and $y^{\text{obs}}$.
+1. **Likelihood formulation:** Use a parametric pseudo-likelihood function or take a likelihood-free approach.
+
+A simple starting point is batch importance sampling from the joint posterior using a pseudo-likelihood function.
+* Propose a set of parameters $\theta$ from the prior $p(\theta)$.
+* Run the simulation one time for each proposed parameter set to obtain a realization of the latent state trajectory $\tilde x_{0:T}$ and output $\tilde y_{0:T}$.
+* Evaluate the likelihood $\mathcal L(\tilde x_{0:T}, \theta \, \mid \, y^{\text{obs}})$.
+
+
+
+
+
+
+
+
+<!-- HERE -->
+
+
+
+
+
+Even with this Bayesian viewpoint, obtaining samples from the 
 
 $$
 p(\hat{y} | \theta) = \int p(\hat{y} | y, \theta) p(y|\theta)dy.
