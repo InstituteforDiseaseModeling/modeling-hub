@@ -11,19 +11,19 @@ Disease models can be viewed as complex functions that map input parameters, $\t
 
 The **parameters**, $\theta$, can include biological parameters (e.g., transmission rates, incubation periods), behavioral parameters (e.g., contact rates, intervention adherence), intervention parameters (e.g., vaccination coverage, treatment efficacy), and other factors that influence disease dynamics. Initial conditions could also be included in the parameters.
 
-The **state trajectory**, $X$, represents the evolution of the disease over time. For an susceptible-infected-recovered (SIR) model, for example, the state trajectory would include the number of susceptible, infected, and recovered individuals at each time step. For an agent-based model, the state $X$ is very high dimensional as it includes every detail about every individual in the simulation.
+The **state trajectory**, $X$, represents the evolution of the disease over time. For a susceptible-infected-recovered (SIR) model, for example, the state trajectory would include the number of susceptible, infected, and recovered individuals at each time step. For an agent-based model, the state $X$ is very high dimensional as it includes every detail about every individual in the simulation.
 
-Many models of health and disease assume Markov dynamics: the state at time $t+\Delta t$ depends only on the state at time $t$ and the parameters $\theta$. The state trajectory is a sequence over discrete time steps, $X=(X_0, X_{\Delta t}, \ldots, X_T)$, where $X_t$ is the state at time $t$ and $T$ is the final time. Formally, we write the state transition as:
+Many models of health and disease can be modeled with Markov dynamics: the state at time $t+\Delta t$ depends only on the state at time $t$ and the parameters $\theta$. The state trajectory is a sequence over discrete time steps, $X=(X_0, X_{\Delta t}, \ldots, X_T)$, where $X_t$ is the state at time $t$ and $T$ is the final time. Formally, we write the state transition as:
 
-$$X_{t+\Delta t} \sim p_\theta(\,\cdot\,\mid X_t).$$
+$$X_{t+\Delta t} \sim p_\theta(\cdot\mid X_t).$$
 
 The state $X$ is latent, meaning it cannot be directly observed.
 
 The **observations**, $Y$, are random variables linked to the state by a **measurement** (observation) model and represent quantities we can measure in practice. Examples include daily or cumulative case counts, hospitalizations, deaths, seroprevalence, or other epidemiological metrics. Observation models should account for reporting rates, delays, and other biases. We write:
 
-$$Y_t \sim p_\theta(\,\cdot\,\mid X_t).$$
+$$Y_t \sim p_\theta(\cdot\mid X_t).$$
 
-As part of model calibration, we will be comparing realizations $\tilde y_t^{(r)}$ of $Y_t$ to real-world observations, denoted $y_t^{\text{obs}}$.
+As part of model calibration, we will be comparing model-based realizations $\tilde y_t^{(r)}$ of $Y_t$ to real-world observations, denoted $y_t^{\text{obs}}$.
 
 Finally, note that for deterministic models, the conditional probability distributions described in this section collapse to point masses.
 
@@ -38,9 +38,9 @@ Finally, note that for deterministic models, the conditional probability distrib
 | $\tilde{y}_t^{(r)}$ | Simulated data at time $t$ for realization $r$ | Realization from simulator |
 | $y_t^{\text{obs}}$         | Measured data at time $t$   | Real-world observation |
 
-At times, we replace the single time index $t$ with a range. For example, $\tilde{x}_{0:T}^{(r)}$ denotes a simulated state trajectory for the $r^{th}$ realization from time $0$ to $T$ (similarly $\tilde{y}_{0:T}^{(r)}$ and $y_{0:T}^{\text{obs}}$). Other times, we drop the time index entirely to refer to the whole trajectory, e.g., $\tilde{x}^{(r)}$.
+At times, we replace the single time index $t$ with a range. For example, $\tilde x_{0:T}^{(r)}$ denotes a simulated state trajectory for the $r^{th}$ realization from time $0$ to $T$ (similarly $\tilde y_{0:T}^{(r)}$ and $y_{0:T}^{\text{obs}}$). Other times, we drop the time index entirely to refer to the whole trajectory, e.g., $\tilde{x}^{(r)}$.
 
-When discussing multiple realizations, we use $r=1,\ldots,N$ to index the different runs of the simulator. For example, $\tilde{y}_t^{(1)}, \ldots, \tilde{y}_t^{(N)}$ are $N$ independent realizations of the output at time $t$ for a fixed parameter set $\theta$. We often drop the superscript when referring to a single realization, e.g., $\tilde{y}_t$.
+When discussing multiple realizations, we use $r=1,\ldots,N$ to index the different runs of the simulator. For example, $\tilde{y}_t^{(1)}, \ldots, \tilde{y}_t^{(N)}$ are $N$ independent realizations of the output at time $t$. We often drop the superscript when referring to a single realization, e.g., $\tilde{y}_t$.
 
 
 ### Model fit for purpose
@@ -53,15 +53,15 @@ Models come in all shapes and sizes. Simple models can be built from scratch in 
 
 In addition to building/adapting a model for each research question, we must also consider the epidemiological context in which the model will be applied. A model that works well for one setting may not be appropriate for another due to differences in demographics and mobility patterns, health infrastructure and delivery channels, social behavior, and other factors.
 
-The idealized research flow is:
+An idealized research flow is:
 1. Define the modeling question, decisions, success metrics, and validation plan. Think about what "good enough" means in terms of fidelity and uncertainty quantification.
 2. Gather & preprocess data; create splits (temporal/spatial holdout) before peeking. Keep an untouched external/test set (or identify an external dataset) for the final check.
-3. Select a modeling framework.
+3. Select a modeling framework that is fit for purpose.
 4. Implement candidate model(s) including a simple baseline model.
 5. Calibrate (fit) on the training data using priors as needed.
 6. Perform internal validation & report diagnostics; iterate. Use residual analysis and posterior predictive checks to diagnose in-sample misfit and guide improvements. Use time-respecting cross-validation (e.g., rolling-origin for time series) for out-of-sample evaluation.
 7. Perform external validation on independent data (single shot). Do not use this data for tuning. If it fails here, go back to steps 3–6.
-8. Use the model to inform decisions, report findings with uncertainty; then monitor and update as new data arrives.
+8. Use the calibrated model to address the original modeling question, report findings with uncertainty, compute information value if needed.
 
 Often we do not know a priori which dynamics and factors are most important to include in a contextualized model. Therefore, we may need to consider multiple candidate models and use data to help select between them. Each candidate structure may have many unknown parameters that must be considered for sound inference. These considerations lead us to the topic of model calibration, step 5 above.
 
@@ -69,13 +69,13 @@ Often we do not know a priori which dynamics and factors are most important to i
 
 Model calibration is the process of fully contextualizing an analysis to a region and/or population of interest as part of addressing a modeling question. Calibration should not be seen as a one-time "push button" activity, but rather as an iterative process of model refinement and learning.
 
-The joy of calibration is that we get to confront our models with real-world data. Conditioning on data allows us to learn. We can use data to select between candidate model structures, estimate model parameters, uncover the latent state of the world, determine if more information is needed, and ultimately provide robust support to decision-makers.
+The joy of calibration is that we get to confront our models with real-world data. Conditioning on data allows us to learn. We can use data to select between candidate model structures, estimate model parameters, uncover the latent model state, determine if more information is needed, and ultimately provide robust support to decision-makers.
 
 Therefore, a key aspect of model calibration is the **data**, here denoted $y_{0:T}^{\text{obs}}$. The data can come from a variety of sources, including surveillance systems, clinical studies, serological surveys, and more. The data may be noisy, incomplete, or biased; issues that must be considered when designing the model and calibration approach. The model should include an observation model intended to capture the data generation process, but residual imperfections in modeled dynamics or observation processes can be accounted for in calibration discrepancy terms.
 
 > The **goal of calibration** is to make outputs from the model(s) look like data from the real world to support decision making. For deterministic models, calibration entails finding one or more sets of model input parameters $\theta^{(m)}$ for $m=1,\ldots,M$ such that simulation output $y(\theta^{(m)})$ is close to the observed data $y^{\text{obs}}$. For these models, the latent state trajectory $X$ is fully determined by the input parameters, so calibration focuses exclusively on parameter estimation.
 
-> For stochastic models, calibration requires **jointly identifying pairs of input parameters _and_ latent state trajectories**. The result of calibration is a pair or set of pairs of the form $(\theta_m, X_{0:T}^{(m)})$ for $m=1,\ldots,M$ that yield model output realizations $\tilde y^{(m)}$ that are close to the observed data $y^{\text{obs}}$. The latent state trajectory is important because it captures the current state of the world, which is often not directly measured.
+> For stochastic models, calibration requires **jointly identifying pairs of input parameters _and_ latent state trajectories**. The result of calibration is a pair or set of pairs of the form $(\theta_m, \tilde x_{0:T}^{(m)})$ for $m=1,\ldots,M$ that yield model output realizations $\tilde y^{(m)}$ that are close to the observed data $y^{\text{obs}}$. The latent state trajectory is important because it reflects the current state of the world, which is often not directly measured.
 
 
 <!-- TODO: Optimization vs sampling --> 
@@ -88,19 +88,19 @@ Therefore, a key aspect of model calibration is the **data**, here denoted $y_{0
 From a statistical perspective, we are interested in the joint distribution of model parameters and latent states after seeing the observed data. In other words, the distribution we are interested in is:
 
 $$
-p(\theta, X \, \mid \, y^{\text{obs}}).
+p(\theta, X  \mid  y^{\text{obs}}).
 $$
 
 We have dropped the $0:T$ subscript for notational brevity. As typical in Bayesian analyses, we cannot sample from this distribution directly. Instead, we use Bayes' rule to write:
 
 $$
-p(\theta, X \, \mid \, y^{\text{obs}}) = \frac{ p(y^{\text{obs}} \mid X, \theta) \, p(X \mid \theta) \, p(\theta)}{ p(y^{\text{obs}}) }.
+p(\theta, X  \mid  y^{\text{obs}}) = \frac{ p(y^{\text{obs}} \mid X, \theta)  p(X \mid \theta)  p(\theta)}{ p(y^{\text{obs}}) }.
 $$
 
 In the above expansion, $p(y^{\text{obs}} \mid X, \theta)$ is the **likelihood function**, $p(X \vert \theta)$ contains the model dynamics, and $p(\theta)$ is the **prior distribution** over parameters. The term $p(y^{\text{obs}})$ can be viewed as a normalizing constant that is independent from $X$ and $\theta$. The likelihood is a conditional probability density, but we view it as a function of $X$ and $\theta$ considering that $y^{\text{obs}}$ is known,
 
 $$
-\mathcal L(X, \theta) \triangleq p(y^{\text{obs}} \, \mid \, X, \theta).
+\mathcal L(X, \theta) \triangleq p(y^{\text{obs}}  \mid  X, \theta).
 $$
 
 The likelihood quantifies how well the model output matches the observed data for a given set of parameters and latent state trajectory.
@@ -113,16 +113,15 @@ For agent-based models, we do not have a closed form equation describing the tra
 
 Sampling algorithms are often differentiated by their loss function and approach stages.
 
-**Loss:** In computational epidemiology, we rarely know the true likelihood function, $p(y \, \mid \, X, \theta)$ exactly. Therefore, we either compose a **pseudo-likelihood function** based on the nature of the data (e.g., normal, binomial, Poisson) or take a **likelihood-free** approach that avoids explicit evaluation of the likelihood function. We will discuss each of these approaches in more detail in the next section.
+**Loss:** In computational epidemiology, we rarely know the true likelihood function, $p(y  \mid  X, \theta)$ exactly. Therefore, we either compose a **pseudo-likelihood function** based on the nature of the data (e.g., normal, binomial, Poisson) or take a **likelihood-free** approach that avoids explicit evaluation of the likelihood function. We will discuss each of these approaches in more detail in the next section.
 
-**Stages:** The goal is to obtain samples from the posterior of the joint distribution $p(X, \theta \, \mid \, y^{\text{obs}})$. Some methods use a single stage to **jointly** sample pairs $(X, \theta)$ directly from the posterior. Other methods approach the problem in a two-stage **conditional** manner by first sampling parameters from the marginal posterior $p(\theta \, \mid \, y^{\text{obs}})$ and then sampling latent state trajectories from the "smoothing" distribution $p(X \, \mid \, y^{\text{obs}}, \theta)$.
+**Stages:** The goal is to obtain samples from the posterior of the joint distribution $p(X, \theta  \mid  y^{\text{obs}})$. Some methods use a single stage to **jointly** sample pairs $(X, \theta)$ directly from the posterior. Other methods approach the problem in a two-stage **conditional** manner by first sampling parameters from the marginal posterior $p(\theta  \mid  y^{\text{obs}})$ and then sampling latent state trajectories from the "smoothing" distribution $p(X  \mid  y^{\text{obs}}, \theta)$.
 
 ### Brief introduction to algorithms used in calibration
 
 Many algorithms have been developed to obtain posterior samples. Here, we briefly introduce a few algorithms that are used frequently in epidemiological modeling applications.
 
-- Markov Chain Monte Carlo: Sequentially propose parameters and accept or reject based on loss. Requires many sequential simulations following a "burn-in" period to ensure the accepted samples are distributed according to the target distribution. A possible speed-up, called delayed acceptance, is to train an emulator to predict the likelihood given input parameters and only run the real simulation if the acceptance probability is sufficiently high.
-
+- Markov Chain Monte Carlo (MCMC): Sequentially propose parameters and accept or reject based on loss. Requires many sequential simulations, including a "burn-in" period, to ensure the accepted samples are distributed according to the target distribution. A possible speed-up, called delayed acceptance, is to train an emulator to predict the likelihood given input parameters and only run the real simulation if the acceptance probability is sufficiently high.
 
 - Approximate Bayesian Computation (ABC): Instead of composing a pseudo-likelihood function, use a kernel (often the $L_2$ norm) to evaluate the distance between observed and simulated data. Keep samples that are within distance $\varepsilon$.
 
@@ -139,59 +138,9 @@ Many algorithms have been developed to obtain posterior samples. Here, we briefl
 - Bayesian Synthetic Likelihood: Assumes that the likelihood can be well approximated by a parametric distribution, often a multi-variate normal. Run many simulations for each input and use results to estimate the likelihood distribution parameters.
 
 
-To understand the basic landscape of methodological approaches, we present the following 2x2 table:
-
-|     | **Likelihood-based** | **Likelihood-free** |
-| --- | --- | --- |
-| **Joint** | Box A | Box B |
-| **Conditional** | Box C | Box D |
-
-Methods typically deployed within Boxes A–D are described below.
-
-The horizontal axis of this table concerns the loss function. In computational epidemiology, we rarely know the true likelihood function, $p(y \, \mid \, X, \theta)$ exactly. Therefore, we either compose a **pseudo-likelihood function** based on the nature of the data (e.g., normal, binomial, Poisson) or take a **likelihood-free** approach that avoids explicit evaluation of the likelihood function. We will discuss each of these approaches in more detail in the next section.
-
-The vertical axis of the table address how we go about the sampling. What we want is posterior samples from the joint distribution $p(X, \theta \, \mid \, y^{\text{obs}})$. Methods labeled as **joint** sample $(X, \theta)$ pairs directly from the joint posterior. Other methods approach the problem in a two-stage **conditional** manner by first sampling parameters from the marginal posterior $p(\theta \, \mid \, y^{\text{obs}})$ and then sampling latent state trajectories from the "smoothing" distribution $p(X \, \mid \, y^{\text{obs}}, \theta)$.
-
-Each approach has its own advantages and disadvantages. Here, we list a few common algorithms of each class.
-
-#### **Box A** (Likelihood-based + Joint inference)
-Directly sample pairs $(X, \theta)$ from the joint posterior using the likelihood function. Methods include simple sampling with importance resampling and sequential Monte Carlo (SMC).
-
-For sampling with importance resampling, we repeatedly draw parameters $\theta^{(i)}$ from the prior $p(\theta)$ and simulate realizations of the latent state trajectory $\tilde x^{(i)}$ and outputs $\tilde y^{(i)}$. Then give each $(\tilde x^{(i)}, \theta^{(i)})$ pair a weight proportional to the likelihood:
-
-$$w_i \propto \mathcal L(y^{\text{obs}} \, \mid \, \tilde x^{(i)}, \theta^{(i)}).$$
-
-Finally, resample pairs of parameters and trajectories proportional to the importance weights, $w$.
-
-This approach is simple and "exact" if likelihood is known, but inefficient with lots of data.
- 
-#### **Box B** (Likelihood-free + Joint inference)
-Jointly sample without needing a likelihood function. Similar to Box A, but exchanges the (pseudo)-likelihood for an approximate Bayesian computation (ABC) kernel or synthetic likelihood. ABC methods typically replace the likelihood with a simple distance function that measures how close simulated outputs are to observed data. Synthetic likelihood methods assume a parametric form (e.g., multivariate normal) for the distribution of summary statistics and estimate the parameters of this distribution from simulations.
-
-<!--Methods include ABC-SMC, BSL-SMC, and neural posterior estimation (NPE) with joint inputs.-->
-
-This case works without a likelihood function, but is approximate and simulation-heavy.
-
-#### **Box C** (Likelihood-based + Conditional)
-First sample parameters $\theta^{(i)}$ from $p(\cdot \, \mid \, y^{\text{obs}})$. This first step often requires marginalization over realizations. Then, for each parameter sample $\theta^{(i)}$, sample a latent state trajectory $\tilde x^{(i)}$ from the "smoothing distribution" $p(X \, \mid \, y^{\text{obs}}, \theta^{(i)})$.
-
-Methods include particle Markov chain Monte Carlo (PMMH), SMC^2, and Particle Gibbs.
-
-Numerical approaches in this box are efficient and exact up to Monte Carlo error, but require a likelihood function and are more complex to implement than Box A.
- 
-#### **Box D** (Likelihood-free + Conditional)
-
-Take a two-step approach as in Box C, but without a likelihood function. Methods are also similar to those used for Box C.
-
-The results are approximate and may require additional simulations in place of the likelihood, but the approach is flexible.
-
-**Note about History Matching:**
-History matching is a powerful technique that iteratively rules out regions of parameter space using model output emulation. The technique does not require a likelihood function, and can therefore be used as a pre-processing step in advance of any of the methods described above. Simulations inputs marked as implausible by history matching need not be evaluated. The resulting posterior sample is an approximation, as regions with low likelihood are effectively mapped to zero likelihood, but the efficiency gains are often needed with computationally expensive models.
-
-
 ## Composite pseudo-likelihood functions
 
-For approaches that require a likelihood function (Boxes A and C above), we must select a functional form appropriate to the data. Recall that the likelihood we seek to evaluate is $\mathcal L(y^{\text{obs}} \,\vert\, X, \theta)$. This conditional probability, viewed as a function of $X$ and $\theta$ describes the loss; essentially, how well the simulation matches the data.
+For approaches that require a likelihood function (Boxes A and C above), we must select a functional form appropriate to the data. Recall that the likelihood we seek to evaluate is $\mathcal L(X, \theta)$. This conditional probability, viewed as a function of $X$ and $\theta$ describes the loss; essentially, how well the simulation matches the data.
 
 Because we rarely know the true likelihood function, common practice in Bayesian analysis is to use a **pseudo-likelihood** function, selecting the functional form appropriate to the nature of the observed data $y^{\text{obs}}$. In doing so, we often make the simplifying assumption that various different data sources independent, resulting in a **composite** pseudo-likelihood composed of $J$ independent components,
 
@@ -207,7 +156,7 @@ A few different computational approaches are available to estimate a value for e
 The most straighforward approach is Monte Carlo sampling of a selected parameter configuration, $\theta^{(i)}$:
 
 $$
-\mathcal L_j(y_{\text{obs}} \, \mid \, X, \theta^{(i)}) = \frac{1}{N}\sum_{i=1}^N \mathcal L_j(y_{\text{obs}} \, \mid \, \tilde x^{(i)}, \theta^{(i)}).
+\mathcal L_j(X, \theta^{(i)}) = \frac{1}{N}\sum_{i=1}^N \mathcal L_j(\tilde x^{(i)}, \theta^{(i)}).
 $$
 
 Alternatively, you can use a particle filter, also called sequential Monte Carlo (SMC). As with Monte Carlo (above), this approach requires running the model many ($N$) times. However, here, instead of running simulations to completion, we "resample" when the weights (partial likelihoods) have high variance. In doing so, some simulations will be terminated and others will be duplicated (with random seed perturbation or "rejuvenation"). The result is a lower-variance estimate than Monte Carlo at the cost of increased complexity, "broken" paths due to resampling, and additional bookkeeping for reproducbility.
@@ -215,6 +164,8 @@ Alternatively, you can use a particle filter, also called sequential Monte Carlo
 The broken-path problem of SMC can be rectified using particle Gibbs methods that always maintain one complete "reference" simulation.
 
 Computationally, it's often more efficient to work with the log of the likelihood function, here denoted $\ell(X, \theta)$, in which case the composite is formed by summing log components.
+
+Next we introduce common pseudo-likelihood forms.
 
 
 ----
@@ -226,42 +177,46 @@ The Normal (Gaussian) distribution is a common choice for continuous data, espec
 
 #### Application
 Let the observed data $y^{\text{obs}}$ be a continuous value (or vector of values). For each replicate $i$ at input $\theta^{(i)}$, the simulation produces latent trajectory $\tilde x^{(i)}$ and output $\tilde y^{(i)}$. We center the normal distribution at the simulated output and set the variance to reflect the measurement uncertainty in the observed data:
+
 $$
 \mu_i = \tilde y^{(i)}, \qquad \sigma^2 = \sigma^2_{\mathrm{obs}}.
 $$
+
 If a confidence interval is reported with the observed mean, $\sigma_{\mathrm{obs}}$ can be back-calculated.
 
 #### Probability mass function (PMF) and kernel
+
 $$
 \mathcal{N}(x \mid \mu,\sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} 
-\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right),
+\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right),
 $$
 
 $$
-\mathcal{L}_i(\tilde x^{(i)}, \theta^{(i)}) = \mathcal{N}\!\big(y^{obs} \,\big|\, \tilde y^{(i)},\, \sigma^2_{\mathrm{obs}}\big).
+\mathcal{L}(\tilde x^{(i)}, \theta^{(i)}) = \mathcal{N}\big(y^{obs} \big| \tilde y^{(i)}, \sigma^2_{\mathrm{obs}}\big).
 $$
 
 #### Notes
 
 - For stochastic models, variation across replicates is integrated out via Monte Carlo, particle filtering, or other methods, not added into the variance, $\sigma^2$.
+
 - In log space:
 
 $$
-\ell_i(\tilde x^{(i)}, \theta^{(i)}) = -\tfrac{1}{2}\log(2\pi\sigma^2_{\mathrm{obs}})
+\ell(\tilde x^{(i)}, \theta^{(i)}) = -\tfrac{1}{2}\log(2\pi\sigma^2_{\mathrm{obs}})
 - \tfrac{(\tilde y^{\text{obs}}-\tilde y^{(i)})^2}{2\sigma^2_{\mathrm{obs}}}.
 $$
 
-- When performing calibration using optimization methods to find the best parameters, maximizing the normal likelihood is equivalent to minimizing squared error. To see this:
+- When performing parameter calibration using optimization methods to find the best parameters, maximizing the normal likelihood is equivalent to minimizing squared error. To see this:
 
 $$
 \begin{align*}
-\ell_i(\tilde x^{(i)}, \theta^{(i)}) &= \log \mathcal{N}(\hat{y} \mid y_i(\theta), \sigma^2_{\mathrm{obs}}) \\
+\ell(\tilde x^{(i)}, \theta^{(i)}) &= \log \mathcal{N}(\hat{y} \mid y_i(\theta), \sigma^2_{\mathrm{obs}}) \\
 &= -\tfrac{1}{2}\log(2\pi\sigma^2_{\mathrm{obs}}) 
 - \frac{(y_i(\theta) - \hat{y})^2}{2\sigma^2_{\mathrm{obs}}}.
 \end{align*}
 $$
 
-Since the first term does not depend on $\theta$, maximizing $\ell_i(\tilde x^{(i)}, \theta^{(i)})$ is equivalent to minimizing $(y^{(i)}-y^{\text{obs}})^2$. Thus, normal likelihood maximization and least-squares fitting yield the same "best" parameter estimates.
+Since the first term does not depend on $\theta$, maximizing $\ell(\tilde x^{(i)}, \theta^{(i)})$ is equivalent to minimizing $(y^{(i)}-y^{\text{obs}})^2$. Thus, normal likelihood maximization and least-squares fitting yield the same "best" parameter estimates.
 
 ---
 
@@ -271,7 +226,7 @@ Since the first term does not depend on $\theta$, maximizing $\ell_i(\tilde x^{(
 The binomial distribution is appropriate when the data are “successes out of trials.” An example is the number of positive test results out of total tests conducted in a clinical trial or population survey. The distribution models the number of trials and the probability of success on each trial.
 
 #### Application
-Let the observed data be $y^{\text{obs}} = (s,n)^{\text{obs}}$ representing $s^{\text{obs}}$ successes out of $n$^{\text{obs}} trials. For each simulation replicate $i$, the simulation provides $\tilde s^{(i)}$ successes out of $\tilde n^{(i)}$ trials, from which we form a probability, $\tilde p^{(i)}$.
+Let the observed data be $y^{\text{obs}} = (s,n)^{\text{obs}}$ representing $s^{\text{obs}}$ successes out of $n^{\text{obs}}$ trials. For each simulation replicate $i$, the simulation provides $\tilde s^{(i)}$ successes out of $\tilde n^{(i)}$ trials, from which we form a probability, $\tilde p^{(i)}$.
 
 When forming $\tilde p^{(i)}$ from simulated counts, one can optionally apply smoothing to avoid problems when $\tilde s^{(i)}$ is $0$ or equal to $\tilde n^{(i)}$:
 
@@ -281,11 +236,11 @@ When forming $\tilde p^{(i)}$ from simulated counts, one can optionally apply sm
 #### PMF and kernel
 
 $$
-\mathrm{Binomial}(x \mid n, p) = \binom{n}{x}\, p^x (1-p)^{n-x},
+\mathrm{Binomial}(x \mid n, p) = \binom{n}{x} p^x (1-p)^{n-x},
 $$
 
 $$
-\mathcal{L}_i(\tilde x^{(i)}, \theta^{(i)}) = \mathrm{Binomial}\!\big(s^{\text{obs}} \,\big|\, n^{\text{obs}},\ \tilde p^{(i)}\big).
+\mathcal{L}(\tilde x^{(i)}, \theta^{(i)}) = \mathrm{Binomial}\big(s^{\text{obs}} \big| n^{\text{obs}},\ \tilde p^{(i)}\big).
 $$
 
 #### Notes
@@ -294,7 +249,7 @@ $$
 - In log space:
 
 $$
-\ell_i(\tilde x^{(i)}, \theta^{(i)}) = \log\binom{n^{\text{obs}}}{x^{\text{obs}}} + x^{\text{obs}} \log \tilde p^{(i)} + (n^{\text{obs}} - x^{\text{obs}}) \log\!\big(1 - \tilde p^{(i)}\big).
+\ell(\tilde x^{(i)}, \theta^{(i)}) = \log\binom{n^{\text{obs}}}{x^{\text{obs}}} + x^{\text{obs}} \log \tilde p^{(i)} + (n^{\text{obs}} - x^{\text{obs}}) \log\big(1 - \tilde p^{(i)}\big).
 $$
 
 ---
@@ -318,11 +273,11 @@ where $(\alpha_0,\beta_0)$ are prior parameters that must be positive (most choo
 
 $$
 \mathrm{BetaBinomial}(x \mid n, \alpha, \beta) =
-\binom{n}{x}\, \frac{B(x+\alpha,\, n-x+\beta)}{B(\alpha,\beta)},
+\binom{n}{x} \frac{B(x+\alpha, n-x+\beta)}{B(\alpha,\beta)},
 $$
 
 $$
-\mathcal{L}_i(\tilde x^{(i)}, \theta^{(i)}) = \mathrm{BetaBinomial}\!\big(s^{\text{obs}} \,\big|\, n^{\text{obs}},\ \alpha_i,\ \beta_i\big).
+\mathcal{L}(\tilde x^{(i)}, \theta^{(i)}) = \mathrm{BetaBinomial}\big(s^{\text{obs}} \big| n^{\text{obs}},\ \alpha_i,\ \beta_i\big).
 $$
 
 #### Notes
@@ -354,7 +309,7 @@ $$
 $$
 
 $$
-\mathcal{L}_i(\tilde x^{(i)}, \theta^{(i)}) = \mathrm{Poisson}\!\big(c^{\text{obs}} \,\big|\, \tilde \lambda^{(i)}\big).
+\mathcal{L}(\tilde x^{(i)}, \theta^{(i)}) = \mathrm{Poisson}\big(c^{\text{obs}} \big| \tilde \lambda^{(i)}\big).
 $$
 
 #### Notes
@@ -363,7 +318,7 @@ $$
 - In log space:
 
 $$
-\ell_i(\tilde x^{(i)}, \theta^{(i)}) = c^{\text{obs}} \log \tilde \lambda^{(i)} - \tilde\lambda^{(i)} - \log(c^{\text{obs}}!).
+\ell(\tilde x^{(i)}, \theta^{(i)}) = c^{\text{obs}} \log \tilde \lambda^{(i)} - \tilde\lambda^{(i)} - \log(c^{\text{obs}}!).
 $$
 
 ---
@@ -380,11 +335,11 @@ Rate model with prior and posterior:
 
 $$
 \lambda \sim \mathrm{Gamma}(1,1), \quad
-\tilde c^{(i)} \mid \lambda, \tilde e^{(i)} \sim \mathrm{Poisson}(\lambda\, \tilde e^{(i)}),
+\tilde c^{(i)} \mid \lambda, \tilde e^{(i)} \sim \mathrm{Poisson}(\lambda \tilde e^{(i)}),
 $$
 
 $$
-\lambda \mid \tilde c^{(i)}, \tilde e^{(i)} \sim \mathrm{Gamma}\!\big(\alpha^{(i)}, \beta^{(i)}\big),\quad
+\lambda \mid \tilde c^{(i)}, \tilde e^{(i)} \sim \mathrm{Gamma}\big(\alpha^{(i)}, \beta^{(i)}\big),\quad
 \alpha^{(i)}=1+\tilde c^{(i)},\ \beta^{(i)}=1+\tilde e^{(i)}.
 $$
 
@@ -398,11 +353,11 @@ $$
 #### PMF and kernel
 
 $$
-\mathrm{NegBin}(x \mid n,p) = \binom{x+n-1}{x} (1-p)^x\, p^n,
+\mathrm{NegBin}(x \mid n,p) = \binom{x+n-1}{x} (1-p)^x p^n,
 $$
 
 $$
-\mathcal{L}_i(\tilde x^{(i)}, \theta^{(i)}) = \mathrm{NegBin}\!\big(c^{\text{obs}} \,\big|\, n=n^{(i)},\ p=p^{(i)}\big).
+\mathcal{L}(\tilde x^{(i)}, \theta^{(i)}) = \mathrm{NegBin}\big(c^{\text{obs}} \big| n=n^{(i)},\ p=p^{(i)}\big).
 $$
 
 #### Notes
@@ -415,7 +370,7 @@ $$
 \mathrm{Var}(c^{\text{obs}}) = \mathbb{E}[c^{\text{obs}}] + \frac{\mathbb{E}[c^{\text{obs}}]^2}{n^{(i)}}.
 $$
 
-- Evaluate $\ell_i(\tilde x^{(i)}, \theta^{(i)})$ in log space using log-gamma (`lgamma`) functions to avoid overflow.
+- Evaluate $\ell(\tilde x^{(i)}, \theta^{(i)})$ in log space using log-gamma (`lgamma`) functions to avoid overflow.
 - For prior $\mathrm{Gamma}(\alpha_0,\beta_0)$ instead of $\mathrm{Gamma}(1,1)$, replace $1$ with $\alpha_0$ and $\beta_0$ above.
 
 ---
@@ -455,7 +410,7 @@ B(\boldsymbol{\alpha})=\frac{\prod_j \Gamma(\alpha_j)}{\Gamma(\sum_j \alpha_j)},
 $$
 
 $$
-\mathcal{L}_i(\tilde x^{(i)}, \theta^{(i)}) = \mathrm{DirMult}\!\big(\mathbf{c}^{\text{obs}} \,\big|\, n^{\text{obs}},\ \boldsymbol{\alpha}^{(i)}\big).
+\mathcal{L}(\tilde x^{(i)}, \theta^{(i)}) = \mathrm{DirMult}\big(\mathbf{c}^{\text{obs}} \big| n^{\text{obs}},\ \boldsymbol{\alpha}^{(i)}\big).
 $$
 
 #### Notes
@@ -466,18 +421,13 @@ $$
 
 - Evaluate in log space with `lgamma` for stability.
 
-# DAN STOPPED HERE
 
-## Optimization vs. posterior sampling
+## Model calibration using optimization?
 
-There are two main approaches to model calibration. The right choice depends on the specific goals of the analysis and the characteristics of the model.
-
-### Optimization
-
-With an optimization-based approach, we seek to find the best parameters according to some objective function, $f$,
+With an optimization-based approach, we seek to find the best parameters according to some loss function, $f$,
 
 $$
-\theta^* = \max_\theta \ f(\hat y, y(\theta)).
+\theta^* = \max_\theta \ f(y^{\text{obs}}, \tilde y(\theta)).
 $$
 
 Most often, we choose to maximize the (pseudo)-likelihood function, $f(\hat y, y(\theta)) = \mathcal L(\theta)$, but a common alternatives include absolute and squared error (result is the same as a normal likelihood).
