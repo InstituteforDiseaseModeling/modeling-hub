@@ -13,7 +13,7 @@ The **parameters**, $\theta$, can include biological parameters (e.g., transmiss
 
 The **state trajectory**, $X$, represents the evolution of the disease over time. For a susceptible-infected-recovered (SIR) model, for example, the state trajectory would include the number of susceptible, infected, and recovered individuals at each time step. For an agent-based model, the state $X$ is very high dimensional as it includes every detail about every individual in the simulation.
 
-Many models of health and disease can be modeled with Markov dynamics: the state at time $t+\Delta t$ depends only on the state at time $t$ and the parameters $\theta$. The state trajectory is a sequence over discrete time steps, $X=(X_0, X_{\Delta t}, \ldots, X_T)$, where $X_t$ is the state at time $t$ and $T$ is the final time. Formally, we write the state transition as:
+Many models of health and disease assume Markov dynamics: the state at time $t+\Delta t$ depends only on the state at time $t$ and the parameters $\theta$. The state trajectory is a sequence over discrete time steps, $X=(X_0, X_{\Delta t}, \ldots, X_T)$, where $X_t$ is the state at time $t$ and $T$ is the final time. Formally, we write the state transition as:
 
 $$X_{t+\Delta t} \sim p_\theta(\cdot\mid X_t).$$
 
@@ -140,26 +140,26 @@ Many algorithms have been developed to obtain posterior samples. Here, we briefl
 
 ## Composite pseudo-likelihood functions
 
-For approaches that require a likelihood function (Boxes A and C above), we must select a functional form appropriate to the data. Recall that the likelihood we seek to evaluate is $\mathcal L(X, \theta)$. This conditional probability, viewed as a function of $X$ and $\theta$ describes the loss; essentially, how well the simulation matches the data.
+For approaches that require a likelihood function, we must select a functional form appropriate to the data. Recall that the likelihood we seek to evaluate is $\mathcal L(X, \theta)$. This conditional probability, viewed as a function of $X$ and $\theta$ describes the loss; essentially, how well the simulation matches the data.
 
-Because we rarely know the true likelihood function, common practice in Bayesian analysis is to use a **pseudo-likelihood** function, selecting the functional form appropriate to the nature of the observed data $y^{\text{obs}}$. In doing so, we often make the simplifying assumption that various different data sources independent, resulting in a **composite** pseudo-likelihood composed of $J$ independent components,
+Because we rarely know the true likelihood function, common practice in Bayesian analysis is to use a **pseudo-likelihood** function, selecting the functional form appropriate to the nature of the observed data $y^{\text{obs}}$. In doing so, we often make the simplifying assumption that various different data sources are independent, resulting in a **composite** pseudo-likelihood composed of $J$ independent components,
 
 $$
 \mathcal L(X, \theta) = \prod_{j=1}^{J} \mathcal L_{j}(X, \theta).
 $$
 
-Applied examples of model calibration introduced later require knowledge of a few common likelihood forms. After briefly describing how to compute likelihoods, we formally introduce these common forms, explaining use cases, applications, and notes for each. For a more accessible explanation mapping applications to functional forms, refer to the [Starsim calibration tutorial](https://docs.idmod.org/projects/starsim/en/latest/tutorials/tut_calibration.html).
+Applied examples of model calibration, available in other documents, require knowledge of a few common likelihood forms. After briefly describing how to compute likelihoods, we formally introduce these common forms, explaining use cases, applications, and notes for each. For a more accessible explanation mapping applications to functional forms, refer to the [Starsim calibration tutorial](https://docs.idmod.org/projects/starsim/en/latest/tutorials/tut_calibration.html).
 
 ### Computing likelihoods
-A few different computational approaches are available to estimate a value for each pseudo-likelihood component $\mathcal L_j$.
+A few different computational approaches are available to estimate a value for each pseudo-likelihood component $\mathcal L_j$. Note that we often drop the $j$ subscript when discussing a single likelihood component.
 
-The most straighforward approach is Monte Carlo sampling of a selected parameter configuration, $\theta^{(i)}$:
+The most straightforward approach is Monte Carlo sampling of a selected parameter configuration, $\theta^{(k)}$:
 
 $$
-\mathcal L_j(X, \theta^{(i)}) = \frac{1}{N}\sum_{i=1}^N \mathcal L_j(\tilde x^{(i)}, \theta^{(i)}).
+\mathcal L(X, \theta^{(k)}) = \frac{1}{N}\sum_{r=1}^N \mathcal L(\tilde x^{(r)}, \theta^{(k)}).
 $$
 
-Alternatively, you can use a particle filter, also called sequential Monte Carlo (SMC). As with Monte Carlo (above), this approach requires running the model many ($N$) times. However, here, instead of running simulations to completion, we "resample" when the weights (partial likelihoods) have high variance. In doing so, some simulations will be terminated and others will be duplicated (with random seed perturbation or "rejuvenation"). The result is a lower-variance estimate than Monte Carlo at the cost of increased complexity, "broken" paths due to resampling, and additional bookkeeping for reproducbility.
+Alternatively, you can use a particle filter, also called sequential Monte Carlo (SMC). As with Monte Carlo (above), this approach requires running the model many ($N$) times. However, here, instead of running simulations to completion, we "resample" when the weights (partial likelihoods) have high variance. In doing so, some simulations will be terminated and others will be duplicated (with random seed perturbation or "rejuvenation"). The result is a lower-variance estimate than Monte Carlo at the cost of increased complexity, "broken" paths due to resampling, and additional bookkeeping for reproducibility.
 
 The broken-path problem of SMC can be rectified using particle Gibbs methods that always maintain one complete "reference" simulation.
 
@@ -184,7 +184,7 @@ $$
 
 If a confidence interval is reported with the observed mean, $\sigma_{\mathrm{obs}}$ can be back-calculated.
 
-#### Probability mass function (PMF) and kernel
+#### Probability density function (PDF) and kernel
 
 $$
 \mathcal{N}(x \mid \mu,\sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} 
@@ -192,7 +192,7 @@ $$
 $$
 
 $$
-\mathcal{L}(\tilde x^{(i)}, \theta^{(i)}) = \mathcal{N}\big(y^{obs} \big| \tilde y^{(i)}, \sigma^2_{\mathrm{obs}}\big).
+\mathcal{L}(\tilde x^{(i)}, \theta^{(i)}) = \mathcal{N}\big(y^{\text{obs}} \big| \tilde y^{(i)}, \sigma^2_{\mathrm{obs}}\big).
 $$
 
 #### Notes
@@ -203,20 +203,20 @@ $$
 
 $$
 \ell(\tilde x^{(i)}, \theta^{(i)}) = -\tfrac{1}{2}\log(2\pi\sigma^2_{\mathrm{obs}})
-- \tfrac{(\tilde y^{\text{obs}}-\tilde y^{(i)})^2}{2\sigma^2_{\mathrm{obs}}}.
+- \tfrac{(y^{\text{obs}}-\tilde y^{(i)})^2}{2\sigma^2_{\mathrm{obs}}}.
 $$
 
 - When performing parameter calibration using optimization methods to find the best parameters, maximizing the normal likelihood is equivalent to minimizing squared error. To see this:
 
 $$
 \begin{align*}
-\ell(\tilde x^{(i)}, \theta^{(i)}) &= \log \mathcal{N}(\hat{y} \mid y_i(\theta), \sigma^2_{\mathrm{obs}}) \\
+\ell(\tilde x^{(i)}, \theta^{(i)}) &= \log \mathcal{N}(y^{\text{obs}} \mid \tilde y^{(i)}, \sigma^2_{\mathrm{obs}}) \\
 &= -\tfrac{1}{2}\log(2\pi\sigma^2_{\mathrm{obs}}) 
-- \frac{(y_i(\theta) - \hat{y})^2}{2\sigma^2_{\mathrm{obs}}}.
+- \frac{(\tilde y^{(i)} - y^{\text{obs}})^2}{2\sigma^2_{\mathrm{obs}}}.
 \end{align*}
 $$
 
-Since the first term does not depend on $\theta$, maximizing $\ell(\tilde x^{(i)}, \theta^{(i)})$ is equivalent to minimizing $(y^{(i)}-y^{\text{obs}})^2$. Thus, normal likelihood maximization and least-squares fitting yield the same "best" parameter estimates.
+Since the first term does not depend on $\theta$, maximizing $\ell(\tilde x^{(i)}, \theta^{(i)})$ is equivalent to minimizing $(\tilde y^{(i)}-y^{\text{obs}})^2$. Thus, normal likelihood maximization and least-squares fitting yield the same "best" parameter estimates.
 
 ---
 
@@ -249,7 +249,7 @@ $$
 - In log space:
 
 $$
-\ell(\tilde x^{(i)}, \theta^{(i)}) = \log\binom{n^{\text{obs}}}{x^{\text{obs}}} + x^{\text{obs}} \log \tilde p^{(i)} + (n^{\text{obs}} - x^{\text{obs}}) \log\big(1 - \tilde p^{(i)}\big).
+\ell(\tilde x^{(i)}, \theta^{(i)}) = \log\binom{n^{\text{obs}}}{s^{\text{obs}}} + s^{\text{obs}} \log \tilde p^{(i)} + (n^{\text{obs}} - s^{\text{obs}}) \log\big(1 - \tilde p^{(i)}\big).
 $$
 
 ---
@@ -260,7 +260,7 @@ $$
 The beta–binomial extends the binomial to allow for over-dispersion. Over-dispersion is extra variability beyond what the binomial model allows, for example when the success probability varies between trials.
 
 #### Application
-Like the binomial, observed data are $y^{\text{obs}} = (s^{\text{obs}}, n^{\text{obs}})$ representing $s^{\text{obs}}$ successes out of $n^{(i)}$ trials. For replicate $i$ at input $\theta^{(i)}$, the simulation produces $\tilde y^{(i)} = (\tilde s^{(i)}, \tilde n^{(i)})$, representing $\tilde s^{(i)}$ successes out of $\tilde n^{(i)}$ trials. We place a beta-distributed prior on the success probability $\tilde p^{(i)}$ and update with the simulation counts:
+Like the binomial, observed data are $y^{\text{obs}} = (s^{\text{obs}}, n^{\text{obs}})$ representing $s^{\text{obs}}$ successes out of $n^{\text{obs}}$ trials. For replicate $i$ at input $\theta^{(i)}$, the simulation produces $\tilde y^{(i)} = (\tilde s^{(i)}, \tilde n^{(i)})$, representing $\tilde s^{(i)}$ successes out of $\tilde n^{(i)}$ trials. We place a beta-distributed prior on the success probability $\tilde p^{(i)}$ and update with the simulation counts:
 
 $$
 \alpha_i = \tilde s^{(i)} + \alpha_0, \quad
