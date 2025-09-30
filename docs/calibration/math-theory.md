@@ -424,69 +424,62 @@ $$
 
 ## Model calibration using optimization?
 
-With an optimization-based approach, we seek to find the best parameters according to some loss function, $f$,
+Model calibration seeks to contextualize a model to a specific setting using data. The math and methods described above focus on obtaining samples from the posterior distribution of the joint distribution of parameters and latent states. However, an alternative approach is to use numerical optimization to find the single best-fit parameter set according to some loss function, $f$,
 
 $$
 \theta^* = \max_\theta \ f(y^{\text{obs}}, \tilde y(\theta)).
 $$
 
-Most often, we choose to maximize the (pseudo)-likelihood function, $f(\hat y, y(\theta)) = \mathcal L(\theta)$, but a common alternatives include absolute and squared error (result is the same as a normal likelihood).
+The appeal of optimization-based approaches to calibration is that they are often simpler to implement and can be computationally cheaper than full posterior sampling. However, optimization yields only a point estimate of the best parameters, without a direct quantification of uncertainty.
 
-For stochastic models, the added challenge is that each parameter set $\theta$ produces a distribution of possible objective values rather than a single result. Therefore, we often seek to maximize the expected value of the objective function,
+Most often, we choose to maximize the (pseudo)-likelihood function, $f(y^{\text{obs}}, \tilde y(\theta)) = \mathcal L(\theta)$, but a common alternatives include absolute and squared error (result is the same as a normal likelihood).
 
-$$
-\mathbb{E}[f] = \int f(\hat y, y) p(y | \theta) dy,
-$$
+#### Limitations of optimization-based calibration
 
-and again can make progress using Monte Carlo sampling,
+Optimization-based approaches to calibration have several limitations. First, they typically provide only a point estimate of the best parameters, without a direct quantification of uncertainty. Other methods are required to assess local uncertainty around the optimum, such as the Fisher information or bootstrap. However, these methods require additional simulations to be run and often rely on assumptions that may not hold in practice.
 
-$$
-\mathbb{E}[f] \approx \frac{1}{N} \sum_{i=1}^N f(\hat y, y_i(\theta)).
-$$
+Optimization-based approaches seek the "best" parameters without jointly estimating the latent state trajectory. Simulations using the best parameters do not necessarily yield latent state trajectories that are consistent with the observed data. Therefore, optimization-based calibration is particularly ill-suited to models with intrinsic stochasticity.
 
-#### Uniqueness
-From a theory perspective, the best parameters can be uniquely determined in some cases. A sufficient condition for uniqueness is that 1) the model must be identifiable, meaning that no two parameter sets give the same likelihood for all data, and 2) the log-likelihood must be strictly concave over the feasible parameter space (or at least strictly concave in a neighborhood containing the optimum). Again, these conditions are sufficient but not necessary; other combinations of conditions can also yield a unique optimum.
+Further, this class of methods finds only one solution. While optimization users will often keep the best $K$ parameters and latent trajectories found during the search, these are not samples from the posterior distribution and do not have any statistical meaning. 
 
-But these criteria are rarely met with complex epidemiological models. Additionally, the model is stochastic and we rarely perform enough replicates to accurately estimate the objective surface. Nonetheless, optimization still provides a useful point estimate.
+Finally, the loss function used in optimization may not have a well-defined maximum. For example, if the likelihood function is flat or multi-modal, optimization will arbitrarily select one point. As a diagnostic, optimization users should visualize the loss surface in the neighborhood of the optimum using techniques like gradient checks and profiles to assess if the solution is well-defined. To be clear, the issue is that other parameters may equally well explain the data, yet produce different answers to the underlying modeling question.
+
+> Moreover, an optimization-based approach to the calibration problem should be viewed as _exploratory_ at best. Optimization-based results cannot be used to make statistical inferences about the model parameters and do not provide a basis for quantifying uncertainty in model outputs.
 
 #### Numerical methods
-Likelihood optimization is non-trivial methodologically; again because the objective functional is stochastic and can only be evaluated at a limited number of points. However, we have had good success with a class of methods known as Bayesian optimization, using [Optuna](https://optuna.org) specifically. Bayesian optimization is a global optimization technique (as opposed to a local gradient method) that typically places each new simulation at the point of maximal expected improvement.
+We have had good success with a class of methods known as Bayesian optimization, using [Optuna](https://optuna.org) specifically. Bayesian optimization is a global optimization technique (as opposed to a local gradient method) that typically places each new simulation at the point of maximal expected improvement. Numerous algorithm tweaks are often required to consistently produce reliable results.
 
-#### Limitations
-The main limitation of an optimization-based calibration — especially when the objective is not a likelihood function — is that it produces only a single best-fit parameter vector. Without a likelihood, there is no direct statistical framework (such as the Fisher information or Cramér–Rao bound) to quantify parameter uncertainty. While resampling methods like the bootstrap can provide approximate confidence intervals, these require additional computation and still rely on assumptions about the stability of the fitted model. In contrast, a full Bayesian approach naturally yields the entire posterior distribution, providing a richer picture of parameter uncertainty.
 
 ### Posterior sampling
 
-Instead, we can turn to methods that seek to find a collection of parameter samples from the posterior distribution, following the Bayesian formulation described above.
+Instead, we recommend using methods that seek to find a collection of joint parameter and latent state trajectory samples from the posterior distribution, following the Bayesian formulation described above.
 
-While a full Bayesian analysis is typical for statistical and deterministic epi models using techniques like Markov Chain Monte Carlo (MCMC), it is less common in agent-based models due to their high-dimensional input spaces, stochasticity, and computational intensity.
+While a full Bayesian analysis is typical for statistical and deterministic epi models using techniques like Markov Chain Monte Carlo (MCMC), it is less common in agent-based models due to their high-dimensional input spaces, stochasticity, and computational intensity. Nonetheless, posterior sampling is the "gold standard" for model calibration, providing a robust quantification of uncertainty.
 
-Traditional single-chain MCMC is often inefficient for stochastic models such as agent-based models. Each likelihood evaluation may require multiple expensive simulator runs to reduce Monte Carlo noise in $\bar{\mathcal L}(\theta)$, and the many serial evaluations needed for burn-in and mixing can make computation prohibitive. While Metropolis–Hastings acceptance rules still apply if you can compute an unbiased likelihood estimate, high-variance estimates lead to poor mixing, often requiring advanced methods such as pseudo-marginal MCMC[^2], particle MCMC[^3], or likelihood-free approaches like approximate Bayesian computation (ABC)[^4][^7].
+Traditional single-chain MCMC is often inefficient for stochastic models such as agent-based models. Each likelihood evaluation may require multiple expensive simulator runs and the many serial evaluations needed for burn-in and mixing can make computation prohibitive. While Metropolis–Hastings acceptance rules still apply if you can compute an unbiased likelihood estimate, high-variance estimates lead to poor mixing, often requiring advanced methods.
 
 A promising alternative for capturing parametric uncertainty is History Matching [^Vernon, I., Goldstein, M., & Bower, R. G. (2010)]. This algorithm starts with a set of parameters and iteratively rules out parameter regions that are implausible given the data. On each wave (iteration), one or more outputs are emulated. We describe emulation, as used in history matching and Bayesian optimization, in the next section.
 
 ## Emulation for stochastic models
 
-A challenge we face with stochastic models lies in producing unbiased estimates of the likelihood. In the methods above, we described an approach based on Monte Carlo,
+Stochastic models are often computationally extensive, thereby limiting the number of simulations that can be run as part of a calibration exercise considering realistic computational budgets. Therefore, we may seek to learn as much as possible from each simulation run. Emulation is one approach to achieve this goal.
 
-$$
-\bar{\mathcal L}(\theta) = \frac{1}{N} \sum_{i=1}^{N} \mathcal L_i(\theta),
-$$
+An emulator is a statistical model that approximates the relationship between model inputs and outputs. Emulators are often used to speed up calibration by providing a fast approximation of the model outputs or likelihood function, thereby allowing for more efficient exploration of the parameter space.
 
-But this approach requires simulating the model $N$ times for each likelihood evaluation, which could be very computationally expensive in practice.
+These methods work by "learning" from a set of training simulations and then predicting outputs or likelihoods at new parameter settings. Often, emulators borrow information from nearby simulations in parameter space to make predictions, thereby leveraging the smoothness of the underlying function being approximated.
 
-Emulation provides an alternative way to approximate the likelihood by borrowing information from simulation outputs that are nearby in parameter space. An "emulator" is just a quick-to-evaluate statistical function that guesses the likelihood at a point $\theta$ based on the outputs of nearby simulations (training data). Most emulators have parameters that must be learned, these are called hyperparameters.
+Most emulators have parameters that must be learned, these are called hyperparameters.
 
 There are two main approaches that are commonly used in practice:
 
-1. Directly emulate the likelihood (or log-likelihood).
-1. Emulate model outputs, and then use those to calculate the likelihood.
+1. Directly emulate the loss (e.g. likelihood or log-likelihood).
+1. Emulate individual model outputs, and then use those to calculate the loss.
 
-!!! note "Warning"
+> **Warning:** Because emulators borrow information from nearby simulations, they often introduce bias into the calibration process. If used directly in algorithms such as MCMC, this bias can lead to incorrect posterior distributions. The result is that the posterior samples will not be distributed perfectly according to the true loss, a guarantee that comes from unbiased estimation. Instead, what you’ll get is the "posterior" under the approximate loss surface defined by the emulator. In practice, however, a well-trained emulator can still provide such dramatic performance improvements that the bias in posterior samples may be acceptable. If you're worried about bias, avoid emulation or perform some tests to assess if the bias is acceptable.
 
-    Emulated likelihoods are usually biased. The result is that the posterior samples will not be distributed perfectly according to the true likelihood, a guarantee that comes from unbiased estimation. Instead, what you’ll get the “posterior” under the approximate likelihood surface defined by the emulator. In practice, however, a well-trained emulator can still provide such dramatic performance improvements that the small bias in posterior samples may be acceptable. If you're worried about bias, avoid emulation or perform some tests to assess if the bias is acceptable.
+Bias-avoiding techniques have been developed as well. Once such technique is delayed acceptance MCMC [^2; ^3], which uses the emulator to screen out poor proposals before running the full simulation.
 
-There are many techniques for emulation including artificial neural networks, Bayes linear regression, and Gaussian processes (GPs). GPs are particularly popular due to their flexibility and ability to quantify uncertainty. 
+There are many techniques for emulation including artificial neural networks, Bayes linear regression, and Gaussian processes (GPs). GPs are particularly popular due to their flexibility and ability to quantify uncertainty.
 
 But please note that emulators make assumptions about the shape of the function being evaluated. Careful selection of hyperparameters and rigorous out-of-sample validation are essential to ensure that the emulator generalizes well to unseen parameter settings.
 
