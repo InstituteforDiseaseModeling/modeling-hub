@@ -15,4 +15,5 @@ Run a calibration and look at the results. Likely, the first calibration doesn't
 The following examples illustrate this concept further:
 
 -  [RSVsim Parameter Selection](../examples/rsvsim.md)
--  [Fitting Simple SIR Models to Synthetic Data](../examples/sir.ipynb)
+-  [Fitting a Deterministic SIR Model using Optimization](../examples/sir.ipynb)
+-  [Fitting a Stochastic SIR Model using Bayesian Analysis](../examples/stochastic_sir.ipynb)

@@ -66,7 +66,8 @@ nav:
       - calibration/ops/replicates.md
       - calibration/ops/performance.md
     - Examples:
-      - Fit a Simple SIR Model to Synthetic Data: calibration/examples/sir.ipynb
+      - Fit a Deterministic SIR Model using Optimization: calibration/examples/sir.ipynb
+      - Fit a Stochastic SIR Model using Bayesian analysis: calibration/examples/stochastic_sir.ipynb
       - calibration/examples/rsvsim.md
       - calibration/examples/laser-measles.md
       - calibration/examples/typhoidsim.md
