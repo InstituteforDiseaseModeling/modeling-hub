@@ -34,6 +34,8 @@ theme:
 nav:
   - Home: index.md
 #  - Getting Started: getting-started.md
+  - Preliminaries:
+    - dynamical_systems.md
   - Models:
     - models/index.md
     - Compartmental Models:
