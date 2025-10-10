@@ -1,4 +1,4 @@
-### 7. From data to model
+# From data to model
 
 Epidemiological data takes many forms. Here, we focus on two common types of data that can be used to estimate rates and probabilities for disease models.
 

@@ -1,9 +1,8 @@
-
-### 6. Simulating state transitions
+# Simulating state transitions
 
 So far, we've covered the underlying mathematical principles that allow us to convert between continuous and discrete time, deterministic and stochastic dynamics, and how to interpret rates and probabilities in disease models. Now, let's see how we can simulate these processes in practice.
 
-#### 6.1 Linear approximation of transition probabilities
+## Linear approximation of transition probabilities
 
 To perfectly simulate a linear time-invariant system, characterized by a transition rate $\lambda$, we now know that each at-risk individual should have a transition probability over a step of length $dt$ of
 
@@ -21,7 +20,7 @@ $$p \approx \lambda dt$$
 
 In the next section, we will see how to choose the time step $dt$ to ensure that this approximation is valid and that the transition probability never exceeds 1.0.
 
-#### 6.2 Choosing the time step
+## Choosing the time step
 
 Above, we see that the transition probability $p$ depends on the product of the rate $\lambda$ and the time step $dt$. This means that when we are implementing a discrete time model, we need to choose a time step that is sensitive to the rates.
 
@@ -31,7 +30,7 @@ However, choosing a time step that is too small will lead to unnecessarily long 
 
 To avoid inaccuracies, start by identifying the largest (fastest) rate in your model, call it $\lambda_{max}$. This rate can be identified mathematically for simple systems, but in practice you can think through the model piece by piece to identify the part that changes the fastest.
 
-Intuitively, we will choose a time step that is inversely proportional to this max rate because the rate is multiplied by the time step to determine the transition probability. Thus we want to choose:
+Intuitively, we will choose a time step that is inversely proportional to this maximum rate because the rate is multiplied by the time step to determine the transition probability. Thus we want to choose:
 
 $$dt = \frac{\epsilon}{\lambda_{max}}$$
 

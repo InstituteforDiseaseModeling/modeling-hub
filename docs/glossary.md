@@ -1,10 +1,31 @@
 # Glossary
 
-Ordinary differential equation
-: A differential equation containing one or more functions of one independent variable and its derivatives.
+Bernoulli distribution
+: A discrete probability distribution that describes the outcome of a single trial with two possible outcomes (success or failure).
 
 Deterministic
 : Characterized by the output being fully determined by the parameter values and the initial conditions. Given the same inputs, a deterministic model will always produce the same output.
+
+Hazard rate
+: A type of rate that describes how quickly individuals transition from one state to another. You’ll often encounter hazard rates in survival analysis, where they represent the risk of an event (like disease progression or death) occurring at any given time.
+
+Hazard ratio:
+: A comparison of the rates between two different groups, specifically in the context of survival analysis.
+
+Intensity
+: A rate describing the expected number of events per unit time, like the number of new infections per day. Therefore, the units are "events per time", like "infections per day."
+
+Odds ratio
+: A comparison of the odds of an event occurring between two groups. The odds of an event is the probability of the event occurring divided by the probability of it not occurring.
+
+Ordinary differential equation
+: A differential equation containing one or more functions of one independent variable and its derivatives.
+
+Rate
+: A measure of how quickly something happens. In a disease modeling context, the speed at which individuals transition between different states, such as from exposed to infectious.
+
+Rate ratio
+: A comparison of the rates between two different groups.
 
 Reproductive number
 : In a fully susceptible population, the basic reproductive number $R_0$ is the number of
@@ -16,6 +37,9 @@ Reproductive number
     * The critical vaccination threshold, which is equal to $1-(1/R_0)$, and
         determines the number of people that must be vaccinated to prevent the spread of a
         pathogen.
+
+Risk ratio
+: A comparison of the probabilities between two groups over the same time period.
 
 SEIR model
 : A generic epidemiological model that provides a simplified means of describing the transmission of an infectious disease through individuals where those individuals can pass through the following five states: susceptible, exposed, infectious, and recovered.
@@ -35,7 +59,15 @@ SIRS model
 SIS model
 : A generic epidemiological model that provides a simplified means of describing the transmission of an infectious disease through individuals where those individuals can pass through the following five states: susceptible, infectious, and susceptible.
 
+System
+: A mathematical model that describes how the state changes over time.
+
+System state
+: A scalar number or vector of numbers that fully defines the current configuration of the system. The evolution of the system state, how it changes over time, is described by one or more ordinary differential equations (ODEs).
+
 [TBD]: <> (complete the definitions for these terms)
+
+Poisson processes
 
 likelihood function
 

@@ -39,7 +39,6 @@ nav:
       - get-started/dynamical-systems/index.md
       - get-started/dynamical-systems/rates-linear-time.md
       - get-started/dynamical-systems/continuous-discrete-time.md
-      - get-started/dynamical-systems/disease-recovery.md
       - get-started/dynamical-systems/deterministic-stochastic.md
       - get-started/dynamical-systems/dwell-time.md
       - get-started/dynamical-systems/state-transitions.md

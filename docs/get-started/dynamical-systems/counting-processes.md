@@ -1,4 +1,4 @@
-### 8. Rates used in counting processes
+# Rates used in counting processes
 
 Some processes are naturally described by counting the number of events that occur in a fixed time interval, without regard for the number at risk. These processes are often modeled using **Poisson processes**. The "rate" parameter of a Poisson process is often called an **intensity** or **arrival rate**, but sometimes just "rate". Here, the term refers to the expected number of events per unit time, not a state-dependent transition rate like above.
 

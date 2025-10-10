@@ -1,6 +1,6 @@
 # A dynamical systems perspective on rates and transition probabilities
 
-This section explains key concepts at the interface between dynamics and statistics that form the foundation of disease modeling. It's designed for researchers, disease modelers, and students who want to understand how mathematical models translate biological processes into results that can be used to inform decision-making.
+This section explains key concepts at the interface between dynamics and statistics that form the foundation of disease modeling. The guide is designed for researchers, disease modelers, and students who want to understand how mathematical models translate biological processes into results that can be used to inform decision-making.
 
 !!! note "Key concepts covered"
 

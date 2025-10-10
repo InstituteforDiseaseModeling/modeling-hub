@@ -1,4 +1,4 @@
-### 5. Dwell times and the memoryless property
+# Dwell times and the memoryless property
 
 The math and examples above describe **memoryless** processes. This means that the probability of an individual transitioning to a new state does not depend on how long they have already been in their current state.
 
