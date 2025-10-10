@@ -33,9 +33,20 @@ theme:
 
 nav:
   - Home: index.md
-#  - Getting Started: getting-started.md
-  - Preliminaries:
-    - dynamical_systems.md
+  - Get Started: 
+    - get-started/index.md
+    - Dynamical systems:
+      - get-started/dynamical-systems/index.md
+      - get-started/dynamical-systems/rates-linear-time.md
+      - get-started/dynamical-systems/continuous-discrete-time.md
+      - get-started/dynamical-systems/disease-recovery.md
+      - get-started/dynamical-systems/deterministic-stochastic.md
+      - get-started/dynamical-systems/dwell-time.md
+      - get-started/dynamical-systems/state-transitions.md
+      - get-started/dynamical-systems/data-to-model.md
+      - get-started/dynamical-systems/counting-processes.md
+      - get-started/dynamical-systems/comparative-measures.md
+    - get-started/math-theory.md
   - Models:
     - models/index.md
     - Compartmental Models:
@@ -49,7 +60,6 @@ nav:
       - models/statistical/index.md
   - Calibration:
     - calibration/index.md
-    - calibration/math-theory.md
     - Process Principles:
       - Know Your Data: calibration/process/data.md
       - calibration/process/visualize.md
