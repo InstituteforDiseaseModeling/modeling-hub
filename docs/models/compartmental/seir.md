@@ -1,4 +1,4 @@
-# SEIR And SEIRS Models
+# SEIR and SEIRS models
 
 In SEIR (Susceptible - Exposed - Infectious - Recovered) models, individuals experience a long incubation duration (the "exposed" category), such that the individual is *infected* but not yet *infectious*. For example, chicken pox and even vector-borne diseases such as dengue hemorrhagic fever have a long incubation duration where the individual cannot yet transmit the pathogen to others. If immunity wanes, the dynamics then become an SEIRS (Susceptible - Exposed - Infectious - Recovered - Susceptible) model as individuals once again become susceptible.
 

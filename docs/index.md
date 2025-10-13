@@ -4,20 +4,19 @@ This documentation provides a tool-agnostic introduction to disease modeling fun
 
 <div class="grid cards" markdown>
 
-<!-- -   :material-rocket-launch:{ .lg .middle } __Getting Started__
+-   :material-rocket-launch:{ .lg .middle } __Get started__
 
     ---
 
-    Some basic guidance on model selection based on data, research
-    questions, and calibration approach.
+    Key foundational concepts needed when approaching disease modeling and calibration.
 
-    [:octicons-arrow-right-24: Getting Started](getting-started.md) -->
+    [:octicons-arrow-right-24: Get started](get-started/index.md)
 
 -   :material-chart-bell-curve-cumulative:{ .lg .middle } __Models__
 
     ---
 
-    An introduction to compartmental, agent-based, and statistical models. 
+    An introduction to compartmental, agent-based, and statistical models.
 
     [:octicons-arrow-right-24: Models](models/index.md)
 
@@ -29,15 +28,4 @@ This documentation provides a tool-agnostic introduction to disease modeling fun
 
     [:octicons-arrow-right-24: Calibration](calibration/index.md)
 
--   :material-math-integral:{ .lg .middle } __Mathematics__
-
-    ---
-
-    Overview of the principles of model calibration from a statistical perspective including likelihood functions and a comparison of optimization and posterior sampling approaches.
-
-    [:octicons-arrow-right-24: Mathematics](calibration/math-theory.md)
-
 </div>
-
-
-

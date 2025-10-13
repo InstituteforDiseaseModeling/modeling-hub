@@ -1,10 +1,10 @@
-# RSVsim Parameter Selection
+# RSVsim parameter selection
 
 Notable features of this example include:
 
-- Parameter selection, including [re-identifying known parameters](../process/known-parameters.md) and [defining parameters](../process/parameter-eng.md)
-- Documentation practices for [developing reusable workflows](../process/workflow.md)
-- [Iteration](../process/iterate.md) and [visualization](../process/visualize.md)
+- Parameter selection, including [re-identifying known parameters](../process.md#re-identify-known-parameters) and [defining parameters](../process.md#define-parameters)
+- Documentation practices for [developing reusable workflows](../operational.md#develop-workflows)
+- [Iteration](../process.md#iterate) and [visualization](../process.md#visualize-early)
 
 ## Background
 
@@ -54,10 +54,10 @@ Goals for this calibration are:
 - Looking for bugs in code by analyzing calibration output and mismatches between model and data
 
 
-In summary, the RSVsim calibration workflow utilized the following process implemented in a Jupyter Notebook: 
+In summary, the RSVsim calibration workflow utilized the following process implemented in a Jupyter Notebook:
 
 !!! note
-    Using tools such as Jupyter Notebooks or interactive Quarto documents can facilitate calbration by providing plots for immediate visual feedback.
+    Using tools such as Jupyter Notebooks or interactive Quarto documents can facilitate calibration by providing plots for immediate visual feedback.
 
 1. Initial setup:
     - Install the model

@@ -1,4 +1,4 @@
-# Compartmental Models
+# Compartmental models
 
 A major utility of compartmental modeling is that these models are relatively simple and easy to implement. There are a number of assumptions involved in their construction, which have implications for the types of results or information you may gain from using them.
 
@@ -25,10 +25,10 @@ Which categories are included into specific models is dependent on the pathogen 
 
 ## SIR model
 
-The most commonly used framework is the SIR model, where individuals move from a susceptible class to an infectious class and then finally to a recovered (or removed) class. If immunity wanes, the model becomes an SIRS model as individuals move back into the susceptible class. 
+The most commonly used framework is the SIR model, where individuals move from a susceptible class to an infectious class and then finally to a recovered (or removed) class. If immunity wanes, the model becomes an SIRS model as individuals move back into the susceptible class.
 
 ## SEIR model
-Some pathogens include an extended period of incubation, where individuals have been exposed but are not yet infectious; the framework then becomes a SEIR model, where individuals move through an exposed class prior to the infectious state. Waning immunity in this framework would then create a SEIRS model. 
+Some pathogens include an extended period of incubation, where individuals have been exposed but are not yet infectious; the framework then becomes a SEIR model, where individuals move through an exposed class prior to the infectious state. Waning immunity in this framework would then create a SEIRS model.
 
 ## SI model
 
@@ -38,7 +38,7 @@ The final framework of compartmental models is the SI model, where individuals e
 
 ## Model parameters
 
-The following table describes the parameters used by the ODEs for each of the compartmental models described further in this section. 
+The following table describes the parameters used by the ODEs for each of the compartmental models described further in this section.
 
 | Symbol      | Description                                      |
 |-------------|--------------------------------------------------|
@@ -68,6 +68,6 @@ talk more about strengths, what they're good at -->
 
 ## IDM's publicly available compartmental models
 
-- [CMS](https://www.idmod.org/tool/cms/)
+- [CMS](https://www.idmod.org/tool/cms/) (compartmental but stochastic)
 
 [Typhoid immune dynamics]: <> (https://famulare.github.io/typhoid-immune-dynamics/)

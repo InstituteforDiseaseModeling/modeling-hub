@@ -1,4 +1,4 @@
-# Statistical Models
+# Statistical models
 
 Statistical models identify correlations between transmission drivers and outcomes and are typically stochastic in nature. However, they do not include dynamic processes. The predictive relationships are transparent; for example, an increase in factor N results in an X% increase in cases. They may incorporate temporal correlations such as time-series analysis in outcomes.
 
