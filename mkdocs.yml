@@ -62,7 +62,6 @@ nav:
       - calibration/examples/rsvsim.md
       - calibration/examples/typhoidsim.md
       - calibration/examples/starsim.md
-  - Glossary: glossary.md
 
 # icons, semantic markup, emojis
 markdown_extensions:
@@ -72,6 +71,10 @@ markdown_extensions:
   - md_in_html # enables grids
   - admonition # warnings, etc.
   - def_list
+  - pymdownx.snippets: # insert content from other files
+      auto_append:
+        - docs/includes/glossary.md
+  - abbr # term/abbreviation hover description
   - pymdownx.emoji: # emojis and icons
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
