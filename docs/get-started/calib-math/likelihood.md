@@ -1,261 +1,196 @@
-# Pseudo-likelihood functions
+# Composite pseudo-likelihood functions
 
-The form of the likelihood function that we need to evaluate is
-$\mathcal L(\theta)$ for deterministic models and $\mathcal L_i(\theta)$ for $i=1, \ldots, N$ for stochastic models.  For notational brevity, we have collapsed the entire simulation output into $y(\theta)$ and all data into $\hat{y}$, but note that these variables have their own statistical properties to consider. With this in mind, what functional form should we use for the likelihood function? How can we quantify how well the simulation matches the data?
+For approaches that require a likelihood function, we must select a functional form appropriate to the data. Recall that the likelihood we seek to evaluate is $\mathcal L(X, \theta)$. This conditional probability, viewed as a function of $X$ and $\theta$ describes the loss; essentially, how well the simulation matches the data.
 
-Because we rarely know the true likelihood function, common practice in Bayesian analysis is to use a _pseudo-likelihood function_, selecting the functional form appropriate to the nature of the data $\hat{y}$. In doing so, we often make the simplifying assumption that various different data sources and/or time points are independent. This assumption allows us to treat the likelihood function for sample $i$ as a product of $j=1, \ldots, M$ independent "components," each of which can be evaluated separately,
+Because we rarely know the true likelihood function, common practice in Bayesian analysis is to use a **pseudo-likelihood** function, selecting the functional form appropriate to the nature of the observed data $y^{\text{obs}}$. In doing so, we often make the simplifying assumption that various different data sources are independent, resulting in a **composite** pseudo-likelihood composed of $J$ independent components,
 
 $$
-\mathcal L_i(\theta) \approx \prod_{j=1}^{M} \mathcal L_{i,j}(\theta).
+\mathcal L(X, \theta) = \prod_{j=1}^{J} \mathcal L_{j}(X, \theta).
 $$
 
-We will drop the subscript $j$ for notational brevity in the remainder of this document. Computationally, it's often more efficient to work with the log of the likelihood function, denoted $\ell_{i}(\theta)$.
+Applied examples of model calibration, available in other documents, require knowledge of a few common likelihood forms. After briefly describing how to compute likelihoods, we formally introduce these common forms, explaining use cases, applications, and notes for each. For a more accessible explanation mapping applications to functional forms, refer to the [Starsim calibration tutorial](https://docs.idmod.org/projects/starsim/en/latest/tutorials/tut_calibration.html).
 
-Applied examples of model calibration introduced later in this tutorial require knowledge of a few important likelihood functional forms. Next, we formally introduce these components and explain typical use cases. For a more accessible explanation mapping applications to functional forms, refer to the [Starsim calibration tutorial](https://docs.idmod.org/projects/starsim/en/latest/tutorials/tut_calibration.html).
+In practice, you may include weights $w_j>0$ in the composite log-likelihood $\ell(\theta)=\sum_j w_j\,\ell_j(\theta)$ to balance scales and credibility across data sources.
 
-----
+Note that composite likelihoods can underestimate uncertainty by ignoring cross-component dependence. An advanced technique to address this issue is to use sandwich/Godambe adjustments [^1].
 
-## Normal
+## Computing likelihoods
+A few different computational approaches are available to estimate pseudo-likelihoods.
 
-### Use case
+The most straightforward approach is Monte Carlo sampling of a selected parameter configuration, $\theta^{(k)}$. Note, however, that doing so effectively integrates out the latent state trajectory $X$ by averaging over $N$ independent realizations of the simulator, $\tilde x^{(r)} \sim p(\cdot \mid \theta^{(k)})$ for $r=1,\ldots,N$. The result is an unbiased estimate of the **marginal likelihood** at $\theta^{(k)}$:
+
+$$
+\mathcal {\widehat L}(\theta^{(k)}) = \frac{1}{N}\sum_{r=1}^N \mathcal L(\tilde x^{(r)}, \theta^{(k)}).
+$$
+
+The hat over $\mathcal{\widehat L}$ indicates that this is an estimate to the marginal likelihood $\mathcal L(\theta^{(k)}) = p(y^{\text{obs}} \mid \theta)$. The estimate is unbiased, but subject to Monte Carlo error that diminishes as the number of simulation replicates increases.
+
+When using Monte Carlo to estimate a composite likelihood, it is important to take the average _outside_ of the product:
+
+$$
+\mathcal {\widehat L}(\theta^{(k)}) = \frac{1}{N}\sum_{r=1}^N \prod_{j=1}^J \mathcal L_j(\tilde x^{(r)}, \theta^{(k)}).
+$$
+
+Alternatively, you can use a particle filter, an SMC method for state-space models. As with Monte Carlo (above), this approach requires running the model many ($N$) times. However, here, instead of running simulations to completion, we "resample" when the weights (partial likelihoods) have high variance. In doing so, some simulations will be terminated and others will be duplicated (with random seed perturbation or "rejuvenation"). The result is often a lower-variance estimate than Monte Carlo at the cost of increased complexity, "broken" paths due to resampling, and additional bookkeeping for reproducibility.
+
+The broken-path problem of SMC can be rectified using particle Gibbs methods that always maintain one complete "reference" simulation.
+
+Computationally, it's often more efficient to work with the log of the likelihood function, here denoted $\ell(X, \theta)$, in which case the composite is formed by summing logs. Please use `log-sum-exp` to to avoid incorrectly averaging log-likelihoods Monte Carlo replicates.
+
+
+## Common pseudo-likelihood forms
+
+### Normal
+
+#### Use case
 The Normal (Gaussian) distribution is a common choice for continuous data, especially when measurement errors are approximately symmetric and data represent averages of many independent events. By the Central Limit Theorem, means of repeated samples tend toward normality even if the underlying process is not normal.
 
-### Application
-Let the observed data be a continuous value $\hat{y}$ (or vector of values). For each replicate $i$, the simulation produces an output $y_i(\theta)$. We center the normal distribution at the simulated output and set the variance to reflect the measurement uncertainty in the observed data:
+#### Application
+Let the observed data $y^{\text{obs}}$ be a continuous value (or vector of values). For each replicate $i$ at input $\theta^{(i)}$, the simulation produces latent trajectory $\tilde x^{(i)}$ and output $\tilde y^{(i)}$. We center the normal distribution at the simulated output and set the variance to reflect the measurement uncertainty in the observed data:
+
 $$
-\mu_i(\theta) = y_i(\theta), \qquad \sigma^2 = \sigma^2_{\mathrm{obs}}.
+\mu = \tilde y^{(i)}, \qquad \sigma^2 = \sigma^2_{\mathrm{obs}}.
 $$
+
 If a confidence interval is reported with the observed mean, $\sigma_{\mathrm{obs}}$ can be back-calculated.
 
-### Probability mass function (PMF) and kernel
-$$
-\mathcal{N}(x \mid \mu,\sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}}
-\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right),
-$$
+#### PDF and kernel
 
 $$
-\mathcal{L}_i(\theta) = \mathcal{N}\!\big(\hat{y} \,\big|\, \mu_i(\theta),\, \sigma^2_{\mathrm{obs}}\big).
+\begin{align}
+\mathcal{N}(x\mid \mu,\sigma^2) &= \frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right),\\
+\mathcal{L}(\tilde x^{(i)},\theta^{(i)}) &= \mathcal{N}\!\big(y^{\text{obs}} \mid \tilde y^{(i)}, \sigma^2\big).
+\end{align}
 $$
 
-### Notes
+#### Notes
+- In log space,
 
-- For stochastic models, variation across replicates $y_i(\theta)$ is integrated out via Monte Carlo, not added into $\sigma^2$.
-- In log space:
+$$
+\ell(\tilde x^{(i)},\theta^{(i)}) = -\tfrac{1}{2}\log(2\pi\sigma^2) - \tfrac{(y^{\text{obs}}-\tilde y^{(i)})^2}{2\sigma^2}.
+$$
 
-    $$
-    \ell_i(\theta) = -\tfrac{1}{2}\log(2\pi\sigma^2_{\mathrm{obs}})
-    - \tfrac{(\hat{y}-y_i(\theta))^2}{2\sigma^2_{\mathrm{obs}}}.
-    $$
+- For stochastic models, variation across replicates is integrated out via Monte Carlo, particle filtering, or other methods, not added into the variance, $\sigma^2$.
 
-- When performing calibration using optimization methods to find the best parameters, maximizing the normal likelihood is equivalent to minimizing squared error. To see this:
+- When performing parameter calibration using optimization methods to find the best parameters, maximizing the normal likelihood is equivalent to minimizing squared error. To see this:
 
-    $$
-    \begin{align*}
-    \ell_i(\theta) &= \log \mathcal{N}(\hat{y} \mid y_i(\theta), \sigma^2_{\mathrm{obs}}) \\
-    &= -\tfrac{1}{2}\log(2\pi\sigma^2_{\mathrm{obs}})
-    - \frac{(y_i(\theta) - \hat{y})^2}{2\sigma^2_{\mathrm{obs}}}.
-    \end{align*}
-    $$
+$$
+\begin{align*}
+\ell(\tilde x^{(i)}, \theta^{(i)}) &= \log \mathcal{N}(y^{\text{obs}} \mid \tilde y^{(i)}, \sigma^2_{\mathrm{obs}}) \\
+&= -\tfrac{1}{2}\log(2\pi\sigma^2_{\mathrm{obs}})
+- \frac{(\tilde y^{(i)} - y^{\text{obs}})^2}{2\sigma^2_{\mathrm{obs}}}.
+\end{align*}
+$$
 
-Since the first term does not depend on $\theta$, maximizing $\ell_i(\theta)$ reduces to minimizing $(y_i(\theta)-\hat{y})^2$. Thus, normal likelihood maximization and least-squares fitting yield the same "best" parameter estimates.
+Since the first term does not depend on $\theta$, maximizing $\ell(\tilde x^{(i)}, \theta^{(i)})$ is equivalent to minimizing $(\tilde y^{(i)}-y^{\text{obs}})^2$. Thus, normal likelihood maximization and least-squares fitting yield the same "best" parameter estimates.
 
 ---
 
-## Binomial
+### Beta–binomial
 
-### Use case
-The binomial distribution is appropriate when the data are “successes out of trials.” An example is the number of positive test results out of total tests conducted in a clinical trial or population survey. The distribution models the number of trials and the probability of success on each trial.
+#### Use case
+Extends the binomial to allow for over-dispersion (e.g., cluster or survey heterogeneity). The beta binomial distribution is appropriate when the data are “successes out of trials.” An example is the number of positive test results out of total tests conducted in a clinical trial or population survey.
 
-### Application
-Let the observed data be $\hat{x}$ successes out of $\hat{n}$ trials. For each simulation replicate $i$, the simulation provides $x_i(\theta)$ successes out of $n_i(\theta)$ trials, from which we form a probability, $p_i(\theta)$.
+#### Application
+Let the observed data be $y^{\text{obs}} = (s,n)^{\text{obs}}$ representing $s^{\text{obs}}$ successes out of $n^{\text{obs}}$ trials. For each simulation replicate $i$, the simulation provides $\tilde s^{(i)}$ successes out of $\tilde n^{(i)}$ trials, from which we form a probability, $\tilde p^{(i)}$.
 
-When forming $p_i(\theta)$ from counts, one can optionally apply smoothing to avoid problems when $x_i$ is $0$ or equal to $n_i$:
 
-- **No smoothing:** $p_i(\theta) = \dfrac{x_i(\theta)}{n_i(\theta)}$
-- **Laplace smoothing:** $p_i(\theta) = \dfrac{x_i(\theta)+1}{n_i(\theta)+2}$
+- No smoothing: $\tilde p^{(i)} = \tilde s^{(i)}/\tilde n^{(i)}$
+- Laplace smoothing: $\tilde p^{(i)} = (\tilde s^{(i)}+1)/(\tilde n^{(i)}+2)$
 
-### PMF and kernel
-
-$$
-\mathrm{Binomial}(x \mid n, p) = \binom{n}{x}\, p^x (1-p)^{n-x},
-$$
+Let $\kappa>0$ be a per-observation concentration (e.g., derived from reported CIs); then
 
 $$
-\mathcal{L}_i(\theta) = \mathrm{Binomial}\!\big(\hat{x} \,\big|\, \hat{n},\ p_i(\theta)\big).
+a_i = \kappa\,\tilde p^{(i)}, \qquad b_i = \kappa\,(1-\tilde p^{(i)}).
 $$
 
-### Notes
+#### PMF and kernel
 
-- $\hat{n}$ from observed data is always used in the PMF; simulated $n_i(\theta)$ is only used to compute $p_i(\theta)$.
-- In log space:
+$$
+\begin{align}
+s^{\text{obs}} &\sim \mathrm{BetaBinomial}\!\big(n^{\text{obs}}, a_i, b_i\big)\\
+\mathcal{L}(\tilde x^{(i)},\theta^{(i)}) &= \mathrm{BetaBinomial}\!\big(s^{\text{obs}} \mid n^{\text{obs}}, a_i, b_i\big).
+\end{align}
+$$
 
-    $$
-    \ell_i(\theta) = \log\binom{\hat{n}}{\hat{x}} + \hat{x} \log p_i(\theta) + (\hat{n} - \hat{x}) \log\!\big(1 - p_i(\theta)\big).
-    $$
+#### Notes
+- Larger $\kappa$ means less over-dispersion; as $\kappa\to\infty$, this approaches the binomial with probability $\tilde p^{(i)}$.
+- If $\kappa$ is unavailable, use the **Binomial** kernel.
 
 ---
 
-## Beta–binomial
+### Gamma–Poisson (negative-binomial)
 
-### Use case
-The beta–binomial extends the binomial to allow over-dispersion (extra variability beyond what the binomial models, as is the case when the success probability varies between trials).
+#### Use case
+The gamma–Poisson (negative binomial) models counts that are over-dispersed relative to the Poisson. The variance exceeds the mean, common in clustered or heterogeneous event data. It arises when the Poisson rate $\lambda$ has a gamma-distributed prior.
 
-### Application
-Observed data are $\hat{x}$ successes out of $\hat{n}$ trials. For replicate $i$, the simulation produces $x_i(\theta)$ successes out of $n_i(\theta)$ trials. We place a beta-distributed prior on $p$ and update with the simulation counts:
-
-$$
-\alpha_i(\theta) = x_i(\theta) + \alpha_0, \qquad
-\beta_i(\theta)  = n_i(\theta) - x_i(\theta) + \beta_0 ,
-$$
-
-where $(\alpha_0,\beta_0)$ are prior parameters that must be positive (most choose $\alpha_0=1,\ \beta_0=1$).
-
-### PMF and kernel
+#### Application
+From the data, we observe count $c^{\text{obs}}$ over "exposure" $e^\text{obs}$ that could represent person-time. For each replicate $i$, the simulation produces $\tilde c^{(i)}$ events over exposure $\tilde e^{(i)}$. Then compute,
 
 $$
-\mathrm{BetaBinomial}(x \mid n, \alpha, \beta) =
-\binom{n}{x}\, \frac{B(x+\alpha,\, n-x+\beta)}{B(\alpha,\beta)},
+\tilde r^{(i)} = \frac{\tilde c^{(i)}}{\tilde e^{(i)}}, \qquad
+\mu_i = e^{\text{obs}}_i\,\tilde r^{(i)}.
 $$
 
+Let $k>0$ be a per-observation size (concentration). Use the negative-binomial parameterization with mean $\mu_i$ and variance $\mu_i + \mu_i^2/k$. In the $(n,p)$ form,
+
 $$
-\mathcal{L}_i(\theta) = \mathrm{BetaBinomial}\!\big(\hat{x} \,\big|\, \hat{n},\ \alpha_i(\theta),\ \beta_i(\theta)\big).
+p_i = \frac{k}{k + \mu_i}
 $$
 
-### Notes
+#### PMF and kernel
 
-- $(\alpha_0,\beta_0)$ should be chosen to reflect prior belief; the default $(1,1)$ is uniform over $p$.
-- The model assumes $p \sim \mathrm{Beta}(\alpha,\beta)$ and $x \mid p \sim \mathrm{Binomial}(n,p)$. Marginalizing over $p$ yields the beta–binomial probability mass function (PMF).
+$$
+\begin{align}
+c^{\text{obs}}_i &\sim \mathrm{NegBin}(n=k, p=p_i)\\
+\mathcal{L}(\tilde x^{(i)},\theta^{(i)}) &= \mathrm{NegBin}\!\big(c^{\text{obs}}_i \mid n=k, p=p_i\big).
+\end{align}
+$$
+
+#### Notes
+- As $k\to\infty$, this converges to the **Poisson** with mean $\mu_i$.
+- If $k$ is unavailable, use the **Poisson** kernel.
 
 ---
 
-## Poisson
+### Dirichlet–multinomial
 
-### Use case
-The Poisson distribution is appropriate for counts of events occurring independently at a constant rate over a fixed time, space, or exposure. It is characterized by a single rate (intensity) parameter $\lambda$, which equals both the mean and variance.
+#### Use case
+Counts across $K$ categories with over-dispersion relative to the multinomial.
 
-### Application
-Let $\hat{x}$ be the observed count over exposure $\hat{E}$. For replicate $i$, the simulation produces $x_i(\theta)$ over exposure $E_i(\theta)$.
-
-Convert the simulated count to a rate and scale to the observed exposure:
+#### Application
+Observed $\mathbf{c}^{\text{obs}} = (c^{\text{obs}}_1,\ldots,c^{\text{obs}}_K)$ with $n^{\text{obs}}=\sum_j c^{\text{obs}}_j$. For replicate $i$, from simulated counts $\tilde{\mathbf c}^{(i)}$ form smoothed proportions to avoid zero cells:
 
 $$
-r_i(\theta) = \frac{x_i(\theta)}{E_i(\theta)}, \qquad
-\lambda_i(\theta) = r_i(\theta) \times \hat{E}.
+\hat{\boldsymbol{\pi}}^{(i)} = \frac{\tilde{\mathbf c}^{(i)} + \alpha_s\,\mathbf 1}{\sum_j \tilde c^{(i)}_j + K\alpha_s}, \quad \alpha_s>0.
 $$
 
-### PMF and kernel
+Let $\kappa>0$ be a per-observation concentration and set
 
 $$
-\mathrm{Poisson}(x \mid \lambda) = \frac{\lambda^x e^{-\lambda}}{x!},
+\boldsymbol{\alpha}^{(i)} = \kappa\,\hat{\boldsymbol{\pi}}^{(i)}.
 $$
 
-$$
-\mathcal{L}_i(\theta) = \mathrm{Poisson}\!\big(\hat{x} \,\big|\, \lambda_i(\theta)\big).
-$$
-
-### Notes
-
-- Assumes $\mathrm{Var}(X)=\mathbb{E}[X]=\lambda$. Over-dispersion suggests using the gamma–Poisson.
-- In log space:
-
-  $$
-  \ell_i(\theta) = \hat{x} \log \lambda_i(\theta) - \lambda_i(\theta) - \log(\hat{x}!).
-  $$
-
----
-
-## Gamma–Poisson (negative binomial)
-
-### Use case
-The gamma–Poisson (negative binomial) models over-dispersed counts where variance exceeds the mean, common in clustered or heterogeneous event data. It arises when the Poisson rate $\lambda$ has a gamma prior.
-
-### Application
-From the data, we observe count $\hat{x}$ over "exposure" $\hat{E}$ that could represent person-time. For each replicate $i$, the simulation produces $x_i(\theta)$ events over exposure $n_i(\theta)$.
-
-Rate model with prior and posterior:
+#### PMF and kernel
 
 $$
-\lambda \sim \mathrm{Gamma}(1,1), \quad
-x_i(\theta) \mid \lambda, n_i(\theta) \sim \mathrm{Poisson}(\lambda\, n_i(\theta)),
+\begin{align}
+\mathbf{c}^{\text{obs}} &\sim \mathrm{DirMult}\!\big(n^{\text{obs}},\,\boldsymbol{\alpha}^{(i)}\big)\\
+\mathcal{L}(\tilde x^{(i)},\theta^{(i)}) &= \mathrm{DirMult}\!\big(\mathbf{c}^{\text{obs}} \mid n^{\text{obs}}, \boldsymbol{\alpha}^{(i)}\big).
+\end{align}
 $$
 
-$$
-\lambda \mid x_i, n_i \sim \mathrm{Gamma}\!\big(\alpha_i, \beta_i\big),\quad
-\alpha_i=1+x_i(\theta),\ \beta_i=1+n_i(\theta).
-$$
-
-### Predictive negative binomial parameters
+#### Notes
+- Larger $\kappa$ reduces over-dispersion; as $\kappa\to\infty$ this approaches the **multinomial** with probabilities $\hat{\boldsymbol{\pi}}^{(i)}$.
+- If $\kappa$ is unavailable, use the **multinomial** kernel:
 
 $$
-n = \alpha_i, \quad
-p = \frac{\beta_i}{\beta_i + \hat{E}} = \frac{1 + n_i(\theta)}{1 + n_i(\theta) + \hat{E}}.
+\mathbf{c}^{\text{obs}} \sim \mathrm{Multinomial}\!\big(n^{\text{obs}},\,\hat{\boldsymbol{\pi}}^{(i)}\big).
 $$
 
-### PMF and kernel
-
-$$
-\mathrm{NegBin}(x \mid n,p) = \binom{x+n-1}{x} (1-p)^x\, p^n,
-$$
-
-$$
-\mathcal{L}_i(\theta) = \mathrm{NegBin}\!\big(\hat{x} \,\big|\, n=\alpha_i,\ p=\tfrac{\beta_i}{\beta_i+\hat{E}}\big).
-$$
-
-### Notes
-
-- When $\alpha_i \to \infty$ with fixed mean, the gamma–Poisson reduces to the Poisson kernel defined earlier.
-- Mean and variance:
-
-    $$
-    \mathbb{E}[\hat{X}] = n\frac{1-p}{p}, \quad
-    \mathrm{Var}(\hat{X}) = \mathbb{E}[\hat{X}] + \frac{\mathbb{E}[\hat{X}]^2}{n}.
-    $$
-
-- Evaluate $\ell_i(\theta)$ in log space using log-gamma (`lgamma`) functions to avoid overflow.
-- For prior $\mathrm{Gamma}(\alpha_0,\beta_0)$ instead of $\mathrm{Gamma}(1,1)$, replace $1$ with $\alpha_0$ and $\beta_0$ above.
-
----
-
-## Dirichlet–multinomial
-
-### Use case
-Compositional counts across $K$ categories with over-dispersion relative to the multinomial.For example, cases by strain, age group, or region.
-
-### Hierarchical model
-
-$$
-\boldsymbol{\pi} \sim \mathrm{Dirichlet}(\mathbf{1}), \quad
-\mathbf{X} \mid \boldsymbol{\pi} \sim \mathrm{Multinomial}(n, \boldsymbol{\pi}),
-$$
-
-with symmetric prior $\mathbf{1}=(1,\dots,1)$.
-
-### Application
-Observed counts $\hat{\mathbf{x}}=(\hat{x}_1,\dots,\hat{x}_K)$ with $\hat{n}=\sum_j \hat{x}_j$. For replicate $i$, simulated counts $\mathbf{s}_x=(s_{x,1},\dots,s_{x,K})$.
-
-Set concentration parameters:
-
-$$
-\boldsymbol{\alpha}_i(\theta) = \mathbf{s}_x + \mathbf{1} = (s_{x,1}+1,\dots,s_{x,K}+1).
-$$
-
-### PMF and kernel
-
-$$
-\mathrm{DirMult}(\mathbf{x}\mid n,\boldsymbol{\alpha}) =
-\binom{n}{x_1,\dots,x_K} \frac{B(\mathbf{x}+\boldsymbol{\alpha})}{B(\boldsymbol{\alpha})},
-$$
-
-$$
-B(\boldsymbol{\alpha})=\frac{\prod_j \Gamma(\alpha_j)}{\Gamma(\sum_j \alpha_j)},
-$$
-
-$$
-\mathcal{L}_i(\theta) = \mathrm{DirMult}\!\big(\hat{\mathbf{x}} \,\big|\, \hat{n},\ \boldsymbol{\alpha}_i(\theta)\big).
-$$
-
-### Notes
-
-- Simulated total $n_i=\sum_j s_{x,j}$ not used in the PMF directly; it only informs $\boldsymbol{\alpha}_i$.
-- $\mathbb{E}[\pi_j] = \alpha_j / \sum_m \alpha_m$. Larger $\sum_j \alpha_j$ reduces over-dispersion; in the fixed-ratio limit, converges to multinomial.
 - Evaluate in log space with `lgamma` for stability.
+
+## References
+
+[^1]:
+    Godambe, V. P. (1964). A unified theory of estimating equations. *Biometrika*, 50(1-2), 177–185. https://doi.org/10.1093/biomet/50.1-2.177

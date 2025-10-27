@@ -92,6 +92,7 @@ markdown_extensions:
   - pymdownx.tabbed: # tabbed content that can be toggled
       alternate_style: true
   - pymdownx.blocks.caption # captions for images, tables, etc.
+  - footnotes
 
 # javascript and CSS customization
 extra_javascript:
