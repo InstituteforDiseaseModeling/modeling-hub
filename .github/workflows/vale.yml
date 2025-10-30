@@ -1,0 +1,23 @@
+name: Vale (PR review comments)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write  # needed for review comments
+
+jobs:
+  vale:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Vale Linter (review comments)
+        uses: errata-ai/vale-action@v2.1.1
+        with:
+          reporter: github-pr-review         # 👈 inline PR review comments
+          filter_mode: added                 # only the changed lines
+          fail_on_error: false                # fail job if any Vale "error"

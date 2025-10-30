@@ -12,3 +12,5 @@ swap:
   "(?:wishes)": wants
   "(?:is comprised of)": comprises, is composed of
   "(?:utilize)": use
+  "(?:multi-variate)": multivariate
+  "(?:&)": and 

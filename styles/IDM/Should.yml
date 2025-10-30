@@ -1,6 +1,0 @@
-extends: existence
-message: "Avoid '%s' as it can be ambiguous. Rather, say a user must do something or that a computer/system will do something."
-ignorecase: true
-level: warning
-tokens:
-  - should

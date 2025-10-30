@@ -80,7 +80,6 @@ markdown_extensions:
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.arithmatex: # Latex processing for math equations
       generic: true
-  - pymdownx.snippets: # snippet reuse functionality
   - pymdownx.blocks.details: # allows nesting of collapsible code
   - pymdownx.highlight: # syntax highlighting for code blocks
       linenums: true

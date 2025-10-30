@@ -6,3 +6,4 @@ ignorecase: true
 tokens:
   - one
   - user
+  - users
