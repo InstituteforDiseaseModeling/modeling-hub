@@ -4,13 +4,13 @@ This documentation provides a tool-agnostic introduction to disease modeling fun
 
 <div class="grid cards" markdown>
 
--   :material-rocket-launch:{ .lg .middle } __Get started__
+-   :material-rocket-launch:{ .lg .middle } __Get Started__
 
     ---
 
-    Key foundational concepts needed when approaching disease modeling and calibration.
+    Key foundational concepts needed when approaching modeling and calibration.
 
-    [:octicons-arrow-right-24: Get started](get-started/index.md)
+    [:octicons-arrow-right-24: Getting Started](get-started/index.md)
 
 -   :material-chart-bell-curve-cumulative:{ .lg .middle } __Models__
 

@@ -33,8 +33,18 @@ theme:
 
 nav:
   - Home: index.md
-  - Get started:
+  - Get started: 
     - get-started/index.md
+    - Dynamical systems:
+      - get-started/dynamical-systems/index.md
+      - get-started/dynamical-systems/rates-linear-time.md
+      - get-started/dynamical-systems/continuous-discrete-time.md
+      - get-started/dynamical-systems/deterministic-stochastic.md
+      - get-started/dynamical-systems/dwell-time.md
+      - get-started/dynamical-systems/state-transitions.md
+      - get-started/dynamical-systems/data-to-model.md
+      - get-started/dynamical-systems/counting-processes.md
+      - get-started/dynamical-systems/comparative-measures.md
     - Math of calibration:
       - get-started/calib-math/index.md
       - get-started/calib-math/bayesian.md
