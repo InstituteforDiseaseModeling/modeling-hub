@@ -1,10 +1,10 @@
-# Starsim's Calibration Class
+# Starsim's calibration class
 
 Notable features of this example include:
 
-- [Visualization](../process/visualize.md), as there are numerous built-in diagnostic plots
-- [Development of likelihood functions](../process/likelihood-function.md)
-- [Defining parameters](../process/parameter-eng.md)
+- [Visualization](../process.md#visualize-early), as there are numerous built-in diagnostic plots
+- [Development of likelihood functions](../process.md#develop-a-likelihood-function)
+- [Defining parameters](../process.md#define-parameters)
 
 
 [Starsim](https://starsim.org/starsim/) is a publicly available, open source, agent-based modeling framework that simulates the spread of diseases among agents via transmission networks. The framework itself is general purpose, but can be modified to model a variety of diseases. There are numerous features included in the base framework, such as contact networks and interventions, which make it a very flexible and powerful modeling platform.

@@ -16,7 +16,7 @@ This documentation provides a tool-agnostic introduction to disease modeling fun
 
     ---
 
-    An introduction to compartmental, agent-based, and statistical models. 
+    An introduction to compartmental, agent-based, and statistical models.
 
     [:octicons-arrow-right-24: Models](models/index.md)
 
@@ -29,6 +29,3 @@ This documentation provides a tool-agnostic introduction to disease modeling fun
     [:octicons-arrow-right-24: Calibration](calibration/index.md)
 
 </div>
-
-
-

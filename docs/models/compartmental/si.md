@@ -1,4 +1,4 @@
-# SI and SIS Models
+# SI and SIS models
 
 In SI (Susceptible - Infectious) models, people never leave the infectious state and have lifelong infections. For example, herpes is a disease with lifelong infectiousness. In some cases, individuals may again become susceptible, and the model becomes an SIS (Susceptible - Infectious - Susceptible) model, where they can experience repeat infections.
 

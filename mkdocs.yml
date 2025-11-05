@@ -4,16 +4,16 @@ repo_name: InstituteforDiseaseModeling/modeling-hub
 repo_url: https://github.com/InstituteforDiseaseModeling/modeling-hub
 theme:
   name: material
-  custom_dir: customization/overrides
-  font: 
+  custom_dir: docs/customization/overrides
+  font:
     text: Roboto
     code: Roboto Mono
   logo: images/idm-logo-transparent.png
   favicon: images/favicon.ico
   features:
-    - navigation.footer
-    - content.code.copy
-
+    - navigation.footer # include a footer with links to privacy, terms, etc.
+    - content.code.copy # enable copy buttons for code blocks
+    - navigation.indexes # enable parent index page for sections
   palette:
     # Light Mode
     - scheme: default
@@ -28,7 +28,7 @@ theme:
       toggle:
         icon: material/weather-sunny
         name: Dark mode
-      primary: white
+      primary: black
       accent: light blue
 
 nav:
@@ -46,90 +46,79 @@ nav:
       - get-started/dynamical-systems/counting-processes.md
       - get-started/dynamical-systems/comparative-measures.md
     - get-started/math-theory.md
+    - Math of calibration:
+      - get-started/calib-math/index.md
+      - get-started/calib-math/bayesian.md
+      - get-started/calib-math/likelihood.md
+      - get-started/calib-math/optimization-posterior.md
+      - get-started/calib-math/emulation.md
   - Models:
     - models/index.md
-    - Compartmental Models:
+    - Compartmental models:
       - models/compartmental/index.md
       - models/compartmental/sir.md
       - models/compartmental/seir.md
       - models/compartmental/si.md
-    - Agent-based Models:
+    - Agent-based models:
       - models/abm/index.md
-    - Statistical Models:
+    - Statistical models:
       - models/statistical/index.md
   - Calibration:
     - calibration/index.md
-    - Process Principles:
-      - Know Your Data: calibration/process/data.md
-      - calibration/process/visualize.md
-      - calibration/process/likelihood-function.md
-      - calibration/process/coverage.md
-      - calibration/process/workflow.md
-      - calibration/process/edge-case.md
-      - calibration/process/known-parameters.md
-      - calibration/process/parameter-eng.md
-      - calibration/process/small.md
-      - calibration/process/iterate.md
-    - Operational Principles:
-      - Version Management: calibration/ops/versions.md
-      - calibration/ops/initialization.md
-      - calibration/ops/agents.md 
-      - calibration/ops/replicates.md
-      - calibration/ops/performance.md
+    - calibration/process.md
+    - calibration/operational.md
     - Examples:
-      - Fit a Simple SIR Model to Synthetic Data: calibration/examples/sir.ipynb
+      - calibration/examples/index.md
+      - calibration/examples/sir.ipynb
+      - calibration/examples/stochastic_sir.ipynb
       - calibration/examples/rsvsim.md
-      - calibration/examples/laser-measles.md
       - calibration/examples/typhoidsim.md
       - calibration/examples/starsim.md
-  - Glossary: glossary.md
 
-watch:
-  - customization/includes # for the abbreviations file
-
-# icons, semantic markup, emojis 
+# icons, semantic markup, emojis
 markdown_extensions:
   - toc:
-      toc_depth: 3
-  - abbr
+      toc_depth: 4
   - attr_list # enables HTMl and CSS classes to inline elements
   - md_in_html # enables grids
   - admonition # warnings, etc.
   - def_list
-  - footnotes
+  - pymdownx.snippets: # insert content from other files
+      auto_append:
+        - docs/includes/glossary.md
+  - abbr # term/abbreviation hover description
   - pymdownx.emoji: # emojis and icons
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
-  - pymdownx.arithmatex: # Latex processing
+  - pymdownx.arithmatex: # Latex processing for math equations
       generic: true
-  - pymdownx.snippets: # glossary and snippet reuse
-     # auto_append: customization/includes/glossary.md #hitting permissionerror
   - pymdownx.blocks.details: # allows nesting of collapsible code
-
-# markdown formatting
   - pymdownx.highlight: # syntax highlighting for code blocks
       linenums: true
       default_lang: 'python'
   - pymdownx.inlinehilite # syntax highlighting for inline code
-  - pymdownx.superfences # enables code, diagram fences to be nested in lists, etc.
+  - pymdownx.superfences # enables code, diagram fences to be nested in lists, etc.e
   - pymdownx.details # collapsible elements
   - pymdownx.tabbed: # tabbed content that can be toggled
       alternate_style: true
   - pymdownx.blocks.caption # captions for images, tables, etc.
+  - footnotes # makes references in text appear as linkable footnote
 
-# javascript customization
+# javascript and CSS customization
 extra_javascript:
-  - customization/javascripts/mathjax.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
-  
+  - customization/javascript/extra.js
+extra_css:
+  - customization/css/extra.css # custom CSS for footer spacing
+
 plugins:
-  - search
+  - search # search functionality
   - autorefs # automatically create linkable references
-  - include-markdown: # include other files, such as READMEs
-  - mkdocs-jupyter:
+  - include-markdown # include other files, such as READMEs
+  - mkdocs-jupyter: # enables Jupyter notebooks to be rendered
       execute: true
-      allow_errors: true
-  - section-index # enables nested sections
+      allow_errors: false # set to true to continue executing cells even if one fails
+      include_source: true
 
 copyright: Copyright &copy; 2025 Gates Foundation. All rights reserved.
 
@@ -137,9 +126,9 @@ extra:
   generator: false
   footer_links:
     - text: "Privacy and Cookies Notice"
-    - href: "https://www.gatesfoundation.org/Privacy-and-Cookies-Notice"
+      href: "https://www.gatesfoundation.org/Privacy-and-Cookies-Notice"
     - text: "Terms of Use"
-    - href: "https://www.gatesfoundation.org/Terms-of-Use"
+      href: "https://www.gatesfoundation.org/Terms-of-Use"
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/InstituteforDiseaseModeling/modeling-hub
@@ -153,7 +142,7 @@ extra:
       link: https://linkedin.com/company/institute-disease-modeling
 
   analytics:
-    provider: google
+    provider: custom
     property: GTM-NK4K647
     feedback:
       title: Was this page helpful?
@@ -167,6 +156,6 @@ extra:
         - icon: material/emoticon-sad-outline
           name: This page could be improved
           data: 0
-          note: >- 
+          note: >-
             Thanks for your feedback! Help us improve this page by
             using our <a href="https://app.smartsheet.com/b/form/ec8dbb77809949ecab7286a5ca74a206" target="_blank" rel="noopener">feedback form</a>.
