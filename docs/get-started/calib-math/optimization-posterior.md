@@ -18,7 +18,7 @@ Optimization-based approaches seek the "best" parameters without jointly estimat
 
 Further, this class of methods finds only one solution. While optimization users will often keep the best $K$ parameters and latent trajectories found during the search, these are not samples from the posterior distribution and do not have any statistical meaning.
 
-Finally, the loss function used in optimization may not have a well-defined maximum. For example, if the likelihood function is flat or multi-modal, optimization will arbitrarily select one point. As a diagnostic, optimization users should visualize the loss surface in the neighborhood of the optimum using techniques like gradient checks and profiles to assess if the solution is well-defined. To be clear, the issue is that other parameters may equally well explain the data, yet produce different answers to the underlying modeling question.
+Finally, the loss function used in optimization may not have a well-defined maximum. For example, if the likelihood function is flat or multi-modal, optimization will arbitrarily select one point. As a diagnostic, you should visualize the loss surface near the optimum using techniques like gradient checks and profiles to assess if the solution is well-defined. To be clear, the issue is that other parameters may equally well explain the data, yet produce different answers to the underlying modeling question.
 
 !!! note
 
@@ -32,7 +32,7 @@ We have had good success with a class of methods known as Bayesian optimization,
 
 Instead, we recommend using methods that seek to find a collection of joint parameter and latent state trajectory samples from the posterior distribution, following the Bayesian formulation described above.
 
-While a full Bayesian analysis is typical for statistical and deterministic epi models using techniques like Markov Chain Monte Carlo (MCMC), it is less common in agent-based models due to their high-dimensional input spaces, stochasticity, and computational intensity. Nonetheless, posterior sampling is the "gold standard" for model calibration, providing a robust quantification of uncertainty.
+While a full Bayesian analysis is typical for statistical and deterministic epidemiology models using techniques like Markov Chain Monte Carlo (MCMC), it is less common in agent-based models due to their high-dimensional input spaces, stochasticity, and computational intensity. Nonetheless, posterior sampling is the "gold standard" for model calibration, providing a robust quantification of uncertainty.
 
 Traditional single-chain MCMC is often inefficient for stochastic models such as agent-based models. Each likelihood evaluation may require multiple expensive simulator runs and the many serial evaluations needed for burn-in and mixing can make computation prohibitive. While Metropolis–Hastings acceptance rules still apply if you can compute an unbiased likelihood estimate, high-variance estimates lead to poor mixing, often requiring advanced methods.
 
