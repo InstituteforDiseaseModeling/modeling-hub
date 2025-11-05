@@ -33,7 +33,7 @@ theme:
 
 nav:
   - Home: index.md
-  - Get Started: 
+  - Get started: 
     - get-started/index.md
     - Dynamical systems:
       - get-started/dynamical-systems/index.md
@@ -45,7 +45,6 @@ nav:
       - get-started/dynamical-systems/data-to-model.md
       - get-started/dynamical-systems/counting-processes.md
       - get-started/dynamical-systems/comparative-measures.md
-    - get-started/math-theory.md
     - Math of calibration:
       - get-started/calib-math/index.md
       - get-started/calib-math/bayesian.md
