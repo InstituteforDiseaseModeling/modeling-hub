@@ -1,4 +1,4 @@
-# Model calibration using optimization?
+# Model calibration using optimization
 
 Model calibration seeks to contextualize a model to a specific setting using data. The math and methods described above focus on obtaining samples from the posterior distribution of the joint distribution of parameters and latent states. However, an alternative approach is to use numerical optimization to find the single best-fit parameter set according to some loss function, $f$,
 
