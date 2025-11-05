@@ -26,7 +26,7 @@ The following examples illustrate this concept further:
 
 - [RSVsim parameter selection](examples/rsvsim.md)
 - [Starsim's calibration class](examples/starsim.md)
-- [Fitting simple SIR models to synthetic data](examples/sir.ipynb)
+- [Fit a deterministic SIR model to synthetic data using optimization](examples/sir.ipynb)
 - [Typhoid model with intrahost immunity](examples/typhoidsim.md)
 
 ## Develop a likelihood function
@@ -61,9 +61,9 @@ The first calibration should not use real data, but rather data from a simulatio
 The following examples illustrate this concept further:
 
 - [RSVsim parameter selection](examples/rsvsim.md)
-- [Fitting simple SIR models to synthetic data](examples/sir.ipynb)
+- [Fit a deterministic SIR model to synthetic data using optimization](examples/sir.ipynb)
+- [Fit a stochastic SIR model to synthetic data using Bayesian methods](examples/stochastic_sir.ipynb)
 - [Typhoid model with intrahost immunity](examples/typhoidsim.md)
-- [Fitting simple SIR models to synthetic data](examples/sir.ipynb)
 
 ## Define parameters
 
@@ -75,7 +75,8 @@ The following examples illustrate this concept further:
 
 - [RSVsim parameter selection](examples/rsvsim.md)
 - [Starsim's calibration class](examples/starsim.md)
-- [Fitting simple SIR models to synthetic data](examples/sir.ipynb)
+- [Fit a deterministic SIR model to synthetic data using optimization](examples/sir.ipynb)
+- [Fit a stochastic SIR model to synthetic data using Bayesian methods](examples/stochastic_sir.ipynb)
 
 ## Small calibration
 
@@ -85,7 +86,7 @@ Try a small calibration with the real data. By small, we mean to allow the algor
 
 The following examples illustrate this concept further:
 
--  [Fitting simple SIR models to synthetic data](examples/sir.ipynb)
+- [Fit a deterministic SIR model to synthetic data using optimization](examples/sir.ipynb)
 
 ## Iterate
 
@@ -103,5 +104,6 @@ Run a calibration and look at the results. Likely, the first calibration doesn't
 
 The following examples illustrate this concept further:
 
--  [RSVsim parameter selection](examples/rsvsim.md)
--  [Fitting simple SIR models to synthetic data](examples/sir.ipynb)
+- [RSVsim parameter selection](examples/rsvsim.md)
+- [Fit a deterministic SIR model to synthetic data using optimization](examples/sir.ipynb)
+- [Fit a stochastic SIR model to synthetic data using Bayesian methods](examples/stochastic_sir.ipynb)

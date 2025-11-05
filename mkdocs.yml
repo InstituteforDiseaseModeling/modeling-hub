@@ -59,6 +59,7 @@ nav:
     - Examples:
       - calibration/examples/index.md
       - calibration/examples/sir.ipynb
+      - calibration/examples/stochastic_sir.ipynb
       - calibration/examples/rsvsim.md
       - calibration/examples/typhoidsim.md
       - calibration/examples/starsim.md
@@ -90,6 +91,7 @@ markdown_extensions:
   - pymdownx.tabbed: # tabbed content that can be toggled
       alternate_style: true
   - pymdownx.blocks.caption # captions for images, tables, etc.
+  - footnotes # makes references in text appear as linkable footnote
 
 # javascript and CSS customization
 extra_javascript:

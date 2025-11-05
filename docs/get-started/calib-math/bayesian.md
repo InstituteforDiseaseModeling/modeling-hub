@@ -1,52 +1,57 @@
 # Bayesian perspective on model calibration
 
-From a statistical perspective, what we really want is model parameters, $\theta^\ast$, that are conditioned on the observed data, $\hat{y}$,
+!!! note
+
+    This section focuses on stochastic models, but the principles also apply to deterministic models with simplifications.
+
+From a statistical perspective, we are interested in the joint distribution of model parameters and latent states after seeing the observed data. In other words, the distribution we are interested in is:
 
 $$
-\theta^\ast \sim p(\theta | \hat{y})
+p(\theta, X  \mid  y^{\text{obs}}).
 $$
 
-However, we typically cannot sample from this distribution directly. Instead we use Bayes' rule to write:
+We have dropped the $0:T$ subscript for notational brevity. As typical in Bayesian analyses, we cannot sample from this distribution directly. Instead, we use Bayes' rule to write:
 
 $$
-\theta^\ast \sim \frac{ p(\hat{y} | \theta) p(\theta) }{ p(\hat{y}) }
+p(\theta, X  \mid  y^{\text{obs}}) = \frac{ p(y^{\text{obs}} \mid X, \theta)  p(X \mid \theta)  p(\theta)}{ p(y^{\text{obs}}) }.
 $$
 
-In the above expansion, $p(\hat{y} | \theta)$ is the _likelihood function_, $p(\theta)$ contains prior information on parameters, and $p(\hat{y})$ can be viewed as a normalizing constant that is independent from $\theta$. The likelihood is a conditional probability density, but we view it as a function of $\theta$ considering that $\hat y$ is known,
+In the above expansion, $p(y^{\text{obs}} \mid X, \theta)$ is the **likelihood function**, $p(X \vert \theta)$ contains the model dynamics, and $p(\theta)$ is the **prior distribution** over parameters. The term $p(y^{\text{obs}})$ can be viewed as a normalizing constant that is independent from $X$ and $\theta$. The likelihood is a conditional probability density, but we view it as a function of $X$ and $\theta$ considering that $y^{\text{obs}}$ is known,
 
 $$
-\mathcal L(\theta) \triangleq p(\hat{y} | \theta).
+\mathcal L(X, \theta) \triangleq p(y^{\text{obs}}  \mid  X, \theta).
 $$
 
+The likelihood quantifies how well the model output matches the observed data for a given set of parameters and latent state trajectory.
 
-## Deterministic models
-For deterministic models, the Bayesian perspective can be used after appropriate design of the prior and likelihood. The content that follows is oriented towards a stochastic simulation model, but could equally apply to deterministic models with the main simplification being that Monte Carlo replicates are not required.
+For deterministic models, the main difference is that the latent state trajectory $X$ is fully determined by the input parameters $\theta$. Therefore, we can write $x = X(\theta)$ and simplify the likelihood function to depend only on $\theta$. A variety of methods exist to optimize or sample from the posterior distribution of $\theta$ given the data in this case.
 
-## Stochastic models
-For stochastic models, the problem is more challenging. Recall that each simulation of input parameters $\theta$ produces an output that is distributed according to $p(Y | \theta)$. We therefore introduce this distribution into the likelihood function and marginalize over outcomes,
+## Obtaining posterior samples for stochastic models
 
-$$
-p(\hat{y} | \theta) = \int p(\hat{y} | y, \theta) p(y|\theta)dy.
-$$
+For agent-based models, we do not have a closed form equation describing the transition density $p(X \mid \theta)$. However, what we can do is simulate trajectories $\tilde x$ and outputs $\tilde y$ given parameters $\theta$ by running the computer model.
 
-This form of the likelihood is analytically intractable in general, but what we can do is to use our stochastic model as a "function" to repeatedly sample outcomes. We therefore approximate the expectation integral over simulation outcomes using Monte Carlo sampling,
+Sampling algorithms are often differentiated by their loss function and approach stages.
 
-$$
-\begin{align*}
-p(\hat{y} | \theta) \approx \frac{1}{N} \sum_{i=1}^{N} p(\hat{y} | y_i(\theta))
-\end{align*}
-$$
+**Loss:** In computational epidemiology, we rarely know the true likelihood function, $p(y  \mid  X, \theta)$ exactly. Therefore, we either compose a **pseudo-likelihood function** based on the nature of the data (e.g., normal, binomial, Poisson) or take a **likelihood-free** approach that avoids explicit evaluation of the likelihood function. We will discuss each of these approaches in more detail in the next section.
 
-Here, $y_i(\theta)$ is the model output using parameters $\theta$ and the $i^{th}$ seed to the random number generator. We denote by
+**Stages:** The goal is to obtain samples from the posterior of the joint distribution $p(X, \theta  \mid  y^{\text{obs}})$. Some methods use a single stage to **jointly** sample pairs $(X, \theta)$ directly from the posterior. Other methods approach the problem in a two-stage **conditional** manner by first sampling parameters from the marginal posterior $p(\theta  \mid  y^{\text{obs}})$ and then sampling latent state trajectories from the "smoothing" distribution $p(X  \mid  y^{\text{obs}}, \theta)$.
 
-$$\mathcal L_i(\theta) \triangleq p(\hat{y} | y_i(\theta))$$
+## Brief introduction to algorithms used in calibration
 
-the "sample likelihood function," or simply "kernel," with the understanding that simulation variance will be captured via Monte Carlo because the sample mean,
+Many algorithms have been developed to obtain posterior samples. Here, we briefly introduce a few algorithms that are used frequently in epidemiological modeling applications.
 
-$$
-\bar{\mathcal{L}}(\theta) = \frac{1}{N} \sum_{i=1}^{N} \mathcal{L}_i(\theta),
-$$
+- Markov Chain Monte Carlo (MCMC): Sequentially propose parameters and accept or reject based on loss. Requires many sequential simulations, including a "burn-in" period, to ensure the accepted samples are distributed according to the target distribution. A possible speed-up, called delayed acceptance, is to train an emulator to predict the likelihood given input parameters and only run the real simulation if the acceptance probability is sufficiently high.
 
-is an unbiased estimator of the true likelihood. Note that we could also compute the sample variance and confidence intervals based on the $T$-distribution.
+- Approximate Bayesian Computation (ABC): Instead of composing a pseudo-likelihood function, use a kernel (often the $L_2$ norm) to evaluate the distance between observed and simulated data. Keep samples that are within distance $\varepsilon$.
 
-<!-- emulation -->
+- Sampling with Importance Resampling: To sample from distribution $p$, draw samples from an "easy to sample" distribution $q$, weight each likelihood by the importance weight $p/q$, and keep samples with probability proportional to the weighted likelihood.
+
+- Sequential Monte Carlo (SMC): Also called particle filtering. Similar to sampling with importance resampling, but offers a lower variance estimate of the likelihood in exchange for complexity. SMC^2 runs SMC in parameter space using random walk exploration while also running SMC to evaluate likelihood at each point.
+
+<!-- - Particle Gibbs Sampling: Alternate sampling parameters and sampling a trajectory. -->
+
+- History Matching: Iteratively remove implausible regions of parameter space using model output emulation. Can be used as a pre-processing step to other sampling methods.
+
+- Simulation-Based Inference: Train a neural network to learn a mapping from observed data $y$ to parameters of a distribution describing the model input parameters. For example, the network might learn the mean and covariance parameters of a multi-variate normal distribution. Once the model has been trained, the real observation data can be fed in to reveal the parametric posterior distribution over model inputs.
+
+- Bayesian Synthetic Likelihood: Assumes that the likelihood can be well approximated by a parametric distribution, often a multi-variate normal. Run many simulations for each input and use results to estimate the likelihood distribution parameters.
