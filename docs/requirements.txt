@@ -1,4 +1,4 @@
-mkdocs-material # for docs
+mkdocs-material < 9.7.6 # for docs
 mkdocs-include-markdown-plugin # for including files outside /docs
 mkdocs-jupyter # jupyter notebooks
 mkdocs-autorefs # automatic linkable references
