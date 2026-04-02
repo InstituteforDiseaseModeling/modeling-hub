@@ -88,7 +88,7 @@ Both contain steps, but serve fundamentally different purposes:
 
 Both provide knowledge, but for different contexts:
 
-| Test question | If Yes → | If No → |
+| Test question | If yes → | If no → |
 |---------------|----------|---------|
 | Would someone turn to this while actively working? | Reference | Explanation |
 | Could you imagine reading this in the bath? | Explanation | Reference |

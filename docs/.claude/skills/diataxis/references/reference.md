@@ -26,11 +26,12 @@ Both provide knowledge (cognition), but for fundamentally different contexts:
 - Configuration option lists
 - Error code tables
 - Command syntax specifications
+- Migration model formulations
 
 **Explanation examples:**
-- "About user authentication" (why the system works this way)
-- "Database architecture" (how components relate)
-- "Design decisions in the permission system"
+- "How contact heterogeneity shapes transmission dynamics"
+- "Why age-stratification matters for intervention modeling"
+- "Network vs. compartmental approaches to transmission modeling"
 
 ## Key principles
 

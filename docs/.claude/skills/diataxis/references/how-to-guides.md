@@ -23,13 +23,15 @@ This is the **most commonly confused distinction** in documentation. Both contai
 | **Focus** | Work—accomplishing tasks | Study—learning skills |
 
 **Good how-to guide examples:**
-- "How to configure SSL certificates"
-- "How to store cellulose nitrate film"
-- "How to configure frame profiling"
-- "Troubleshooting deployment problems"
+- "How to calibrate transmission parameters to surveillance data"
+- "How to add a waning immunity compartment to an SEIR model"
+- "How to structure age-stratified contact matrices for a population"
+- "Troubleshooting oscillating or unstable model outputs"
+
+
 
 **NOT how-to guides** (too broad, really need tutorials):
-- "How to build a web application"
+- "How to build an SIR model"
 - "How to use the API"
 
 ## Key principles
@@ -49,7 +51,7 @@ This is the **most commonly confused distinction** in documentation. Both contai
 
 **Example distinction:**
 - Poor: "How to use the API" (tool-centered)
-- Good: "How to integrate application performance monitoring" (user-centered goal)
+- Good: "How to add complex migration into your model" (user-centered goal)
 
 ### 2. Assume competence
 
@@ -147,15 +149,15 @@ This is the **most commonly confused distinction** in documentation. Both contai
 - Avoid ambiguous titles that leave purpose unclear
 
 **Good examples:**
-- "How to integrate application performance monitoring"
-- "How to deploy a Django application"
-- "How to configure SSL certificates"
-- "How to migrate data between databases"
+- "How to calibrate transmission parameters to surveillance data"
+- "How to add waning immunity to a model"
+- "How to configure age-stratified contact networks"
+- "How to configure seasonal migration in your population"
 
 **Poor examples:**
-- "Application performance monitoring" (unclear intenttutorial? reference?)
-- "Working with databases" (too vague)
-- "Deployment" (what about it?)
+- "Working with parameters" (unclear intent, tutorial? reference?)
+- "Model calibration" (too vague)
+- "Interventions" (what about them?)
 
 ### Voice and phrasing
 

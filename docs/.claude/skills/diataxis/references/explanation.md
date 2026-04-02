@@ -10,7 +10,7 @@ Explanation operates at a higher, broader perspective than tutorials, how-to gui
 
 ## Distance from practice
 
-Explanation is "characterised by its distance from the active concerns of the practitioner." While potentially less urgent than other documentation types, it remains equally important for building robust understanding.
+Explanation is "characterized by its distance from the active concerns of the practitioner." While potentially less urgent than other documentation types, it remains equally important for building robust understanding.
 
 ## Critical distinction: Explanation vs reference
 
