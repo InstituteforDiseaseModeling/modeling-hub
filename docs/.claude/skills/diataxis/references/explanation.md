@@ -26,10 +26,10 @@ Both provide knowledge (cognition), but for fundamentally different contexts:
 **Key insight**: A tidal chart with tables of figures is clearly reference. An article explaining why there are tides and how they behave is clearly explanation.
 
 **Explanation examples:**
-- "About user authentication" (why the system works this way)
-- "Database architecture" (how components relate)
-- "Design decisions in the permission system"
-- "The evolution of our API design"
+- "Compartmental vs agent-based models: assumptions, trade-offs, and appropriate use" (why you would select one)
+- "The trade-off between agent resolution and computational tractability"
+- "How population heterogeneity shapes transmission dynamics"
+- "The relationship between network structure and epidemic spread"
 
 **Reference examples (NOT explanation):**
 - API endpoint documentation
