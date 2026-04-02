@@ -1,34 +1,39 @@
 ---
 name: diataxis
-description: Centralizes Diataxis documentation framework guidance so Claude can write, review, or improve documentation following the four distinct topic types (tutorials, how-to guides, reference, explanation). Also includes guidance on how to organize those topics within the table of contents (TOC). 
+description: Centralizes Diataxis documentation framework guidance so Claude can write, review, or improve documentation following the four distinct topic types (tutorials, how-to guides, reference, explanation). Also includes guidance on how to organize those topics within the table of contents (TOC).
 allowed-tools: Read, Grep, Glob, Bash, Edit, Write
 ---
 
-# Documentation Skill
+# Documentation skill
 
-Unifies all Diataxis documentation guidance into one Skill. Claude activates this Skill whenever documentation is written, reviewed, or improved and new topics are added within the table of contents. 
+Unifies all Diataxis documentation guidance into one Skill. Claude activates this Skill whenever documentation is written, reviewed, or improved, and new topics are added within the table of contents. It then "lazy loads" the exact documentation type guidance by opening the reference docs linked below.
 
 ## Critical workflow
 
 **REQUIRED**: Before writing or reviewing ANY documentation, you MUST load the relevant documentation type reference file(s) using the Read tool.
 
 1. **Use the compass** to identify the documentation type needed (see below)
-2. **Apply the documentation type's principles** from the loaded reference
-3. Write or review documentation according to that type's standards
+2. **Read the matching reference file(s)** BEFORE writing/reviewing:
+   - Learning experiences → Read `references/tutorials.md`
+   - Task-oriented guides → Read `references/how-to-guides.md`
+   - Information lookup → Read `references/reference.md`
+   - Understanding & context → Read `references/explanation.md`
+3. **Apply the documentation type's principles** from the loaded reference
+4. Write or review documentation according to that type's standards
 4. Add the topic to the documentation set table of contents and include cross-references
 
 **DO NOT attempt to write or review documentation without first loading the appropriate reference file(s).**
 
 ## The Diataxis compass
 
-The compass is your primary decision-making tool. Consider the user's goal when reading the information in the topic you are writing and ask two questions:
+The compass is your primary decision-making tool. Consider the user's goals and needs, and ask two questions:
 
-### Question 1: Informs action or cognition?
+### Question 1: Action or cognition?
 
 - **Action** = Practical steps, doing things, hands-on tasks
-- **Cognition** = Theoretical knowledge, thinking
+- **Cognition** = Theoretical knowledge, thinking, conceptual understanding
 
-### Question 2: Serves acquisition or application of a skill?
+### Question 2: Acquisition or application?
 
 - **Acquisition** = Study, learning something new
 - **Application** = Work, using skills to accomplish tasks
@@ -54,7 +59,7 @@ The compass is your primary decision-making tool. Consider the user's goal when 
               └─────────────────────┴─────────────────────┘
 ```
 
-### Quick decision quide
+### Quick decision guide
 
 | User need | Action/Cognition | Acquisition/Application | → Type |
 |-----------|------------------|-------------------------|--------|
@@ -65,7 +70,7 @@ The compass is your primary decision-making tool. Consider the user's goal when 
 
 ## Key distinctions (critical!)
 
-### Tutorial vs how-to guide
+### Tutorial vs how-to Guide
 
 Both contain steps, but serve fundamentally different purposes:
 
@@ -83,7 +88,7 @@ Both contain steps, but serve fundamentally different purposes:
 
 Both provide knowledge, but for different contexts:
 
-| Test question | If Yes → | If No → |
+| Test question | If yes → | If no → |
 |---------------|----------|---------|
 | Would someone turn to this while actively working? | Reference | Explanation |
 | Could you imagine reading this in the bath? | Explanation | Reference |
