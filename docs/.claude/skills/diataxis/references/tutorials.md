@@ -49,7 +49,7 @@ This is the **most commonly confused distinction** in documentation. Both contai
 
 **Orient the learner:**
 - Inform learners what they'll accomplish at the start
-- Example: "In this tutorial we will create and deploy a scalable web application"
+- Example: "In this tutorial we will create and run a simulation"
 - Avoid presumptuous "you will learn" phrasing
 - Give learners confidence in where they're heading
 

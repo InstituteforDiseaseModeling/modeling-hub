@@ -46,7 +46,8 @@ Both provide knowledge (cognition), but for fundamentally different contexts:
 **Pure description:**
 - Avoid instruction, explanation, opinion, or discussion
 - Link to tutorials, how-to guides, or explanation rather than embedding them
-- State what something **is** and what it **does**, not how to use it or why
+- State what something **is** and what it **does**, and **when** to use it, not how to use it
+- Be complete, make sure to include relevant dependencies for model parameters
 
 **Mirror the Machinery:**
 - Structure content to mirror the product's structure itself, not user tasks
@@ -98,13 +99,14 @@ Both provide knowledge (cognition), but for fundamentally different contexts:
 - Brief and to the point
 - Show actual usage in context
 - Include input and output where relevant
+- Include necessary dependencies, especially for related model parameters
 - No explanatory narrative
 
 ## Language patterns
 
 ### Do use:
 
-- **Factual statements**: "Django's default logging configuration inherits Python's defaults"
+- **Factual statements**: "This function seeds the infection in a simulation."
 - **Declarative descriptions**: "The `authenticate()` method returns a User object or None"
 - **Lists of capabilities**: "This command accepts the following options..."
 - **Directive warnings**: "You must use a. You must not apply b unless c."
@@ -126,9 +128,10 @@ Both provide knowledge (cognition), but for fundamentally different contexts:
 
 **For functions/methods:**
 - Name and signature
-- Purpose (what it does, not how to use it)
+- Purpose (what it does including necessary context, but not how to use it)
 - Parameters with types and descriptions
 - Return values and types
+- Required dependencies
 - Exceptions/errors that may occur
 - Brief usage example
 
