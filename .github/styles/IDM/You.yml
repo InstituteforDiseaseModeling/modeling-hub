@@ -1,9 +1,0 @@
-extends: existence
-message: "Verify your use of '%s'. When providing instruction, use imperative voice 'you'."
-link: 'https://docs.microsoft.com/en-us/style-guide'
-level: suggestion
-ignorecase: true
-tokens:
-  - one
-  - user
-  - users
