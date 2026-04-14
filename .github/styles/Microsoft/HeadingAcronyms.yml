@@ -12,3 +12,9 @@ exceptions:
   - SIS
   - SEIR
   - SEIRS
+  - ABM
+  - HIV
+  - HPV
+  - COVID
+  - PST
+  - LMIC
