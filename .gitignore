@@ -1,8 +1,11 @@
 # mkdocs build files
-site/* 
+site/*
 
 # vscode files
 .vscode/*
 
 # jupyter notebook checkpoints
 .ipynb_checkpoints
+
+# Cache
+.cache
