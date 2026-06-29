@@ -8,7 +8,7 @@ $$
 \mathcal L(X, \theta) = \prod_{j=1}^{J} \mathcal L_{j}(X, \theta).
 $$
 
-Applied examples of model calibration, available in other documents, require knowledge of a few common likelihood forms. After briefly describing how to compute likelihoods, we formally introduce these common forms, explaining use cases, applications, and notes for each. For a more accessible explanation mapping applications to functional forms, refer to the [Starsim calibration tutorial](https://docs.idmod.org/projects/starsim/en/latest/tutorials/tut_calibration.html).
+Applied examples of model calibration, available in other documents, require knowledge of a few common likelihood forms. After briefly describing how to compute likelihoods, we formally introduce these common forms, explaining use cases, applications, and notes for each.
 
 In practice, you may include weights $w_j>0$ in the composite log-likelihood $\ell(\theta)=\sum_j w_j\,\ell_j(\theta)$ to balance scales and credibility across data sources.
 

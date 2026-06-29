@@ -43,11 +43,11 @@ While the features and advantages of ABMs may make them sound like the most usef
 
 ## IDM's publicly available agent-based models
 
-- [EMOD generic](https://www.idmod.org/tool/emod-generic/)
-- [EMOD malaria](https://www.idmod.org/tool/emod-malaria/)
-- [EMOD HIV](https://www.idmod.org/tool/emod-hiv/)
-- [Starsim](https://www.idmod.org/tool/starsim/)
-- [FPsim](https://www.idmod.org/tool/fpsim/)
-- [HPVsim](https://www.idmod.org/tool/hpvsim/)
+- [EMOD](https://emod.idmod.org/)
+- [LASER](https://laser.idmod.org/)
+- [Starsim](https://starsim.idmod.org/), including domain-focused models:
 
-[TBD]: <> (add laser when there's something public to link to)
+    - [FPsim](https://fpsim.org/)
+    - [HPVsim](https://hpvsim.org/)
+    - [STIsim](https://stisim.org/)
+    - [Covasim](https://covasim.org/)
