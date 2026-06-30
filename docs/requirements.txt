@@ -12,3 +12,4 @@ sciris
 matplotlib
 scipy
 seaborn
+ipywidgets
