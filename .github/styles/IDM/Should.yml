@@ -1,6 +1,0 @@
-extends: existence
-message: "Depending on usage, '%s' can be ambiguous. When describing actions, write that 'you must' or that the 'computer/system will.'"
-ignorecase: true
-level: warning
-tokens:
-  - should

@@ -33,7 +33,7 @@ theme:
 
 nav:
   - Home: index.md
-  - Get started: 
+  - Get started:
     - get-started/index.md
     - Dynamical systems:
       - get-started/dynamical-systems/index.md
@@ -104,6 +104,7 @@ markdown_extensions:
 # javascript and CSS customization
 extra_javascript:
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+  - https://cdn.jsdelivr.net/npm/@axiomhq/do11y@latest/dist/do11y.min.js
   - customization/javascript/extra.js
 extra_css:
   - customization/css/extra.css # custom CSS for footer spacing
@@ -139,8 +140,6 @@ extra:
       link: https://linkedin.com/company/institute-disease-modeling
 
   analytics:
-    provider: custom
-    property: GTM-NK4K647
     feedback:
       title: Was this page helpful?
       ratings:
