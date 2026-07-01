@@ -4,7 +4,7 @@ This section develops the principles of model calibration from a statistical per
 
 ## Model formalism and problem formulation
 
-Disease models can be viewed as complex functions that map input parameters, $\theta$, to state trajectories, $X$, and observations $y$. While some models are deterministic, meaning they produce the same state trajectory and output for a given input every time, others are stochastic. Agent-based models, implemented using frameworks like Starsim, EMOD, and LASER, are fundamentally stochastic by design; each set of input parameters, $\theta$, can yield many different state trajectories and outputs, yet the outputs are reproducible given the seed of the random number generator.
+Disease models can be viewed as complex functions that map input parameters, $\theta$, to state trajectories, $X$, and observations $y$. While some models are deterministic, meaning they produce the same state trajectory and output for a given input every time, others are stochastic. Agent-based models, implemented using frameworks like [Starsim](https://starsim.idmod.org/), [EMOD](https://emod.idmod.org/), and [LASER](https://laser.idmod.org/), are fundamentally stochastic by design; each set of input parameters, $\theta$, can yield many different state trajectories and outputs, yet the outputs are reproducible given the seed of the random number generator.
 
 The **parameters**, $\theta$, can include biological parameters (e.g., transmission rates, incubation periods), behavioral parameters (e.g., contact rates, intervention adherence), intervention parameters (e.g., vaccination coverage, treatment efficacy), and other factors that influence disease dynamics. Initial conditions could also be included in the parameters.
 
@@ -43,6 +43,7 @@ When discussing multiple realizations, we use $r=1,\ldots,N$ to index the differ
 ## Model fit for purpose
 
 Models come in all shapes and sizes. Simple models can be built from scratch in a few lines of code, while complex agent-based models are best implemented using specialized frameworks like Starsim, EMOD, or LASER. Before starting a modeling analysis, ask yourself the following questions in relation to the research or policy question at hand:
+
 * What scientific features are necessary to get the right answer?
 * What type of model (statistical, compartmental, agent-based) is best suited to the question?
 * What unknowns could affect the answer?
@@ -51,14 +52,15 @@ Models come in all shapes and sizes. Simple models can be built from scratch in 
 In addition to building/adapting a model for each research question, we must also consider the epidemiological context in which the model will be applied. A model that works well for one setting may not be appropriate for another due to differences in demographics and mobility patterns, health infrastructure and delivery channels, social behavior, and other factors.
 
 An idealized research flow is:
+
 1. Define the modeling question, decisions, success metrics, and validation plan. Think about what "good enough" means in terms of fidelity and uncertainty quantification.
-2. Gather & preprocess data; create splits (temporal/spatial holdout) before peeking. Keep an untouched external/test set (or identify an external dataset) for the final check.
-3. Select a modeling framework that is fit for purpose.
-4. Implement candidate model(s) including a simple baseline model.
-5. Calibrate (fit) on the training data using priors as needed.
-6. Perform internal validation & report diagnostics; iterate. Use residual analysis and posterior predictive checks to diagnose in-sample misfit and guide improvements. Use time-respecting cross-validation (e.g., rolling-origin for time series) for out-of-sample evaluation.
-7. Perform external validation on independent data (single shot). Do not use this data for tuning. If it fails here, go back to steps 3–6.
-8. Use the calibrated model to address the original modeling question, report findings with uncertainty, compute information value if needed.
+1. Gather & preprocess data; create splits (temporal/spatial holdout) before peeking. Keep an untouched external/test set (or identify an external dataset) for the final check.
+1. Select a modeling framework that is fit for purpose.
+1. Implement candidate model(s) including a simple baseline model.
+1. Calibrate (fit) on the training data using priors as needed.
+1. Perform internal validation & report diagnostics; iterate. Use residual analysis and posterior predictive checks to diagnose in-sample misfit and guide improvements. Use time-respecting cross-validation (e.g., rolling-origin for time series) for out-of-sample evaluation.
+1. Perform external validation on independent data (single shot). Do not use this data for tuning. If it fails here, go back to steps 3–6.
+1. Use the calibrated model to address the original modeling question, report findings with uncertainty, compute information value if needed.
 
 Often we do not know a priori which dynamics and factors are most important to include in a contextualized model. Therefore, we may need to consider multiple candidate models and use data to help select between them. Each candidate structure may have many unknown parameters that must be considered for sound inference. These considerations lead us to the topic of model calibration, step 5 above.
 

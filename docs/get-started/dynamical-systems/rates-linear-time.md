@@ -41,5 +41,7 @@ If the right hand side of the equation is positive, then the state $x$ is increa
 The amazing thing about linear time-invariant systems is that they are mathematically tractable. We can write down the solution in closed form! This means we can directly calculate what the state will be at any future time $t$ if we know the initial state -- all without needing to actually run the simulation!
 
 The solution to the equation $dx/dt = -\lambda x$ is:
+
 $$x(t) = e^{-\lambda t} x(0)$$
+
 where $x(0)$ is the value of the state $x$ at time $t=0$. This solution tells us that the state $x$ decays exponentially over time. The rate $\lambda$ determines the speed of this decay.

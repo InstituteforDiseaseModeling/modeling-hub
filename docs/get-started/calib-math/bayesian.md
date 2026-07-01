@@ -48,10 +48,10 @@ Many algorithms have been developed to obtain posterior samples. Here, we briefl
 
 - Sequential Monte Carlo (SMC): Also called particle filtering. Similar to sampling with importance resampling, but offers a lower variance estimate of the likelihood in exchange for complexity. SMC^2 runs SMC in parameter space using random walk exploration while also running SMC to evaluate likelihood at each point.
 
-<!-- - Particle Gibbs Sampling: Alternate sampling parameters and sampling a trajectory. -->
-
 - History Matching: Iteratively remove implausible regions of parameter space using model output emulation. Can be used as a pre-processing step to other sampling methods.
 
 - Simulation-Based Inference: Train a neural network to learn a mapping from observed data $y$ to parameters of a distribution describing the model input parameters. For example, the network might learn the mean and covariance parameters of a multi-variate normal distribution. Once the model has been trained, the real observation data can be fed in to reveal the parametric posterior distribution over model inputs.
 
 - Bayesian Synthetic Likelihood: Assumes that the likelihood can be well approximated by a parametric distribution, often a multi-variate normal. Run many simulations for each input and use results to estimate the likelihood distribution parameters.
+
+<!-- - Particle Gibbs Sampling: Alternate sampling parameters and sampling a trajectory. -->

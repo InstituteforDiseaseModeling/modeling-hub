@@ -70,8 +70,6 @@ nav:
       - calibration/examples/index.md
       - calibration/examples/sir.ipynb
       - calibration/examples/stochastic_sir.ipynb
-      - calibration/examples/rsvsim.md
-      - calibration/examples/typhoidsim.md
       - calibration/examples/starsim.md
 
 # icons, semantic markup, emojis

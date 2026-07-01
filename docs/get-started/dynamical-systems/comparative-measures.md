@@ -26,7 +26,9 @@ $$\text{Risk ratio} = \frac{p_1}{p_2}$$
 
 But care must be taken when interpreting risk ratios considering the dependence on the time period $dt$ and the ease of applying a risk ratio that result in probabilities greater than 1.0.
 
-> When probabilities are small (good timescale separation), risk ratio ≈ rate ratio. As probabilities increase, risk ratio becomes smaller than the rate ratio.
+!!! note
+
+    When probabilities are small (good timescale separation), risk ratio ≈ rate ratio. As probabilities increase, risk ratio becomes smaller than the rate ratio.
 
 ## Odds ratio
 

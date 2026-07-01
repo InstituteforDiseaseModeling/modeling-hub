@@ -10,5 +10,4 @@ Additionally, statistical models tend to overestimate transmission intensity sin
 
 ## IDM's publicly available statistical models
 
-- [PACE-HRH](https://www.idmod.org/tool/pace-hrh/)
-- [RAINIER](https://www.idmod.org/tool/rainier/)
+- [RAINIER](https://docs.idmod.org/#rainier)

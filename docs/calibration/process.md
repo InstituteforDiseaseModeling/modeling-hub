@@ -6,13 +6,11 @@ This topic describes best practices for the calibration techniques themselves. C
 
 Gather, clean, and fully understand the calibration data. Which model outputs will align with the data? (Derive new model outputs, if needed.) How was the data generated? Importantly, know the uncertainty in the data, not just the point estimate, and be prepared to feed that uncertainty into the calibration process downstream. Plot the data, including error bars for uncertainty.
 
-### Examples
+<!-- ### Examples
 
 The following examples illustrate this concept further:
 
--  [RSVsim parameter selection](examples/rsvsim.md)
-
-<!-- * Examples: [Typhoid example](typhoid.md) -->
+ -->
 
 ## Visualize early
 
@@ -24,10 +22,8 @@ For example, if the curve is above the diagonal, the model overestimates probabi
 
 The following examples illustrate this concept further:
 
-- [RSVsim parameter selection](examples/rsvsim.md)
 - [Starsim's calibration class](examples/starsim.md)
 - [Fit a deterministic SIR model to synthetic data using optimization](examples/sir.ipynb)
-- [Typhoid model with intrahost immunity](examples/typhoidsim.md)
 
 ## Develop a likelihood function
 
@@ -60,10 +56,8 @@ The first calibration should not use real data, but rather data from a simulatio
 
 The following examples illustrate this concept further:
 
-- [RSVsim parameter selection](examples/rsvsim.md)
 - [Fit a deterministic SIR model to synthetic data using optimization](examples/sir.ipynb)
 - [Fit a stochastic SIR model to synthetic data using Bayesian methods](examples/stochastic_sir.ipynb)
-- [Typhoid model with intrahost immunity](examples/typhoidsim.md)
 
 ## Define parameters
 
@@ -73,7 +67,6 @@ Think _very_ carefully about which parameters you will "open up" to the calibrat
 
 The following examples illustrate this concept further:
 
-- [RSVsim parameter selection](examples/rsvsim.md)
 - [Starsim's calibration class](examples/starsim.md)
 - [Fit a deterministic SIR model to synthetic data using optimization](examples/sir.ipynb)
 - [Fit a stochastic SIR model to synthetic data using Bayesian methods](examples/stochastic_sir.ipynb)
@@ -104,6 +97,5 @@ Run a calibration and look at the results. Likely, the first calibration doesn't
 
 The following examples illustrate this concept further:
 
-- [RSVsim parameter selection](examples/rsvsim.md)
 - [Fit a deterministic SIR model to synthetic data using optimization](examples/sir.ipynb)
 - [Fit a stochastic SIR model to synthetic data using Bayesian methods](examples/stochastic_sir.ipynb)

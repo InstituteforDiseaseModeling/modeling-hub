@@ -66,8 +66,6 @@ talk more about strengths, what they're good at -->
 [code examples]
 [links to IDM models] -->
 
-## IDM's publicly available compartmental models
+<!-- ## IDM's publicly available compartmental models
 
-- [CMS](https://www.idmod.org/tool/cms/) (compartmental but stochastic)
-
-[Typhoid immune dynamics]: <> (https://famulare.github.io/typhoid-immune-dynamics/)
+[Typhoid immune dynamics]: <> (https://famulare.github.io/typhoid-immune-dynamics/) -->
