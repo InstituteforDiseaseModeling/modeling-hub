@@ -117,8 +117,9 @@ plugins:
       execute: true
       allow_errors: false # set to true to continue executing cells even if one fails
       include_source: true
+  - material-plausible # testing the plausible analytics service
 
-copyright: Copyright &copy; 2025 Gates Foundation. All rights reserved.
+copyright: Copyright &copy; 2026 Gates Foundation. All rights reserved.
 
 extra:
   generator: false
@@ -140,6 +141,8 @@ extra:
       link: https://linkedin.com/company/institute-disease-modeling
 
   analytics:
+    provider: plausible
+    domain: docs.idmod.org
     feedback:
       title: Was this page helpful?
       ratings:
