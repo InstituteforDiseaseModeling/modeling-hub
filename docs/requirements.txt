@@ -2,9 +2,12 @@ mkdocs-material < 9.7.6 # for docs
 mkdocs-include-markdown-plugin # for including files outside /docs
 mkdocs-jupyter # jupyter notebooks
 mkdocs-autorefs # automatic linkable references
-python-markdown-math # integrate LaTeX math
 pymdown-extensions # various extensions for markdown
 material-plausible-plugin # plausiable analytics service
+mkdocs-git-revision-date-localized-plugin # per-page last-updated dates
+mkdocs-table-reader-plugin # render CSV/TSV files as tables
+mkdocs-mermaid2-plugin # mermaid diagrams
+mkdocs-exclude # exclude glossary include file from being built as a standalone page
 # SIR calibration notebooks
 optuna
 numpy

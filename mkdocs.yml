@@ -11,6 +11,8 @@ theme:
   logo: images/idm-logo-transparent.png
   favicon: images/favicon.ico
   features:
+    - navigation.instant # SPA-style navigation without full page reloads
+    - navigation.instant.progress # show a progress bar for slower page loads
     - navigation.footer # include a footer with links to privacy, terms, etc.
     - content.code.copy # enable copy buttons for code blocks
     - navigation.indexes # enable parent index page for sections
@@ -94,7 +96,11 @@ markdown_extensions:
       linenums: true
       default_lang: 'python'
   - pymdownx.inlinehilite # syntax highlighting for inline code
-  - pymdownx.superfences # enables code, diagram fences to be nested in lists, etc.e
+  - pymdownx.superfences: # enables code, diagram fences to be nested in lists, etc.
+      custom_fences:
+        - name: mermaid # render mermaid code
+          class: mermaid
+          format: !!python/name:mermaid2.fence_mermaid_custom
   - pymdownx.details # collapsible elements
   - pymdownx.tabbed: # tabbed content that can be toggled
       alternate_style: true
@@ -103,21 +109,27 @@ markdown_extensions:
 
 # javascript and CSS customization
 extra_javascript:
+  - customization/javascript/mathjax.js # MathJax config: enables inline math and re-typesets on navigation
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
-  - https://cdn.jsdelivr.net/npm/@axiomhq/do11y@latest/dist/do11y.min.js
   - customization/javascript/extra.js
 extra_css:
   - customization/css/extra.css # custom CSS for footer spacing
 
 plugins:
   - search # search functionality
+  - git-revision-date-localized # per-page last-updated dates from git history (requires full clone; see workflows)
   - autorefs # automatically create linkable references
   - include-markdown # include other files, such as READMEs
+  - table-reader # enables rendering of CSV/TSV files as tables
+  - mermaid2 # enables mermaid diagrams inserted as text
   - mkdocs-jupyter: # enables Jupyter notebooks to be rendered
       execute: true
       allow_errors: false # set to true to continue executing cells even if one fails
       include_source: true
   - material-plausible # testing the plausible analytics service
+  - exclude:
+      glob:
+        - includes/glossary.md # exclude glossary include file (rendered via snippets auto_append instead)
 
 copyright: Copyright &copy; 2026 Gates Foundation. All rights reserved.
 
